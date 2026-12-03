@@ -40,6 +40,20 @@ on 2026.10.
 | `hui-section` no longer handles `ll-create-card`, `ll-edit-card`, `ll-copy-card`; `hui-view` handles them with generic paths, and `hui-section` drops `index`/`viewIndex` for `path` | home-assistant/frontend#54207, merged 2026-10-07. At 20260930.2 the handlers are in `sections/hui-section.ts` (about lines 320-395); on `dev` that file has none and `views/hui-view.ts` registers them | Editor only: Add, Edit, and Copy of cards inside a standalone pop-up silently do nothing, because Bubble dispatches these events at a hidden proxy `hui-section` (`src/editor/bubble-card-editor.js` around 2984-3036 and 3110-3150, `src/cards/pop-up/cards/editor/helpers.js` around 66-115). The capture-phase `show-dialog` / `dialog-closed` listeners Bubble adds for those flows are then never removed and can redirect the next real card editor. Dashboards are unaffected | New fork file (`src/fork/lovelace-proxy-compat.js`): when the loaded `hui-section` has no `viewIndex` property, forward the three events to a hidden proxy `hui-view` with paths `['views', 0, 'sections', 0, 'cards', i]` (or `[..., 'cards']` for create), and remove the dialog listeners on a timeout as a safety net. Size M |
 | New drag control `ha-control-scrubber` (light hue scrubber) is not in Bubble's swipe-lock list | home-assistant/frontend#54219 | Swiping the scrubber inside a pop-up may drag-close the pop-up. Unverified | Add `'ha-control-scrubber'` to `SWIPE_LOCKED_TAGS` in `src/cards/pop-up/slide-to-close.js`; check on a phone with a light-colour tile feature in a pop-up. Size XS |
 
+### Open after the 2026.12 pass (2026-12-03)
+
+- Merge upstream. The fork is 68 commits behind `upstream/main` (v3.4.3,
+  2026-10-31; merge base 061ed83). They include upstream's Home Assistant
+  2026.11 fixes: the pop-up backdrop and scroll lock, editing a card inside a
+  pop-up, cut, copy and paste in a pop-up, the colour of the calendar event
+  dialog, drags that start on a chart, and `createHaElement` for dropdown items
+  on older Safari. Expect conflicts: upstream ships its own replacement for
+  `ha-formfield` where the fork renames at build time, and it renamed
+  `src/bubble-card.js` to `src/index.js`. A task of its own.
+- Check on a 2026.12 install what `decisions.md` (2026-12-03) lists as not
+  verified: the runtime select dropdown, `--mdc-icon-size`, and
+  `--mdc-switch-track-width`.
+
 ## 2. Fixes that affect these dashboards
 
 Upstream labels six open issues "Bug-Fix" (fixed by the maintainer, not yet

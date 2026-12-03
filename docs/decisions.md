@@ -308,3 +308,45 @@ reach. The rename loader that already handles `ha-formfield`
 `ha-icon-button`; Bubble puts the label or icon in their default slot, which
 both render (`ha-icon-button` does when it has no `path`). CI fails if any of the
 three old names reaches `dist/`.
+
+## 2026-12-03: Home Assistant 2026.12 removed mwc and the old ha-list family
+
+Home Assistant 2026.12 removed `ha-list`, `ha-list-item`, `ha-check-list-item`
+and `ha-radio-list-item`, and with them `@material/mwc-list` and every other
+`mwc-*` element; the `--mdc-list-*` properties no longer do anything (developer
+blog, "Frontend component updates in 2026.12", 2026-11-25). Upstream v3.4.3
+(2026-10-31) has not changed any of the sites below, so there was nothing to
+merge.
+
+Bubble Card never used the removed `ha-list` family or any `--mdc-list-*`
+property, so the new `ha-list-base` family is not needed. What it does use:
+
+| Site | What | Reached on 2026.12 | Action |
+|---|---|---|---|
+| `editor/utils.js`, `renderDropdown` | `ha-button-menu` with `mwc-list-item` when `ha-dropdown` was not registered at render time | Only if the editor rendered before the frontend registered `ha-dropdown` | Fixed, below |
+| `components/dropdown/changes.js`, `create.js` | `mwc-list-item`, `ha-menu.mdc-select__menu`, `mwc-menu` | No: behind `isNewHaFrontend`, true from 2026.3.0 | Left alone |
+| `sub-button/editor/sectioned.js`, `sub-button/editor/utils.js`, `modules/editor.js`, `modules/store.js` | `mwc-icon-button`, `mwc-button` | No: renamed at build time (2026-10-11 entry) | Left alone |
+| `components/dropdown/styles.css` (old HA block), `editor/styles.css`, `modules/styles.css` | `mwc-list-item`, `mwc-list`, `.mdc-*` selectors and `--mdc-shape/theme/menu/select-*` | Shipped, match nothing | Left alone |
+| `editor/styles.css`, `cards/pop-up/styles.css` | `--mdc-text-field-disabled-line-color` as a background with no fallback | Yes | Fallback added, below |
+
+Fork divergence in an upstream file: `supportsHaDropdown()` in
+`src/editor/utils.js` now returns true without asking the custom element
+registry. The fork's floor is 2026.10.0 and upstream's own gate for the
+new dropdown is 2026.3.0, so the other branch only ever ran when the editor
+rendered before `ha-dropdown` was registered. An `ha-dropdown` rendered early
+is upgraded in place once the element is defined; the `mwc-list-item` of the
+other branch can never work on 2026.12. The upstream code after the new
+`return` is kept, unreachable, so that an upstream merge conflicts on one line.
+Whether the frontend can in fact open a card editor before registering
+`ha-dropdown` was not verified; the patch makes the question moot.
+
+The two `--mdc-text-field-disabled-line-color` backgrounds (the editor's
+`.bubble-badge` and the translate offer in the pop-up) now fall back to
+`var(--divider-color, rgba(127, 127, 127, 0.2))`. Whether 2026.12 still defines
+the token was not verified; where it does, nothing changes.
+
+The old HA branches and their CSS are upstream code and stay, dead, to keep
+upstream merges clean. Not verified, because no frontend source for 2026.12 was
+at hand and nothing was tested in a running Home Assistant: the inside of
+`ha-select` that the runtime dropdown reaches into, and whether
+`--mdc-icon-size` and `--mdc-switch-track-width` are still read.

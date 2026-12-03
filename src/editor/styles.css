@@ -387,7 +387,7 @@ ha-card-conditions-editor {
   position: relative;
   border-radius: 18px;
   white-space: nowrap;
-  background-color: var(--mdc-text-field-disabled-line-color);
+  background-color: var(--mdc-text-field-disabled-line-color, var(--divider-color, rgba(127, 127, 127, 0.2)));
 }
 
 .bubble-badge:hover {

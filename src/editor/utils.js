@@ -38,6 +38,10 @@ export function getLazyLoadedPanelContent(context, contentKey, isExpanded, rende
 
 // Check if ha-dropdown is available (new HA versions)
 export function supportsHaDropdown() {
+    // Fork patch (ha_card_bubble): always true. The fork's floor is Home
+    // Assistant 2026.10, which always has ha-dropdown, and 2026.12 removed the
+    // mwc-list-item of the other branch. See docs/decisions.md, 2026-12-03.
+    return true;
     return typeof customElements !== 'undefined' &&
            customElements.get('ha-dropdown') !== undefined;
 }
