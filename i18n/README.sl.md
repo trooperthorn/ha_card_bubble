@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Preberite to v drugem jeziku](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Preberite to v drugem jeziku](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card je minimalistična in prilagodljiva zbirka kartic za Home Assistant, ki ponuja moderna pojavna okna in vgrajen Module Store z več kot 100 moduli, ki jih je ustvarila skupnost.
 
@@ -171,8 +171,8 @@ Ta kartica vam omogoča ustvarjanje pojavnega okna s poljubno vsebino. Vsako poj
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Obvezno** | Kateri koli edinstven hash (npr. `'#kitchen'`) z ' ' | Tako boste odprli svoje pojavno okno |
 | `popup_style` | string | Neobvezno | `bubble` (privzeto), `classic` ali `home-assistant` | Določi vizualni slog pojavnega okna |
-| `popup_mode` | string | Neobvezno | `default` (privzeto), `fit-content`, `centered` ali `adaptive-dialog` | Določi način postavitve pojavnega okna |
-| `with_bottom_offset` | boolean | Neobvezno | `true` ali `false` (privzeto) | Uporablja se samo z `popup_mode: fit-content` ali `adaptive-dialog`. Uporabi spodnji odmik na mobilnih napravah, uporabno, kadar nadzorna plošča vključuje kartico noge. |
+| `popup_mode` | string | Neobvezno | `default` (privzeto), `fit-content`, `centered` ali `adaptive-dialog` | Določi način postavitve pojavnega okna. S `popup_style: home-assistant` se uporabljata samo `default` (polna višina na mobilnih napravah, kot plošča "Več informacij") in `adaptive-dialog` (prilagojen vsebini na mobilnih napravah). |
+| `with_bottom_offset` | boolean | Neobvezno | `true` ali `false` (privzeto) | Uporablja se samo z `popup_mode: fit-content` ali `adaptive-dialog` ter s `popup_style: home-assistant`. Uporabi spodnji odmik na mobilnih napravah, uporabno, kadar nadzorna plošča vključuje kartico noge. |
 | `full_width_on_mobile` | boolean | Neobvezno | `true` ali `false` (privzeto) | Uporablja se samo z `popup_mode: centered`. Razširi pojavno okno na celotno širino zaslona na mobilnih napravah, uporabno pri manjših zaslonih. |
 | `performance_mode` | string | Neobvezno | `default` (privzeto) ali `performance` | Optimizira animacijo odpiranja pojavnega okna. `performance` rahlo zamakne izrisovanje vsebine in zamegljenost ozadja, prav tako onemogoči zamegljenost ozadja (backdrop blur), če je nastavljena. |
 | `auto_close` | string | Neobvezno | Časovna omejitev v milisekundah (npr. `10000` za 10 s) | Samodejno zapri pojavno okno po preteku časovne omejitve |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Ta kartica omogoča dodajanje spustnega menija za entitete `input_select` / `select`. Ta kartica prav tako podpira podgumbe in vse skupne funkcije Bubble Card.
 
-Deluje tudi s katero koli entiteto, ki svoje možnosti ponuja kot seznam atributov: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` in `preset_modes` pri klimatski napravi, `available_modes` pri vlažilniku, `operation_list` pri grelniku vode, `effect_list` pri luči, `source_list` in `sound_mode_list` pri predvajalniku medijev.
+Deluje tudi s katero koli entiteto, ki svoje možnosti ponuja kot seznam atributov. To zajema `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` in `preset_modes` pri klimatski napravi, `preset_modes` in `direction` pri ventilatorju, `available_modes` pri vlažilniku, `operation_list` pri grelniku vode, `effect_list` pri luči, `source_list` in `sound_mode_list` pri predvajalniku medijev, `fan_speed_list` pri sesalniku in `activity_list` pri daljincu. Nadzorna plošča alarma ponuja svoje načine z `alarm_modes`, in ko način zahteva kodo, se v meniju prikaže tipkovnica za njen vnos.
 
 > [!TIP]
 > Po želji lahko uporabite tudi podgumbe s spustnim menijem, ta funkcija je na voljo pri vseh karticah, ki podpirajo podgumbe.
@@ -2750,7 +2750,7 @@ Bubble Card govori vaš jezik. Njegov urejevalnik je preveden v 64 jezikov, ki j
 
 Na dnu urejevalnika, poleg številke različice, stikalo **Samodejno** sledi jeziku vašega Home Assistant. Izklopite ga in celoten urejevalnik se vrne v angleščino, kar je priročno, kadar sledite vodiču ali prijavljate težavo. Vaša izbira je shranjena v vašem brskalniku.
 
-Tudi ta dokumentacija je prevedena, [v 62 jezikov](languages.md), v vse razen v britansko angleščino, ki uporablja izvirnik. Te strani so odprte za vse, zato je ubeseditev, ki ne ustreza vašemu Home Assistant, mogoče popraviti v nekaj klikih. Angleška različica ostaja referenca za samo vsebino.
+Tudi ta dokumentacija je prevedena, [v 62 jezikov](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), v vse razen v britansko angleščino, ki uporablja izvirnik. Te strani so odprte za vse, zato je ubeseditev, ki ne ustreza vašemu Home Assistant, mogoče popraviti v nekaj klikih. Angleška različica ostaja referenca za samo vsebino.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Imate vprašanja ali razmišljanja o Bubble Card? Želite deliti svoje nadzorne 
 
 Prispevki so dobrodošli! Ne glede na to, ali gre za popravke napak, nove funkcije, prevode ali izboljšave dokumentacije, ne oklevajte odpreti pull request.
 
-Preden začnete, prosimo, preberite [vodnik za razvijalce](DEVELOPERS.md), ki pojasnjuje, kako nastaviti lokalno okolje, zgraditi projekt in preizkusiti svoje spremembe.
+Preden začnete, prosimo, preberite [vodnik za razvijalce](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), ki pojasnjuje, kako nastaviti lokalno okolje, zgraditi projekt in preizkusiti svoje spremembe.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

@@ -1,3 +1,4 @@
+import { cleanupCalendarSubscriptions } from './cards/calendar/subscriptions.js';
 import { version } from './var/version.js';
 import setupTranslation, { ensureEditorTranslations, tGlobal } from './tools/localize.js';
 import { initializeContent } from './tools/init.js';
@@ -169,7 +170,7 @@ class BubbleCard extends HTMLElement {
 
     // Notify the user if this pop-up has not been migrated to standalone mode yet.
     if (!held && this.config?.card_type === 'pop-up' && !Array.isArray(this.config?.cards) && !this.editor) {
-      maybeShowMigrationNotice(this._hass);
+      maybeShowMigrationNotice(this._hass, this.config.hash, this);
     }
 
     // Register for icon refresh so cards re-render when icon data loads from WebSocket
@@ -198,6 +199,7 @@ class BubbleCard extends HTMLElement {
   }
 
   disconnectedCallback() {
+    cleanupCalendarSubscriptions(this);
     this.isConnected = false;
     connectedCards.delete(this);
     this._detectedEditorMemo = undefined;
@@ -406,7 +408,7 @@ class BubbleCard extends HTMLElement {
     this.renderCoalesced();
 
     if (this.isConnected && this.config?.card_type === 'pop-up' && !Array.isArray(this.config?.cards) && !this.editor) {
-      maybeShowMigrationNotice(hass);
+      maybeShowMigrationNotice(hass, this.config.hash, this);
     }
   }
 
@@ -490,6 +492,7 @@ class BubbleCard extends HTMLElement {
   }
 
   setConfig(config) {
+    cleanupCalendarSubscriptions(this);
     if (config.error) throw new Error(config.error);
     // A reconfigured card names different entities and its recorded reads
     // belong to the previous config.

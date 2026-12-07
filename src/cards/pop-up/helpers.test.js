@@ -379,6 +379,7 @@ describe('standalone popup lifecycle', () => {
         });
         window.innerWidth = 1280;
         window.innerHeight = 720;
+        window.dispatchEvent(new Event('resize'));
     });
 
     afterEach(() => {
@@ -485,7 +486,7 @@ describe('standalone popup lifecycle', () => {
         // RAF5: global body scroll lock after standalone content has settled.
         flushRafQueue();
 
-        expect(toggleBodyScroll).toHaveBeenCalledWith(true);
+        expect(toggleBodyScroll).toHaveBeenCalledWith(true, expect.anything());
         expect(callAction).toHaveBeenCalledWith(context.popUp, context.config, 'open_action');
         expect(context.popUp.classList.contains('is-opening')).toBe(false);
     });
@@ -521,7 +522,7 @@ describe('standalone popup lifecycle', () => {
         flushRafQueue();
 
         expect(context.popUp.classList.contains('is-opening')).toBe(false);
-        expect(toggleBodyScroll).toHaveBeenCalledWith(true);
+        expect(toggleBodyScroll).toHaveBeenCalledWith(true, expect.anything());
         expect(callAction).toHaveBeenCalledWith(context.popUp, context.config, 'open_action');
     });
 
@@ -676,7 +677,7 @@ describe('standalone popup lifecycle', () => {
 
         flushRafQueue();
 
-        expect(toggleBodyScroll).toHaveBeenCalledWith(true);
+        expect(toggleBodyScroll).toHaveBeenCalledWith(true, expect.anything());
     });
 
     // The fallback counted from the class flip, and a slow device only starts
@@ -817,7 +818,7 @@ describe('standalone popup lifecycle', () => {
         openPopup(context, true);
 
         expect(context.popUp.classList.contains('is-popup-opened')).toBe(true);
-        expect(toggleBodyScroll).toHaveBeenCalledWith(true);
+        expect(toggleBodyScroll).toHaveBeenCalledWith(true, expect.anything());
     });
 
     test('syncs already-mounted popup cards inline when they are still present in the popup DOM', () => {
@@ -1096,6 +1097,7 @@ describe('standalone popup lifecycle', () => {
         usedContexts.push(context);
         window.innerWidth = 390;
         window.innerHeight = 844;
+        window.dispatchEvent(new Event('resize'));
 
         openPopup(context);
         flushHeavyOpenTask();
@@ -1143,6 +1145,7 @@ describe('standalone popup lifecycle', () => {
         usedContexts.push(context);
         window.innerWidth = 390;
         window.innerHeight = 844;
+        window.dispatchEvent(new Event('resize'));
 
         openPopup(context);
         flushHeavyOpenTask();
@@ -1331,7 +1334,7 @@ describe('standalone popup lifecycle', () => {
         flushRafQueue(); // deferred body scroll
 
         expect(context.popUp.classList.contains('is-popup-opened')).toBe(true);
-        expect(toggleBodyScroll).toHaveBeenCalledWith(true);
+        expect(toggleBodyScroll).toHaveBeenCalledWith(true, expect.anything());
 
         consoleError.mockRestore();
     });
@@ -2213,6 +2216,65 @@ describe('standalone popup lifecycle', () => {
         expect(scrollWrites).toBeGreaterThan(0);
     });
 
+    // Writing scrollTop lays the whole content out first, and the close did it
+    // on content it takes down right after. The scroll listener of the
+    // container already knows whether the content left the top.
+    function openThenClose(context, whileOpen = () => {}) {
+        openPopup(context);
+        flushHeavyOpenTask();
+        flushRafQueue();
+        flushRafQueue();
+        dispatchTransformTransitionEnd(context.popUp);
+        flushRafQueue();
+        whileOpen();
+        closePopup(context, true);
+        dispatchTransformTransitionEnd(context.popUp);
+        flushRafQueue();
+        flushRafQueue();
+    }
+
+    test('closing a pop-up nobody scrolled writes no scroll position', () => {
+        const context = createStandaloneContext();
+        usedContexts.push(context);
+        const container = context.elements.popUpContainer;
+        container._bubbleScrollMaskAdded = true;
+        let scrollWrites = 0;
+        Object.defineProperty(container, 'scrollTop', {
+            configurable: true,
+            get() { return 0; },
+            set() { scrollWrites += 1; },
+        });
+
+        openThenClose(context);
+
+        expect(scrollWrites).toBe(0);
+    });
+
+    test('closing a pop-up scrolled down still brings it back to the top', () => {
+        const context = createStandaloneContext();
+        usedContexts.push(context);
+        const container = context.elements.popUpContainer;
+        container._bubbleScrollMaskAdded = true;
+        container.closest = (selector) => (selector === '.bubble-pop-up' ? context.popUp : null);
+        const writes = [];
+        Object.defineProperty(container, 'scrollTop', {
+            configurable: true,
+            get() { return 0; },
+            set(value) { writes.push(value); },
+        });
+
+        openThenClose(context, () => {
+            // What the scroll listener records once the content leaves the top.
+            container._bubbleScrolledFromTop = true;
+            context.popUp.classList.add('is-scrolled');
+        });
+
+        expect(writes).toEqual([0]);
+        // The shell is hidden right after, so its scroll event may never come.
+        expect(container._bubbleScrolledFromTop).toBe(false);
+        expect(context.popUp.classList.contains('is-scrolled')).toBe(false);
+    });
+
     test('waits an extra routed frame before animating a cold default bottom-sheet standalone open', () => {
         const context = createStandaloneContext({ hash: '#popup-a' });
         usedContexts.push(context);
@@ -2345,6 +2407,7 @@ describe('standalone popup lifecycle', () => {
         usedContexts.push(context);
         window.innerWidth = 390;
         window.innerHeight = 844;
+        window.dispatchEvent(new Event('resize'));
 
         registerPopupContext(context);
 
@@ -2515,6 +2578,31 @@ describe('standalone popup lifecycle', () => {
         expect(setStandalonePopUpCardsActive).toHaveBeenCalledWith(context, false);
         expect(handlePopUpCards).toHaveBeenCalledTimes(1);
         expect(context.popUp.style.transform).toBe('');
+    });
+
+    test('lets a slide-to-close release drive its close, then drops it with the transform', () => {
+        const context = createStandaloneContext({ background_update: true });
+        usedContexts.push(context);
+
+        context.popUp.classList.remove('is-popup-closed');
+        context.popUp.classList.add('is-popup-opened');
+        // What a release leaves on the shell, see closeFromDrag in slide-to-close.js.
+        context.popUp.style.setProperty('transition', 'transform 133ms linear -16ms', 'important');
+        context.popUp.style.setProperty('transform', 'translate3d(0, 100%, 0)', 'important');
+
+        closePopup(context);
+
+        // The close only lifts the kill switch, so the release keeps timing the
+        // slide it started.
+        expect(context.popUp.style.transition).toBe('transform 133ms linear -16ms');
+
+        flushRafQueue();
+        dispatchTransformTransitionEnd(context.popUp);
+        flushRafQueue();
+
+        expect(context.popUp.style.transform).toBe('');
+        expect(context.popUp.style.transition).toBe('');
+        expect(context.popUp.style.getPropertyPriority('transition')).toBe('');
     });
 
     test('does not fire close_action when closing due to popup-to-popup navigation', () => {
@@ -2988,6 +3076,41 @@ describe('standalone popup lifecycle', () => {
         cleanupPopupRuntime(context);
 
         expect(hideBackdrop).toHaveBeenCalledTimes(1);
+    });
+
+    // Back from a long time in the background, Home Assistant fetches the
+    // dashboard again and builds every card anew. The new pop-up opens on the
+    // hash still in the URL before the old card's teardown, which waits one
+    // task since #2589, and that teardown hid the backdrop the new one holds.
+    test('leaves the backdrop and the scroll lock to a rebuilt pop-up that already opened', () => {
+        const old = createStandaloneContext({ hash: '#rebuilt' });
+        usedContexts.push(old);
+        registerPopupContext(old);
+        openPopup(old, true);
+        flushRafQueue();
+
+        const rebuilt = createStandaloneContext({ hash: '#rebuilt' });
+        usedContexts.push(rebuilt);
+        registerPopupContext(rebuilt);
+        openPopup(rebuilt, true);
+        flushRafQueue();
+
+        expect(old.popUp.classList.contains('is-popup-opened')).toBe(true);
+        expect(rebuilt.popUp.classList.contains('is-popup-opened')).toBe(true);
+
+        jest.clearAllMocks();
+        old.isConnected = false;
+        cleanupPopupRuntime(old);
+
+        expect(hideBackdrop).not.toHaveBeenCalled();
+        expect(toggleBodyScroll).not.toHaveBeenCalledWith(false);
+
+        // Once the rebuilt pop-up goes too, nothing holds them anymore.
+        rebuilt.isConnected = false;
+        cleanupPopupRuntime(rebuilt);
+
+        expect(hideBackdrop).toHaveBeenCalled();
+        expect(toggleBodyScroll).toHaveBeenCalledWith(false);
     });
 
     test('opens popup on second tap from a third-party card when globalLastKnownHash is stale', () => {
@@ -3672,6 +3795,34 @@ describe('legacy popup location routing', () => {
         expect(context.popUp.dataset.bubblePopupOpening).toBeUndefined();
     });
 
+    test('a reopen drops a slide-to-close release its close never took back', () => {
+        const context = createLegacyContext({ hash: '#popup-a' });
+        usedContexts.push(context);
+
+        context.popUp.style.setProperty('transition', 'transform 133ms linear -16ms', 'important');
+        context.popUp.style.setProperty('transform', 'translate3d(0, 100%, 0)', 'important');
+
+        openPopup(context);
+
+        // Otherwise the open would slide in on the timing of the last swipe.
+        expect(context.popUp.style.transition).toBe('');
+        expect(context.popUp.style.transform).toBe('');
+    });
+
+    test('never lifts the kill switch along with the transform', () => {
+        const context = createLegacyContext({ hash: '#popup-a' });
+        usedContexts.push(context);
+
+        context.popUp.style.setProperty('transition', 'none', 'important');
+        context.popUp.style.setProperty('transform', 'translate3d(0, 100vh, 0)', 'important');
+
+        openPopup(context);
+
+        expect(context.popUp.style.transform).toBe('');
+        expect(context.popUp.style.transition).toBe('none');
+        expect(context.popUp.style.getPropertyPriority('transition')).toBe('important');
+    });
+
     test('detaches the legacy popup shell after close', () => {
         const context = createLegacyContext({ hash: '#popup-a' });
         usedContexts.push(context);
@@ -4198,6 +4349,51 @@ describe('pop-up styles', () => {
         expect(getPopupMode({})).toBe('default');
     });
 
+    // The mode stays adaptive-dialog either way, since the wide dialog is keyed
+    // on it. The height of the sheet rides on a class of its own.
+    test('the sheet of the style takes the height of the more info dialog by default', async () => {
+        const { syncPopupModeClasses } = await import('./helpers.js');
+        const popUp = makePopUp();
+
+        expect(syncPopupModeClasses(popUp, { popup_style: 'home-assistant' })).toBe('adaptive-dialog');
+
+        expect(popUp.classes.has('popup-mode-adaptive-dialog')).toBe(true);
+        expect(popUp.classes.has('popup-mode-full-height-sheet')).toBe(true);
+    });
+
+    test('asking for adaptive-dialog or fit-content keeps the sheet that follows its content', async () => {
+        const { syncPopupModeClasses } = await import('./helpers.js');
+
+        for (const popup_mode of ['adaptive-dialog', 'fit-content']) {
+            const popUp = makePopUp();
+
+            expect(syncPopupModeClasses(popUp, { popup_style: 'home-assistant', popup_mode })).toBe('adaptive-dialog');
+
+            expect(popUp.classes.has('popup-mode-adaptive-dialog')).toBe(true);
+            expect(popUp.classes.has('popup-mode-full-height-sheet')).toBe(false);
+        }
+    });
+
+    test('the class comes off when the config stops asking for it, and no other style gets it', async () => {
+        const { syncPopupModeClasses } = await import('./helpers.js');
+        const popUp = makePopUp();
+
+        syncPopupModeClasses(popUp, { popup_style: 'home-assistant' });
+        syncPopupModeClasses(popUp, { popup_style: 'home-assistant', popup_mode: 'adaptive-dialog' });
+        expect(popUp.classes.has('popup-mode-full-height-sheet')).toBe(false);
+
+        syncPopupModeClasses(popUp, { popup_style: 'home-assistant', popup_mode: 'default' });
+        expect(popUp.classes.has('popup-mode-full-height-sheet')).toBe(true);
+
+        syncPopupModeClasses(popUp, {});
+        expect(popUp.classes.has('popup-mode-full-height-sheet')).toBe(false);
+
+        for (const config of [{ popup_mode: 'adaptive-dialog' }, { popup_style: 'classic' }, { popup_mode: 'fit-content' }]) {
+            syncPopupModeClasses(popUp, config);
+            expect(popUp.classes.has('popup-mode-full-height-sheet')).toBe(false);
+        }
+    });
+
     test('switching back to the bubble style takes both classes off again', () => {
         const popUp = makePopUp();
 
@@ -4312,6 +4508,7 @@ describe('a pop-up shell abandoned by a view rebuild', () => {
         });
         window.innerWidth = 1280;
         window.innerHeight = 720;
+        window.dispatchEvent(new Event('resize'));
     });
 
     afterEach(() => {

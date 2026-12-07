@@ -1,7 +1,14 @@
 import { html } from 'lit';
+import '../../components/editor/bubble-formfield.js';
 import { findConfigPath, getConfigAtPath } from '../../editor/standalone-dialog-bridge.js';
 import { isHashOnCurrentPage } from './navigation-picker-bridge.js';
+import { getCurrentViewPopUps, normalizePopUpHash } from './view-popups.js';
 import setupTranslation from '../../tools/localize.js';
+import { escapeHtml } from '../../tools/jinja.js';
+import { getCurrentLovelaceViewPath, getCurrentView } from '../../tools/lovelace-view.js';
+import { createHaElement } from '../../tools/ha-element.js';
+
+export { getCurrentLovelaceViewPath, getCurrentView };
 
 const POPUP_GRID_COLUMN_COUNT = 12;
 
@@ -83,6 +90,21 @@ function getPopupMatchScore(candidate, popupConfig, preferredHash) {
     return score > 0 ? score : -1;
 }
 
+// A legacy pop-up turns whatever card holds it into its shell, so it works in
+// a grid card as well as in a vertical-stack, and one placed in a grid was
+// never offered the migration. Whatever the columns of the grid, the pop-up
+// showed its cards one under the other, so they are migrated like the cards of
+// a stack. A section of a sections view is a grid object with cards as well,
+// and must never be taken for one.
+function isLegacyPopUpContainer(node, path) {
+    if (node.type === 'vertical-stack') {
+        return true;
+    }
+
+    const parentKey = path[path.length - 2];
+    return node.type === 'grid' && parentKey !== 'sections' && parentKey !== 'views';
+}
+
 function findLegacyPopUpStackEntries(node, popupConfig, preferredHash, path = [], entries = []) {
     if (!node || typeof node !== 'object') {
         return entries;
@@ -95,7 +117,7 @@ function findLegacyPopUpStackEntries(node, popupConfig, preferredHash, path = []
         return entries;
     }
 
-    if (node.type === 'vertical-stack' && Array.isArray(node.cards)) {
+    if (isLegacyPopUpContainer(node, path) && Array.isArray(node.cards)) {
         let bestIndex = -1;
         let bestScore = -1;
 
@@ -264,6 +286,30 @@ export function createStandalonePopUpConfig(popupConfig, cards = [], options = {
     return standaloneConfig;
 }
 
+const CONTAINER_PLACEMENT_KEYS = ['grid_options', 'layout_options', 'view_layout'];
+
+// The pop-up takes the place of the card that held it, and with it where that
+// card sat and when it showed. A container hidden by its conditions kept the
+// legacy pop-up from ever opening, and without them the migrated one opened.
+// The conditions of the pop-up itself are kept too, both lists have to hold.
+function takeContainerPlace(standaloneConfig, containerConfig) {
+    CONTAINER_PLACEMENT_KEYS.forEach((key) => {
+        if (containerConfig?.[key] !== undefined) {
+            standaloneConfig[key] = cloneConfig(containerConfig[key]);
+        }
+    });
+
+    const conditions = [
+        ...(Array.isArray(containerConfig?.visibility) ? containerConfig.visibility : []),
+        ...(Array.isArray(standaloneConfig.visibility) ? standaloneConfig.visibility : []),
+    ];
+    if (conditions.length > 0) {
+        standaloneConfig.visibility = cloneConfig(conditions);
+    }
+
+    return standaloneConfig;
+}
+
 export function findLegacyPopUpStack(lovelaceConfig, popupConfig, options = {}) {
     if (!isLegacyPopUpConfig(popupConfig)) {
         return null;
@@ -286,7 +332,7 @@ export function findLegacyPopUpStack(lovelaceConfig, popupConfig, options = {}) 
     return {
         ...legacyEntry,
         contentCards,
-        standaloneConfig: createStandalonePopUpConfig(popupConfig, contentCards, options),
+        standaloneConfig: takeContainerPlace(createStandalonePopUpConfig(popupConfig, contentCards, options), legacyEntry.stackConfig),
         standalonePath: legacyEntry.stackPath,
     };
 }
@@ -604,7 +650,7 @@ export function renderLegacyMigrationNotice(editor, originalHash) {
             <div class="content">
                 <p>${t('editor.migration.notice_body')}</p>                ${hasHorizontalStacks ? html`
                     <p>${t('editor.migration.horizontal_body')}</p>
-                    <ha-formfield>
+                    <bubble-formfield>
                         <ha-switch
                             aria-label="${t('editor.migration.convert_stacks')}"
                             .checked=${flattenHorizontalStacks}
@@ -616,7 +662,7 @@ export function renderLegacyMigrationNotice(editor, originalHash) {
                         <div class="mdc-form-field">
                             <label class="mdc-label">${t('editor.migration.convert_stacks')}</label>
                         </div>
-                    </ha-formfield>
+                    </bubble-formfield>
                 ` : ''}
                 <div class="bubble-info warning bubble-sub-warning">
                     <h4 class="bubble-section-title">
@@ -639,99 +685,6 @@ export function renderLegacyMigrationNotice(editor, originalHash) {
 
 // Migration Notice: one-shot dialog for unmigrated legacy pop-ups
 
-function getPathSegments() {
-    const pathname = typeof location !== 'undefined' && typeof location.pathname === 'string' ? location.pathname : '';
-    return pathname.split('/').filter(Boolean).map((segment) => {
-        try {
-            return decodeURI(segment);
-        } catch (_) {
-            return segment;
-        }
-    });
-}
-
-function normalizePanelUrl(panelUrl) {
-    return typeof panelUrl === 'string' ? panelUrl.trim().replace(/^\/+|\/+$/g, '') : '';
-}
-
-function getCurrentPanelAndView(hass = null) {
-    const segments = getPathSegments();
-    const panelUrl = normalizePanelUrl(hass?.panelUrl) || segments[0] || 'lovelace';
-    const panelIndex = segments.indexOf(panelUrl);
-    const viewPath = panelIndex >= 0
-        ? segments[panelIndex + 1]
-        : segments[1];
-
-    return { panelUrl, viewPath: viewPath || '' };
-}
-
-function normalizeRouteValue(value) {
-    return typeof value === 'string' ? value.trim().replace(/^\/+|\/+$/g, '') : '';
-}
-
-function getTitleRouteFallback(title) {
-    return normalizeRouteValue(title)
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-}
-
-function parseViewIndex(value, views) {
-    if (value === null || value === undefined || value === '') {
-        return -1;
-    }
-
-    if (typeof value !== 'number' && typeof value !== 'string') {
-        return -1;
-    }
-
-    const index = typeof value === 'number' ? value : Number(value);
-    return Number.isInteger(index) && index >= 0 && index < views.length ? index : -1;
-}
-
-export function getCurrentView(hass = null) {
-    const { panelUrl, viewPath } = getCurrentPanelAndView(hass);
-
-    return viewPath ? `${panelUrl}/${viewPath}` : panelUrl;
-}
-
-export function getCurrentLovelaceViewPath(lovelaceConfig, hass = null, explicitViewIndex = null) {
-    const views = lovelaceConfig?.views;
-    if (!Array.isArray(views) || views.length === 0) {
-        return null;
-    }
-
-    const resolvedExplicitIndex = parseViewIndex(explicitViewIndex, views);
-    if (resolvedExplicitIndex !== -1) {
-        return ['views', resolvedExplicitIndex];
-    }
-
-    const { viewPath } = getCurrentPanelAndView(hass);
-    const normalizedViewPath = normalizeRouteValue(viewPath);
-
-    if (!normalizedViewPath) {
-        return ['views', 0];
-    }
-
-    const numericIndex = parseViewIndex(normalizedViewPath, views);
-    if (numericIndex !== -1) {
-        return ['views', numericIndex];
-    }
-
-    const matchingIndex = views.findIndex((view) => {
-        const configuredPath = normalizeRouteValue(view?.path);
-        if (configuredPath) {
-            return configuredPath === normalizedViewPath;
-        }
-
-        return getTitleRouteFallback(view?.title) === normalizedViewPath;
-    });
-
-    return matchingIndex !== -1 ? ['views', matchingIndex] : null;
-}
-
 export function getMigrationNoticeStorageKey(hass = null) {
     return `bubble-card-legacy-popup-notice-${getCurrentView(hass)}`;
 }
@@ -739,6 +692,9 @@ export function getMigrationNoticeStorageKey(hass = null) {
 let _pending = false;
 let _latestMigrationNoticeHass = null;
 const _shownMigrationNoticeKeys = new Set();
+const _noticeHashesByKey = new Map();
+const _noticeCardsByKey = new Map();
+const _noticeUntrackedKeys = new Set();
 
 function isMigrationNoticeDismissed(storageKey) {
     try {
@@ -752,20 +708,42 @@ function isMigrationNoticeDismissed(storageKey) {
  * Call once per legacy (non-standalone) pop-up card encountered.
  * Shows a dismissible dialog the first time, then never again (localStorage).
  */
-export function maybeShowMigrationNotice(hass = null) {
+export function maybeShowMigrationNotice(hass = null, hash = null, card = null) {
     if (hass) {
         _latestMigrationNoticeHass = hass;
     }
 
     const storageKey = getMigrationNoticeStorageKey(_latestMigrationNoticeHass);
 
-    if (_pending || _shownMigrationNoticeKeys.has(storageKey)) return;
+    if (_shownMigrationNoticeKeys.has(storageKey)) return;
+
+    // Every legacy pop-up rendered before the notice opens is listed, which
+    // covers the ones the view config cannot show, rendered from a template.
+    // A card is kept rather than its hash, so the notice can check it again.
+    if (card) {
+        if (!_noticeCardsByKey.has(storageKey)) {
+            _noticeCardsByKey.set(storageKey, new Set());
+        }
+        _noticeCardsByKey.get(storageKey).add(card);
+    } else {
+        _noticeUntrackedKeys.add(storageKey);
+        const normalizedHash = normalizePopUpHash(hash);
+        if (normalizedHash) {
+            if (!_noticeHashesByKey.has(storageKey)) {
+                _noticeHashesByKey.set(storageKey, new Set());
+            }
+            _noticeHashesByKey.get(storageKey).add(normalizedHash);
+        }
+    }
+
+    if (_pending) return;
 
     if (isMigrationNoticeDismissed(storageKey)) {
         // The hass setter calls this on every state update of every legacy
         // pop-up: without this the dismissed case re-parsed the URL and hit
         // localStorage (synchronous, disk-backed) on every tick, forever.
         _shownMigrationNoticeKeys.add(storageKey);
+        _noticeCardsByKey.delete(storageKey);
         return;
     }
 
@@ -779,12 +757,30 @@ function _show() {
     const storageKey = getMigrationNoticeStorageKey(_latestMigrationNoticeHass);
     if (_shownMigrationNoticeKeys.has(storageKey) || isMigrationNoticeDismissed(storageKey)) {
         _pending = false;
+        _noticeCardsByKey.delete(storageKey);
         return;
     }
 
     // Wait for ha-dialog to be defined.
     if (!customElements.get('ha-dialog')) {
         customElements.whenDefined('ha-dialog').then(_show);
+        return;
+    }
+
+    // A card wrapping a pop-up can give it its cards only once it has hass,
+    // like streamline-card building them from a template. The pop-up asked
+    // for the notice before that, and has its cards by now (#2677).
+    const legacyCards = [...(_noticeCardsByKey.get(storageKey) || [])].filter((card) => isLegacyPopUpConfig(card?.config));
+    const askedByCardsOnly = _noticeCardsByKey.has(storageKey) && !_noticeUntrackedKeys.has(storageKey);
+    _noticeCardsByKey.delete(storageKey);
+
+    // The pop-ups left to migrate on this view, read from its config when the
+    // notice opens, so the list is the view's as it stands and none is missed
+    // for being closed or out of the page.
+    const viewLegacyHashes = getCurrentViewPopUps(_latestMigrationNoticeHass).filter((popUp) => popUp.legacy).map((popUp) => popUp.hash);
+
+    if (askedByCardsOnly && legacyCards.length === 0 && viewLegacyHashes.length === 0) {
+        _pending = false;
         return;
     }
 
@@ -805,11 +801,23 @@ function _show() {
     const content = document.createElement('div');
     content.style.lineHeight = '1.6';
 
+    // They look like the badge edit mode shows on each of them.
+    const hashes = new Set([
+        ...viewLegacyHashes,
+        ...(_noticeHashesByKey.get(storageKey) || []),
+        ...legacyCards.map((card) => normalizePopUpHash(card.config.hash)).filter(Boolean),
+    ]);
+    const hashTitle = escapeHtml(String(t('editor.migration.notice_available'))).replace(/"/g, '&quot;');
+    const hashList = hashes.size > 0 ? `
+        <p class="bubble-migration-notice-hashes" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px;">
+            ${[...hashes].map((popUpHash) => `<span title="${hashTitle}" style="display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 18px; white-space: nowrap; background-color: var(--mdc-text-field-disabled-line-color); font-size: 13px;">${escapeHtml(popUpHash)}</span>`).join('')}
+        </p>` : '';
+
     content.innerHTML = `
         <h3 style="margin: 0 0 4px;">${t('editor.migration.notice_title')}</h3>
         <p>
             ${fill('editor.migration.notice_intro', { bold: `<strong>${t('editor.migration.notice_intro_bold')}</strong>` })}
-        </p>
+        </p>${hashList}
         <p style="margin: 0 0 24px;">
             ${fill('editor.migration.notice_announcement', { link: `<a href="https://github.com/Clooos/Bubble-Card/releases/tag/v3.2.0" target="_blank" rel="noopener" style="color: var(--primary-color); text-decoration: underline;">${t('editor.migration.notice_announcement_link')}</a>` })}
         </p>
@@ -873,7 +881,7 @@ function _show() {
     const footer = document.createElement('ha-dialog-footer');
     footer.setAttribute('slot', 'footer');
 
-    const dismissBtn = document.createElement('ha-button');
+    const dismissBtn = createHaElement('ha-button');
     dismissBtn.textContent = t('editor.migration.notice_dismiss');
     dismissBtn.setAttribute('data-dialog', 'close');
     dismissBtn.setAttribute('slot', 'secondaryAction');
@@ -893,7 +901,7 @@ function _show() {
     dismissBtn.addEventListener('click', dismissNotice);
     footer.appendChild(dismissBtn);
 
-    const remindBtn = document.createElement('ha-button');
+    const remindBtn = createHaElement('ha-button');
     remindBtn.textContent = t('editor.migration.notice_remind');
     remindBtn.setAttribute('data-dialog', 'close');
     remindBtn.setAttribute('slot', 'primaryAction');

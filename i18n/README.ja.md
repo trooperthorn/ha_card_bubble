@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[他の言語で読む](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[他の言語で読む](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card は、Home Assistant 向けのミニマルでカスタマイズ可能なカードコレクションです。モダンなポップアップと、100 を超えるコミュニティ製モジュールを収録した統合 Module Store を備えています。
 
@@ -171,8 +171,8 @@ Bubble Card は、Home Assistant 向けのミニマルでカスタマイズ可�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **必須** | ' ' を含む任意の一意なハッシュ (例: `'#kitchen'`) | ポップアップを開くために使われます |
 | `popup_style` | string | 任意 | `bubble` (デフォルト)、`classic` または `home-assistant` | ポップアップの見た目のスタイルを定義します |
-| `popup_mode` | string | 任意 | `default` (デフォルト)、`fit-content`、`centered` または `adaptive-dialog` | ポップアップのレイアウトモードを定義します |
-| `with_bottom_offset` | boolean | 任意 | `true` または `false` (デフォルト) | `popup_mode: fit-content` または `adaptive-dialog` の場合のみ使用されます。モバイルで下部オフセットを適用します。ダッシュボードにフッターカードが含まれている場合に便利です。 |
+| `popup_mode` | string | 任意 | `default` (デフォルト)、`fit-content`、`centered` または `adaptive-dialog` | ポップアップのレイアウトモードを定義します。`popup_style: home-assistant` の場合、使用されるのは `default` (モバイルで全高表示、「詳細情報」パネルと同じ) と `adaptive-dialog` (モバイルでコンテンツに合わせる) のみです。 |
+| `with_bottom_offset` | boolean | 任意 | `true` または `false` (デフォルト) | `popup_mode: fit-content` または `adaptive-dialog` の場合、および `popup_style: home-assistant` の場合のみ使用されます。モバイルで下部オフセットを適用します。ダッシュボードにフッターカードが含まれている場合に便利です。 |
 | `full_width_on_mobile` | boolean | 任意 | `true` または `false` (デフォルト) | `popup_mode: centered` の場合のみ使用されます。モバイルでポップアップを画面幅いっぱいに広げます。小さいディスプレイで便利です。 |
 | `performance_mode` | string | 任意 | `default` (デフォルト) または `performance` | ポップアップを開くアニメーションを最適化します。`performance` はコンテンツの描画と背景のぼかしをわずかに遅らせ、設定されている場合はバックドロップのぼかしも無効にします。 |
 | `auto_close` | string | 任意 | ミリ秒単位のタイムアウト (例: 10秒なら `10000`) | タイムアウト後にポップアップを自動的に閉じます |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 このカードは`input_select` / `select`エンティティ用のドロップダウンメニューを追加できます。このカードはサブボタンと、Bubble Cardの共通機能すべてにも対応しています。
 
-また、属性リストとしてオプションを公開しているエンティティであれば、どれでも動作します。空調の`hvac_modes`、`fan_modes`、`swing_modes`、`swing_horizontal_modes`、`preset_modes`、加湿器の`available_modes`、給湯器の`operation_list`、ライトの`effect_list`、メディアプレーヤーの`source_list`と`sound_mode_list`などです。
+また、属性リストとしてオプションを公開しているエンティティであれば、どれでも動作します。空調の`hvac_modes`、`fan_modes`、`swing_modes`、`swing_horizontal_modes`、`preset_modes`、ファンの`preset_modes`と`direction`、加湿器の`available_modes`、給湯器の`operation_list`、ライトの`effect_list`、メディアプレーヤーの`source_list`と`sound_mode_list`、掃除機の`fan_speed_list`、リモコンの`activity_list`が対象です。アラームコントロールパネルは`alarm_modes`でモードを選べ、モードにコードが必要な場合は、入力用のキーパッドがメニュー内に表示されます。
 
 > [!TIP]
 > セレクトのサブボタンも利用できます。この機能はサブボタンに対応しているすべてのカードで使用できます。
@@ -2750,7 +2750,7 @@ Bubble Card はあなたの言語を話します。エディターは Home Assis
 
 エディターの一番下、バージョン番号の隣にある **自動** スイッチは、Home Assistant の言語に従います。これをオフにするとエディター全体が英語に戻り、チュートリアルをたどるときや問題を報告するときに便利です。選択内容はブラウザーに記憶されます。
 
-このドキュメントも翻訳されています。[62 言語](languages.md)で読めます。原文のままなのはイギリス英語だけです。これらのページは誰にでも開かれているので、お使いの Home Assistant と合わない言い回しは数クリックで直せます。内容そのものについては、英語版が引き続き基準となります。
+このドキュメントも翻訳されています。[62 言語](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)で読めます。原文のままなのはイギリス英語だけです。これらのページは誰にでも開かれているので、お使いの Home Assistant と合わない言い回しは数クリックで直せます。内容そのものについては、英語版が引き続き基準となります。
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Card について質問や感想がありますか？ あなたのダッ�
 
 貢献は歓迎です！ バグ修正、新機能、翻訳、ドキュメントの改善など、どのようなものでも構いませんので、気軽にプルリクエストを開いてください。
 
-始める前に、ローカル環境のセットアップ方法、プロジェクトのビルド方法、変更のテスト方法について説明している[開発者ガイド](DEVELOPERS.md)をお読みください。
+始める前に、ローカル環境のセットアップ方法、プロジェクトのビルド方法、変更のテスト方法について説明している[開発者ガイド](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md)をお読みください。
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

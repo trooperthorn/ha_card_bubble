@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Loe seda mõnes muus keeles](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Loe seda mõnes muus keeles](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card on minimalistlik ja kohandatav kaartide kogu Home Assistant'i jaoks, mis pakub kaasaegseid hüpikaknaid ja sisseehitatud Module Store'i enam kui 100 kogukonna loodud mooduliga.
 
@@ -171,8 +171,8 @@ See kaart võimaldab luua hüpikakna suvalise sisuga. Iga hüpikaken on **vaikim
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Kohustuslik** | Iga unikaalne hash (nt `'#kitchen'`) koos ' ' | Nii avad oma hüpikakna |
 | `popup_style` | string | Valikuline | `bubble` (vaikimisi), `classic` või `home-assistant` | Määrab hüpikakna visuaalse stiili |
-| `popup_mode` | string | Valikuline | `default` (vaikimisi), `fit-content`, `centered` või `adaptive-dialog` | Määrab hüpikakna paigutuse režiimi |
-| `with_bottom_offset` | boolean | Valikuline | `true` või `false` (vaikimisi) | Kasutatakse ainult koos `popup_mode: fit-content` või `adaptive-dialog`. Rakendab mobiilis alumise nihke, kasulik kui sinu armatuurlaual on jaluse kaart. |
+| `popup_mode` | string | Valikuline | `default` (vaikimisi), `fit-content`, `centered` või `adaptive-dialog` | Määrab hüpikakna paigutuse režiimi. Koos `popup_style: home-assistant` kasutatakse ainult `default` (mobiilis täiskõrgus, nagu "Rohkem infot" paneel) ja `adaptive-dialog` (mobiilis sisu järgi). |
+| `with_bottom_offset` | boolean | Valikuline | `true` või `false` (vaikimisi) | Kasutatakse ainult koos `popup_mode: fit-content` või `adaptive-dialog` ning koos `popup_style: home-assistant`. Rakendab mobiilis alumise nihke, kasulik kui sinu armatuurlaual on jaluse kaart. |
 | `full_width_on_mobile` | boolean | Valikuline | `true` või `false` (vaikimisi) | Kasutatakse ainult koos `popup_mode: centered`. Laiendab hüpikakna mobiilis täisekraani laiuseks, kasulik väiksemate ekraanide korral. |
 | `performance_mode` | string | Valikuline | `default` (vaikimisi) või `performance` | Optimeerib hüpikakna avanemise animatsiooni. `performance` viivitab veidi sisu renderdamist ja tausta hägustamist ning keelab ka backdrop-blur'i, kui see on määratud. |
 | `auto_close` | string | Valikuline | Ajapiirang millisekundites (nt `10000` 10 sekundi jaoks) | Sulgeb hüpikakna automaatselt pärast ajapiirangut |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 See kaart võimaldab lisada rippmenüü `input_select` / `select` olemitele. See kaart toetab ka alamnuppe ja kõiki Bubble Card'i ühiseid funktsioone.
 
-See töötab ka iga olemiga, mis esitab oma valikud atribuutide loendina: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ja `preset_modes` kliimaseadmel, `available_modes` õhuniisutil, `operation_list` veeboileril, `effect_list` valgustil, `source_list` ja `sound_mode_list` meediumipleieril.
+See töötab ka iga olemiga, mis esitab oma valikud atribuutide loendina. See hõlmab `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ja `preset_modes` kliimaseadmel, `preset_modes` ja `direction` ventilaatoril, `available_modes` õhuniisutil, `operation_list` veeboileril, `effect_list` valgustil, `source_list` ja `sound_mode_list` meediumipleieril, `fan_speed_list` tolmuimejal ja `activity_list` kaugjuhtimispuldil. Valvekeskuse juhtpaneel pakub oma režiime `alarm_modes` kaudu ja kui režiim nõuab koodi, ilmub menüüsse klahvistik selle sisestamiseks.
 
 > [!TIP]
 > Kui soovid, saad kasutada ka valiku alamnuppe. See funktsioon on saadaval kõigis kaartides, mis toetavad alamnuppe.
@@ -2750,7 +2750,7 @@ Bubble Card räägib sinu keelt. Selle redaktor on tõlgitud 64 keelde, mida Hom
 
 Redaktori allservas, versiooninumbri kõrval, järgib lüliti **Automaatne** sinu Home Assistanti keelt. Lülita see välja ja kogu redaktor läheb tagasi inglise keelde, mis on mugav õpetuse järgimiseks või probleemist teatamiseks. Sinu valik jäetakse brauseris meelde.
 
-Ka see dokumentatsioon on tõlgitud, [62 keelde](languages.md), kõikidesse peale briti inglise keele, mis kuvab originaali. Need lehed on kõigile avatud, nii et sõnastuse, mis sinu Home Assistantiga kokku ei lähe, saab paari klikiga parandada. Ingliskeelne versioon jääb sisu enda võrdluspunktiks.
+Ka see dokumentatsioon on tõlgitud, [62 keelde](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), kõikidesse peale briti inglise keele, mis kuvab originaali. Need lehed on kõigile avatud, nii et sõnastuse, mis sinu Home Assistantiga kokku ei lähe, saab paari klikiga parandada. Ingliskeelne versioon jääb sisu enda võrdluspunktiks.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Kas sul on küsimusi või mõtteid Bubble Card kohta? Soovid jagada oma töölau
 
 Panused on teretulnud! Olgu selleks veaparandused, uued funktsioonid, tõlked või dokumentatsiooni parandused, ava julgelt pull request.
 
-Enne alustamist loe palun [arendaja juhendit](DEVELOPERS.md), mis kirjeldab, kuidas seadistada oma kohalikku keskkonda, projekti ehitada ja oma muudatusi testida.
+Enne alustamist loe palun [arendaja juhendit](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), mis kirjeldab, kuidas seadistada oma kohalikku keskkonda, projekti ehitada ja oma muudatusi testida.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

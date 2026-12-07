@@ -350,3 +350,41 @@ upstream merges clean. Not verified, because no frontend source for 2026.12 was
 at hand and nothing was tested in a running Home Assistant: the inside of
 `ha-select` that the runtime dropdown reaches into, and whether
 `--mdc-icon-size` and `--mdc-switch-track-width` are still read.
+
+## 2026-12-06: upstream v3.4.3 merged; four fork patches dropped
+
+Merged upstream v3.4.2 and v3.4.3 (68 commits since the v3.4.1 base). Upstream
+now fixes four things the fork patched, so the fork takes upstream's code and
+deletes its own:
+
+| Fork patch | Upstream fix | Removed |
+|---|---|---|
+| `bubble-formfield` (2026-10-11 entry) | `src/components/editor/bubble-formfield.js`, used directly in the templates (`1887108`) | `src/fork/bubble-formfield.js`, its test, and the import in `editor/load-editor.js` |
+| Haptics honour Vibrate (#2643) | the same check in `forwardHaptic` (`b2bd6a8`) | the fork's copy and `utils.haptics.test.js` |
+| Pop-up content inset re-measured on open (#2641) | rewritten `tools/content-inset.js` (`067f705`, `46e72e0`), which avoids the forced layout on open (`80f0014`) | `refreshContentInset` and its call in `pop-up/helpers.js` |
+| Calendar timers outliving the card | `clearTimeout` and event subscriptions (`1847f02`) | the timestamp refresh and `index.refresh.test.js` |
+
+Upstream's `bubble-formfield` is registered unconditionally and imported from
+`pop-up/migration.js`, in the main bundle. Keeping the fork's guarded copy
+next to it worked only while upstream's import came first; if the order
+flipped, defining the name twice would throw and every card would fail to load.
+That is why the fork copy is gone rather than left inert. The rename loader
+keeps `ha-formfield` as a guard; it now finds nothing in upstream's code.
+
+Upstream's `draft-release.yml` was deleted: it runs only for the repository
+owner `Clooos` and attaches release assets, which the fork never does (see the
+2026-10-11 entries on releases).
+
+Kept: the editor, js-yaml and onboarding on demand, CSS minification, the
+`mwc-*` renames (upstream still writes `mwc-icon-button`), entity-text escaping
+(upstream still writes `friendly_name` unescaped), tap-to-slide showing its
+value (upstream PR #2623 was closed unmerged), the closed pop-up gate and clock
+throttle. The four fork escape tests needed new mocks for upstream's imports
+(`syncMainButtonsBottomClass`, `fireEvent`, `addEventListener`), nothing else.
+
+The startup bundle grew from 585,700 to 608,193 bytes, mostly upstream's new
+dropdown menus and alarm keypad and `bubble-formfield` with Lit in the
+migration notice. It is under the 614,400 byte budget with 6 KB to spare.
+
+Verified: 109 test suites, 1,939 tests pass, and a second `npm run dist`
+reproduces `dist/`. Not verified in a running Home Assistant.

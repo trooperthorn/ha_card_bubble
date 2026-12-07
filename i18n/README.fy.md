@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lês dit yn in oare taal](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lês dit yn in oare taal](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card is in minimalistyske en oanpasbere kaartkolleksje foar Home Assistant, mei moderne pop-ups en in yntegreare Module Store mei mear as 100 modules makke troch de mienskip.
 
@@ -171,8 +171,8 @@ Mei dizze kaart kinst in pop-up meitsje mei elke ynhâld. Elke pop-up is **stand
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Fereaske** | Elke unike hash (bgl. `'#kitchen'`) mei ' ' | Sa iepenest dyn pop-up |
 | `popup_style` | string | Opsjoneel | `bubble` (standert), `classic` of `home-assistant` | Bepaalt it fisuele styl fan de pop-up |
-| `popup_mode` | string | Opsjoneel | `default` (standert), `fit-content`, `centered` of `adaptive-dialog` | Bepaalt de yndielingsmodus fan de pop-up |
-| `with_bottom_offset` | boolean | Opsjoneel | `true` of `false` (standert) | Wurdt allinnich brûkt mei `popup_mode: fit-content` of `adaptive-dialog`. Past in offset ûnderoan ta op mobyl, nuttich ast dyn dashboard in fuottekstkaart hat. |
+| `popup_mode` | string | Opsjoneel | `default` (standert), `fit-content`, `centered` of `adaptive-dialog` | Bepaalt de yndielingsmodus fan de pop-up. Mei `popup_style: home-assistant` wurde allinnich `default` (folsleine hichte op mobyl, lykas it paniel "Mear ynfo") en `adaptive-dialog` (oanpast oan de ynhâld op mobyl) brûkt. |
+| `with_bottom_offset` | boolean | Opsjoneel | `true` of `false` (standert) | Wurdt allinnich brûkt mei `popup_mode: fit-content` of `adaptive-dialog`, en mei `popup_style: home-assistant`. Past in offset ûnderoan ta op mobyl, nuttich ast dyn dashboard in fuottekstkaart hat. |
 | `full_width_on_mobile` | boolean | Opsjoneel | `true` of `false` (standert) | Wurdt allinnich brûkt mei `popup_mode: centered`. Fergrutet de pop-up nei folle skermbreedte op mobyl, nuttich op lytsere skermen. |
 | `performance_mode` | string | Opsjoneel | `default` (standert) of `performance` | Optimalisearret de iepenanimaasje fan de pop-up. `performance` fertraget it renderjen fan de ynhâld en de eftergrûnwazichheid in bytsje, en skeakelet ek de backdrop-wazichheid út as dy oansetten is. |
 | `auto_close` | string | Opsjoneel | In timeout yn millisekonden (bgl. `10000` foar 10s) | De pop-up automatysk slute nei in timeout |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Mei dizze kaart kinne jo in útklapmenu foar jo `input_select`/`select`-entiteiten tafoegje. Dizze kaart stipet ek de subknoppen en alle mienskiplike Bubble Card funksjes.
 
-Dizze kaart wurket ek mei elke entiteit dy't syn opsjes as in attribútlist beskikber stelt: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` en `preset_modes` op in klimaatentiteit, `available_modes` op in loftbefochtiger, `operation_list` op in boiler, `effect_list` op in ljocht, `source_list` en `sound_mode_list` op in mediaspiler.
+Dizze kaart wurket ek mei elke entiteit dy't syn opsjes as in attribútlist beskikber stelt. Dat omfettet `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` en `preset_modes` op in klimaatentiteit, `preset_modes` en `direction` op in fentilator, `available_modes` op in loftbefochtiger, `operation_list` op in boiler, `effect_list` op in ljocht, `source_list` en `sound_mode_list` op in mediaspiler, `fan_speed_list` op in stofsûger en `activity_list` op in ôfstânsbetsjinning. In alarmbetsjinningspaniel biedt syn modi oan mei `alarm_modes`, en as in modus in koade nedich hat, ferskynt der in toetseboerd yn it menu om dy yn te typen.
 
 > [!TIP]
 > Jo kinne ek seleksje-subknoppen brûke as jo dat wolle, dizze funksje is beskikber yn alle kaarten dy't de subknoppen stypje.
@@ -2750,7 +2750,7 @@ Bubble Card praat dyn taal. De editor is oerset yn de 64 talen dy't Home Assista
 
 Underoan de editor, njonken it ferzjenûmer, folget in **Automatysk**-skeakelder de taal fan dyn Home Assistant. Set dy út en de hiele editor giet werom nei it Ingelsk, wat handich is om in tutorial te folgjen of in probleem te melden. Dyn kar wurdt yn dyn browser ûnthâlden.
 
-Dizze dokumintaasje is ek oerset, [yn 62 talen](languages.md), allegear útsein Britsk Ingelsk, dat it orizjineel toant. Dy siden binne foar elkenien iepen, dus in formulearring dy't net by dyn eigen Home Assistant past kin yn in pear klikken ferbettere wurde. De Ingelske ferzje bliuwt de referinsje foar de ynhâld sels.
+Dizze dokumintaasje is ek oerset, [yn 62 talen](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), allegear útsein Britsk Ingelsk, dat it orizjineel toant. Dy siden binne foar elkenien iepen, dus in formulearring dy't net by dyn eigen Home Assistant past kin yn in pear klikken ferbettere wurde. De Ingelske ferzje bliuwt de referinsje foar de ynhâld sels.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Hawwe jo fragen of gedachten oer Bubble Card? Wolle jo jo dashboards of ûntdekk
 
 Bydragen binne wolkom! Of it no giet om bugfixes, nije funksjes, oersettingen of ferbetteringen fan de dokumintaasje, fiel jo frij om in pull request te iepenjen.
 
-Lês foardat jo begjinne earst de [ûntwikkelershantlieding](DEVELOPERS.md), dy't útlit hoe't jo jo lokale omjouwing ynstelle, it projekt bouwe en jo wizigingen teste.
+Lês foardat jo begjinne earst de [ûntwikkelershantlieding](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), dy't útlit hoe't jo jo lokale omjouwing ynstelle, it projekt bouwe en jo wizigingen teste.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

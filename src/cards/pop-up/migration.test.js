@@ -100,9 +100,20 @@ function installMigrationNoticeHarness() {
         value: {
             body,
             createElement: jest.fn((tagName) => {
+                // The buttons of Home Assistant are made from a template (#2663),
+                // the template only has to say which tag it holds.
+                if (tagName === 'template') {
+                    const content = {};
+                    return { content, set innerHTML(markup) { content.tag = /<([a-z0-9-]+)/.exec(markup)?.[1]; } };
+                }
                 const element = createFakeElement(tagName);
                 createdElements.push(element);
                 return element;
+            }),
+            importNode: jest.fn((content) => {
+                const element = createFakeElement(content.tag);
+                createdElements.push(element);
+                return { firstElementChild: element };
             }),
         },
     });
@@ -264,6 +275,110 @@ describe('maybeShowMigrationNotice', () => {
         expect(globalThis.localStorage.setItem).toHaveBeenCalledTimes(1);
         expect(harness.storage.get('bubble-card-legacy-popup-notice-lovelace/kitchen')).toBe('1');
         expect(harness.storage.has('bubble-card-legacy-popup-notice-lovelace')).toBe(false);
+    });
+
+    function noticeHashes(harness) {
+        const content = harness.createdElements.find((element) => element.tagName === 'DIV' && element.innerHTML.includes('bubble-migration-notice-hashes'));
+        if (!content) return [];
+        const list = content.innerHTML.slice(content.innerHTML.indexOf('bubble-migration-notice-hashes'));
+        return [...list.slice(0, list.indexOf('</p>')).matchAll(/<span[^>]*>([^<]*)<\/span>/g)].map((match) => match[1]);
+    }
+
+    function closeNotice(harness) {
+        harness.createdElements.find((element) => element.tagName === 'HA-DIALOG')?.dispatchFakeEvent('closed');
+    }
+
+    test('lists the hash of every legacy pop-up that opened it, once each and escaped', () => {
+        const harness = installMigrationNoticeHarness();
+        setLocationPathname('/lovelace/living-room');
+
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#kitchen');
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, 'bedroom');
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#kitchen');
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#a<b');
+        harness.runDeferredCallback();
+
+        expect(noticeHashes(harness)).toEqual(['#kitchen', '#bedroom', '#a&lt;b']);
+        closeNotice(harness);
+    });
+
+    test('lists the legacy pop-ups of the view as configured, even the ones not on the page', () => {
+        const harness = installMigrationNoticeHarness();
+        setLocationPathname('/lovelace/salon');
+        const huiRoot = {
+            isConnected: true,
+            lovelace: {
+                config: {
+                    views: [{
+                        path: 'salon',
+                        cards: [
+                            { type: 'grid', cards: [{ type: 'custom:bubble-card', card_type: 'pop-up', hash: '#in-grid' }, buttonCard] },
+                            { type: 'vertical-stack', cards: [{ type: 'custom:bubble-card', card_type: 'pop-up', hash: '#in-stack' }, buttonCard] },
+                            { type: 'custom:bubble-card', card_type: 'pop-up', hash: '#migrated', cards: [buttonCard] },
+                        ],
+                    }],
+                },
+            },
+        };
+        const shadowHost = (child) => ({ shadowRoot: { querySelector: () => child } });
+        globalThis.document.querySelector = (selector) => (
+            selector === 'body > home-assistant' ? shadowHost(shadowHost(shadowHost(huiRoot))) : null
+        );
+
+        // Only the grid one is rendered, the stack one is closed and out of the page.
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#in-grid');
+        harness.runDeferredCallback();
+
+        expect(noticeHashes(harness)).toEqual(['#in-grid', '#in-stack']);
+        huiRoot.isConnected = false;
+        closeNotice(harness);
+    });
+
+    // #2677: streamline-card renders the pop-up before it has hass, so before
+    // its cards_javascript gave it cards, then hands the same card its cards.
+    const popUpCard = (hash) => ({ config: { type: 'custom:bubble-card', card_type: 'pop-up', hash } });
+    const noticeOpened = (harness) => harness.createdElements.some((element) => element.tagName === 'HA-DIALOG');
+
+    test('stays closed when the pop-up that asked for it has its cards by the time it opens', () => {
+        const harness = installMigrationNoticeHarness();
+        setLocationPathname('/lovelace/streamline');
+        const card = popUpCard('#room');
+
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#room', card);
+        card.config = { ...card.config, cards: [buttonCard] };
+        harness.runDeferredCallback();
+
+        expect(noticeOpened(harness)).toBe(false);
+    });
+
+    test('still opens for a legacy pop-up rendered after one that got its cards', () => {
+        let harness = installMigrationNoticeHarness();
+        setLocationPathname('/lovelace/streamline-then-legacy');
+        const wrapped = popUpCard('#wrapped');
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#wrapped', wrapped);
+        wrapped.config = { ...wrapped.config, cards: [] };
+        harness.runDeferredCallback();
+
+        harness = installMigrationNoticeHarness();
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#legacy', popUpCard('#legacy'));
+        harness.runDeferredCallback();
+
+        expect(noticeHashes(harness)).toEqual(['#legacy']);
+        closeNotice(harness);
+    });
+
+    test('lists only the pop-ups still waiting for cards when it opens', () => {
+        const harness = installMigrationNoticeHarness();
+        setLocationPathname('/lovelace/mixed');
+        const wrapped = popUpCard('#wrapped');
+
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#wrapped', wrapped);
+        maybeShowMigrationNotice({ panelUrl: 'lovelace' }, '#legacy', popUpCard('#legacy'));
+        wrapped.config = { ...wrapped.config, cards: [buttonCard] };
+        harness.runDeferredCallback();
+
+        expect(noticeHashes(harness)).toEqual(['#legacy']);
+        closeNotice(harness);
     });
 });
 
@@ -465,6 +580,114 @@ describe('findLegacyPopUpStack', () => {
             matchHash: legacyPopupConfig.hash,
             currentViewPath: ['views', 1],
         })).toBeNull();
+    });
+});
+
+describe('legacy pop-ups held by a grid card', () => {
+    const gridPopupConfig = {
+        type: 'custom:bubble-card',
+        card_type: 'pop-up',
+        hash: '#grid-legacy',
+        name: 'In a grid',
+    };
+    const viewWithGrid = (grid) => ({ views: [{ path: 'v', cards: [grid] }] });
+
+    // The content of a legacy pop-up was always one card under the other, the
+    // columns and squares of the grid holding it never showed inside it.
+    test('finds the pop-up and migrates its cards as it showed them, one under the other', () => {
+        const grid = {
+            type: 'grid',
+            columns: 3,
+            square: true,
+            title: 'Room',
+            grid_options: { columns: 6 },
+            cards: [gridPopupConfig, buttonCard, separatorCard],
+        };
+
+        const result = findLegacyPopUpStack(viewWithGrid(grid), gridPopupConfig);
+
+        expect(result.stackPath).toEqual(['views', 0, 'cards', 0]);
+        expect(result.contentCards).toEqual([buttonCard, separatorCard]);
+        expect(result.standaloneConfig.cards).toEqual([
+            { ...buttonCard, grid_options: { columns: 12 } },
+            { ...separatorCard, grid_options: { columns: 12 } },
+        ]);
+    });
+
+    test('migrates a pop-up alone in its grid with no content', () => {
+        const result = findLegacyPopUpStack(viewWithGrid({ type: 'grid', columns: 3, cards: [gridPopupConfig] }), gridPopupConfig);
+
+        expect(result.contentCards).toEqual([]);
+        expect(result.standaloneConfig.cards).toEqual([]);
+    });
+
+    // A grid hidden by its conditions kept its legacy pop-up from opening.
+    test('the pop-up takes the conditions and the placement of the grid it replaces', () => {
+        const grid = {
+            type: 'grid',
+            columns: 2,
+            grid_options: { columns: 6, rows: 2 },
+            view_layout: { position: 'sidebar' },
+            visibility: [{ condition: 'state', entity: 'sun.sun', state: 'below_horizon' }],
+            cards: [gridPopupConfig, buttonCard],
+        };
+
+        const result = findLegacyPopUpStack(viewWithGrid(grid), gridPopupConfig);
+
+        expect(result.standaloneConfig).toMatchObject({
+            grid_options: { columns: 6, rows: 2 },
+            view_layout: { position: 'sidebar' },
+            visibility: [{ condition: 'state', entity: 'sun.sun', state: 'below_horizon' }],
+        });
+        // A copy, the dashboard being migrated is left as it was.
+        expect(result.standaloneConfig.visibility).not.toBe(grid.visibility);
+        expect(grid.visibility).toHaveLength(1);
+    });
+
+    test('keeps the conditions of the pop-up after the ones of its container', () => {
+        const popup = { ...gridPopupConfig, visibility: [{ condition: 'screen', media_query: '(min-width: 600px)' }] };
+        const stack = { type: 'vertical-stack', visibility: [{ condition: 'user', users: ['abc'] }], cards: [popup, buttonCard] };
+
+        const result = findLegacyPopUpStack(viewWithGrid(stack), popup);
+
+        expect(result.standaloneConfig.visibility).toEqual([
+            { condition: 'user', users: ['abc'] },
+            { condition: 'screen', media_query: '(min-width: 600px)' },
+        ]);
+    });
+
+    test('adds nothing when the container has no conditions and no placement', () => {
+        const result = findLegacyPopUpStack(viewWithGrid({ type: 'grid', columns: 2, cards: [gridPopupConfig, buttonCard] }), gridPopupConfig);
+
+        expect(Object.keys(result.standaloneConfig).sort()).toEqual([...Object.keys(gridPopupConfig), 'cards'].sort());
+    });
+
+    test('never takes a section of a sections view for the grid holding a pop-up', () => {
+        const lovelaceConfig = {
+            views: [{ type: 'sections', sections: [{ type: 'grid', cards: [gridPopupConfig, buttonCard] }] }],
+        };
+
+        expect(findLegacyPopUpStack(lovelaceConfig, gridPopupConfig)).toBeNull();
+    });
+
+    test('still finds a grid card inside a section', () => {
+        const lovelaceConfig = {
+            views: [{ type: 'sections', sections: [{ type: 'grid', cards: [{ type: 'grid', columns: 2, cards: [gridPopupConfig, buttonCard] }] }] }],
+        };
+
+        expect(findLegacyPopUpStack(lovelaceConfig, gridPopupConfig).stackPath).toEqual(['views', 0, 'sections', 0, 'cards', 0]);
+    });
+
+    test('replaces the grid with the standalone pop-up in the dashboard', () => {
+        const lovelaceConfig = viewWithGrid({ type: 'grid', columns: 2, cards: [gridPopupConfig, buttonCard] });
+
+        const migration = migrateLegacyPopUpLovelaceConfig(lovelaceConfig, gridPopupConfig);
+
+        expect(migration.config.views[0].cards).toEqual([{
+            ...gridPopupConfig,
+            cards: [{ ...buttonCard, grid_options: { columns: 12 } }],
+        }]);
+        expect(lovelaceConfig.views[0].cards[0].type).toBe('grid');
     });
 });
 

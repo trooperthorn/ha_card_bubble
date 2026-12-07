@@ -2,8 +2,10 @@
 // provides, in every source module and stylesheet at build time, so no
 // upstream file has to be edited. When upstream stops using a name, the rename
 // finds nothing to replace.
-//   - ha-formfield: removed in home-assistant/frontend#54200 (2026.11); the
-//     fork ships its own bubble-formfield (src/fork/bubble-formfield.js).
+//   - ha-formfield: removed in home-assistant/frontend#54200 (2026.11).
+//     Upstream v3.4.3 ships bubble-formfield
+//     (src/components/editor/bubble-formfield.js) and no longer writes
+//     ha-formfield; the rename stays as a guard and now finds nothing.
 //   - mwc-icon-button, mwc-button: no longer registered by the frontend (absent
 //     at 20260930.2), so they rendered unstyled and could not be focused.
 //     ha-icon-button renders its slotted icon when it has no `path`, and

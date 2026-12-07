@@ -1,4 +1,4 @@
-import { getPopupStyle, POPUP_STYLE_CLASSIC, POPUP_STYLE_HOME_ASSISTANT } from "./style.js";
+import { getPopupStyle, hasFullHeightSheet, POPUP_STYLE_CLASSIC, POPUP_STYLE_HOME_ASSISTANT } from "./style.js";
 import { getBackdrop, hideExistingBackdrop, releaseBackdropContext } from "./backdrop.js";
 import { callAction } from "../../tools/tap-actions.js";
 import { toggleBodyScroll, keptHistoryState } from "../../tools/utils.js";
@@ -9,13 +9,11 @@ import { schedulePopupCardModulePreload } from './cards/preload.js';
 import { invalidateWakeSyncCache } from "./index.js";
 import { HA_CARD_WRAPPER_TAG, isDialogNode, isHaCardWrapper } from '../../tools/ha-boundary.js';
 import { startContentInsetSync } from '../../tools/content-inset.js';
-// Fork patch (ha_card_bubble): namespace import so upstream's test mocks of
-// this module, which predate refreshContentInset, keep working unchanged.
-import * as contentInset from '../../tools/content-inset.js';
 import { runWithInstantSliderWrites } from '../../components/slider/instant-writes.js';
 import { flushDeferredCardUpdates } from '../../tools/deferred-card-updates.js';
 import { holdScrollingEffects } from '../../tools/text-scrolling.js';
 import { monotonicNow } from '../../tools/monotonic-time.js';
+import { getViewportSize } from '../../tools/viewport.js';
 
 // Re-exported so the pop-up runtime keeps one import surface for its callers.
 export { isDialogNode };
@@ -34,9 +32,25 @@ export const BUBBLE_URL_EVENT = 'bubble-card-location-changed';
 
 function resetPopupScroll(context) {
     const container = context.elements?.popUpContainer;
-    if (container) {
-        container.scrollTop = 0;
+    if (!container) {
+        return;
     }
+
+    // Writing scrollTop makes the browser lay the whole content out first, and
+    // the close did it on content it takes down right after, about 12 ms per
+    // close on a throttled phone. The scroll listener of the container already
+    // knows whether the content left the top, so a pop-up nobody scrolled
+    // keeps its offset of 0 without that write.
+    if (container._bubbleScrollMaskAdded && !container._bubbleScrolledFromTop) {
+        return;
+    }
+
+    container.scrollTop = 0;
+
+    // The scroll event of this write may never come, since the close hides the
+    // shell right after, so the flag and the header shadow are set back here.
+    container._bubbleScrolledFromTop = false;
+    container.closest?.('.bubble-pop-up')?.classList.remove('is-scrolled');
 }
 
 export { shouldHoldDashboardHassUpdate } from './hass-gate.js';
@@ -139,8 +153,11 @@ function scheduleStandaloneFrame(context, frameKey, callback) {
 }
 
 function isAdaptiveDialogRenderedAsBottomSheet() {
-    const viewportWidth = typeof window?.innerWidth === 'number' ? window.innerWidth : Number.POSITIVE_INFINITY;
-    const viewportHeight = typeof window?.innerHeight === 'number' ? window.innerHeight : Number.POSITIVE_INFINITY;
+    // Read from the size kept by viewport.js. Asked for on every open, a fresh
+    // read of the window forced the style of the shell just created.
+    const viewport = getViewportSize();
+    const viewportWidth = typeof viewport?.width === 'number' ? viewport.width : Number.POSITIVE_INFINITY;
+    const viewportHeight = typeof viewport?.height === 'number' ? viewport.height : Number.POSITIVE_INFINITY;
     return !(viewportWidth >= 871 && viewportHeight >= 501);
 }
 
@@ -476,15 +493,19 @@ function unparkShell(popUp) {
     style.transform = '';
 }
 
+function clearShellTransition(popUp) {
+    if (typeof popUp.style.removeProperty === 'function') {
+        popUp.style.removeProperty('transition');
+    }
+    popUp.style.transition = '';
+}
+
 function restoreShellTransition(popUp) {
     if (!isShellTransitionDisabled(popUp)) {
         return;
     }
 
-    if (typeof popUp.style.removeProperty === 'function') {
-        popUp.style.removeProperty('transition');
-    }
-    popUp.style.transition = '';
+    clearShellTransition(popUp);
 }
 
 function setStandalonePopupState(popUp, open, transitionClass = null) {
@@ -531,7 +552,9 @@ export function getPopupMode(config) {
     // The more info dialog of Home Assistant adapts to the page, a sheet docked
     // to the bottom on a narrow screen and a centred dialog on a wide one. The
     // style that reproduces it therefore brings that geometry with it rather
-    // than leaving it to a second setting the user would have to find.
+    // than leaving it to a second setting the user would have to find. What
+    // popup_mode still decides there is the height of the sheet, which is not
+    // a geometry of its own and is answered by hasFullHeightSheet.
     if (getPopupStyle(config) === POPUP_STYLE_HOME_ASSISTANT) return POPUP_MODE_ADAPTIVE_DIALOG;
     if (config?.popup_mode === POPUP_MODE_FIT_CONTENT) return POPUP_MODE_FIT_CONTENT;
     if (config?.popup_mode === POPUP_MODE_CENTERED) return POPUP_MODE_CENTERED;
@@ -568,6 +591,7 @@ export function syncPopupModeClasses(popUp, config) {
     popUp.classList.toggle('popup-mode-adaptive-dialog', popupMode === POPUP_MODE_ADAPTIVE_DIALOG);
     popUp.classList.toggle('popup-mode-with-bottom-offset', hasPopupBottomOffset(config));
     popUp.classList.toggle('popup-mode-full-width-on-mobile', hasPopupFullWidthOnMobile(config));
+    popUp.classList.toggle('popup-mode-full-height-sheet', hasFullHeightSheet(config));
     return popupMode;
 }
 
@@ -1144,6 +1168,7 @@ if (!window.__bubbleLocationDeduperAdded) {
     try {
         let pendingHashBase = null;
         let pendingHashPushed = false;
+        let pendingHashFrom;
         let guardNextNoHash = false;
         let pendingPreviousHash = "";
         let lastKnownHash = window.location.hash || "";
@@ -1163,6 +1188,12 @@ if (!window.__bubbleLocationDeduperAdded) {
                 // all, so in both cases there is nothing of ours to take back
                 // and going back would leave the dashboard entirely.
                 pendingHashPushed = event?.detail?.replace !== true;
+                // Home Assistant's navigate() writes on the entry it pushes the
+                // page it came from. Opened from another page or another view,
+                // the entry below is that page, and going back would leave the
+                // view of the pop-up (#2673). Our own addHash() writes nothing,
+                // and always pushes from the view it stays on.
+                pendingHashFrom = history.state?.from;
                 pendingHashBase = base;
                 guardNextNoHash = false;
                 pendingPreviousHash = lastKnownHash || "";
@@ -1174,6 +1205,7 @@ if (!window.__bubbleLocationDeduperAdded) {
                 guardNextNoHash = false;
                 pendingHashBase = null;
                 pendingHashPushed = false;
+                pendingHashFrom = undefined;
                 pendingPreviousHash = "";
                 lastKnownHash = window.location.hash || "";
                 return;
@@ -1184,6 +1216,7 @@ if (!window.__bubbleLocationDeduperAdded) {
                 pendingHashBase &&
                 base === pendingHashBase &&
                 pendingHashPushed &&
+                (pendingHashFrom === undefined || pendingHashFrom === window.location.pathname) &&
                 !pendingPreviousHash
             ) {
                 // Having pushed the entry ourselves only makes the back safe
@@ -1203,6 +1236,7 @@ if (!window.__bubbleLocationDeduperAdded) {
 
             pendingHashBase = null;
             pendingHashPushed = false;
+            pendingHashFrom = undefined;
             pendingPreviousHash = "";
             lastKnownHash = window.location.hash || "";
         };
@@ -1545,7 +1579,7 @@ function schedulePopupBodyScrollLock(context) {
                 return;
             }
 
-            toggleBodyScroll(true);
+            toggleBodyScroll(true, context.popUp);
         });
     };
 
@@ -1908,7 +1942,7 @@ function openStandalonePopup(context, instant = false) {
                 setPopupOpeningMarker(context, false);
             }
             setStandalonePopupState(popUp, true);
-            toggleBodyScroll(true);
+            toggleBodyScroll(true, popUp);
             triggerQuickOpenAnimation(context);
             requestAnimationFrame(() => {
                 try {
@@ -2295,8 +2329,18 @@ function syncEventListeners(listeners, enabled) {
 // Drops the priority too: the slide-to-close drag writes its offset as
 // `!important` so it outranks the mode blocks, and an assignment alone would
 // leave that declaration standing on engines that do not mirror it back.
+//
+// A slide-to-close release hands the shell a transition of its own along with
+// that transform, timed on the finger for the one close it drives. It goes with
+// the transform, so the next open slides on the stylesheet's again. The kill
+// switch is not one of those, the open lifts it on its own schedule.
 function clearPopupInlineTransform(context) {
-    unparkShell(context.popUp);
+    const { popUp } = context;
+    unparkShell(popUp);
+
+    if (popUp?.style?.transition && !isShellTransitionDisabled(popUp)) {
+        clearShellTransition(popUp);
+    }
 }
 
 function ensurePopupListenerBindings(context) {
@@ -2625,8 +2669,6 @@ function closeAllPopupsExcept(exceptContext) {
 }
 
 export function openPopup(context, instant = false) {
-    // Fork patch (ha_card_bubble, upstream #2641): see refreshContentInset().
-    contentInset.refreshContentInset?.();
     normalizePopupBeforeOpen(context);
 
     if (context.popUp.classList.contains('is-popup-opened')) {
@@ -2991,10 +3033,10 @@ export function registerPopupContext(context) {
     const hash = context.config.hash;
     if (!hash) return;
 
-    // Keep publishing where the dashboard content starts, so pop-ups centre on
-    // the area HA actually renders into instead of on a sidebar-width token
-    // that outlives the sidebar. Idempotent, and re-entered on every tick so a
-    // dashboard swap or a late boot is picked up.
+    // Where the dashboard content starts, so pop-ups centre on the area HA
+    // actually renders into. Measured only on the versions of Home Assistant
+    // that do not publish it themselves. Idempotent and cheap, and re-entered
+    // on every tick so a dashboard swap or a late boot is picked up.
     startContentInsetSync();
 
     // Idle-time warm-ups (once per context): the card modules this pop-up
@@ -3168,8 +3210,16 @@ export function cleanupPopupRuntime(context) {
     // reference to this context and must not outlive it.
     invalidateWakeSyncCache();
 
+    // The backdrop and the page scroll lock are shared by every pop-up. When
+    // Home Assistant fetches the dashboard again, back from a long time in the
+    // background, it builds every card anew and the new pop-up opens on the
+    // hash still in the URL. This card's teardown waits one task since #2589,
+    // so it comes after that open and must leave the backdrop and the lock to
+    // the pop-up that holds them now.
+    const anotherPopupOpen = popupState.activePopups.size > 0;
+
     try {
-        if (visuallyOpen) {
+        if (visuallyOpen && !anotherPopupOpen) {
             toggleBackdrop(context, false);
         }
     } catch (_) {}
@@ -3183,5 +3233,7 @@ export function cleanupPopupRuntime(context) {
         hideExistingBackdrop();
     }
 
-    toggleBodyScroll(false);
+    if (!anotherPopupOpen) {
+        toggleBodyScroll(false);
+    }
 }

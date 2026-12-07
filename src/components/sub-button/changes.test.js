@@ -11,7 +11,7 @@ jest.unstable_mockModule('../../tools/utils.js', () => ({
     getStateSurfaceColor: jest.fn(),
     getState: jest.fn(),
     getStyleGeneration: jest.fn(() => 1),
-    isSurfaceColorLight: jest.fn(() => false),
+    getSurfaceIconTone: jest.fn(() => null),
     isTimerEntity: jest.fn(),
     timerTimeRemaining: jest.fn(),
     computeDisplayTimer: jest.fn(),
@@ -46,6 +46,7 @@ jest.unstable_mockModule('./create.js', () => ({
 }));
 jest.unstable_mockModule('../base-card/index.js', () => ({
     updateContentContainerFixedClass: jest.fn(),
+    syncMainButtonsBottomClass: jest.fn(),
 }));
 jest.unstable_mockModule('./types/default/index.js', () => ({ handleDefaultSubButton: jest.fn() }));
 jest.unstable_mockModule('./types/dropdown/index.js', () => ({ handleDropdownSubButton: jest.fn() }));

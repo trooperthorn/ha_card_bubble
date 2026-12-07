@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Les dette på eit anna språk](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Les dette på eit anna språk](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card er ei minimalistisk og tilpassbar kortsamling for Home Assistant, med moderne pop-up-vindauge og ein integrert Module Store med over 100 modular laga av fellesskapet.
 
@@ -171,8 +171,8 @@ Dette kortet lèt deg lage ein pop-up med kva innhald du vil. Kvar pop-up er **s
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Påkravd** | Ein unik hash (t.d. `'#kitchen'`) med ' ' | Slik opnar du pop-uppen din |
 | `popup_style` | string | Valfritt | `bubble` (standard), `classic` eller `home-assistant` | Definerer det visuelle utsjånaden til pop-uppen |
-| `popup_mode` | string | Valfritt | `default` (standard), `fit-content`, `centered` eller `adaptive-dialog` | Definerer oppsettmodusen til pop-uppen |
-| `with_bottom_offset` | boolean | Valfritt | `true` eller `false` (standard) | Berre brukt med `popup_mode: fit-content` eller `adaptive-dialog`. Legg til ein botnforskyving på mobil, nyttig når dashbordet ditt har eit bunnkort. |
+| `popup_mode` | string | Valfritt | `default` (standard), `fit-content`, `centered` eller `adaptive-dialog` | Definerer oppsettmodusen til pop-uppen. Med `popup_style: home-assistant` blir berre `default` (full høgde på mobil, som "Meir info"-panelet) og `adaptive-dialog` (tilpassa innhaldet på mobil) brukte. |
+| `with_bottom_offset` | boolean | Valfritt | `true` eller `false` (standard) | Berre brukt med `popup_mode: fit-content` eller `adaptive-dialog`, og med `popup_style: home-assistant`. Legg til ein botnforskyving på mobil, nyttig når dashbordet ditt har eit bunnkort. |
 | `full_width_on_mobile` | boolean | Valfritt | `true` eller `false` (standard) | Berre brukt med `popup_mode: centered`. Utvidar pop-uppen til full skjermbreidd på mobil, nyttig på mindre skjermar. |
 | `performance_mode` | string | Valfritt | `default` (standard) eller `performance` | Optimaliserer opningsanimasjonen til pop-uppen. `performance` forseinkar innhaldsvisinga og bakgrunnsuskarpinga litt, og slår også av bakgrunnsuskarping viss det er sett. |
 | `auto_close` | string | Valfritt | Ei tidsgrense i millisekund (t.d. `10000` for 10s) | Lukk pop-uppen automatisk etter ei tidsgrense |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Dette kortet lèt deg leggje til ein nedtrekksmeny for `input_select`/`select`-entitetane dine. Dette kortet støttar òg underknappar og alle dei felles funksjonane i Bubble Card.
 
-Det fungerer òg med kva entitet som helst som har vala sine i ei attributtliste: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` og `preset_modes` på ein klima-entitet, `available_modes` på ein luftfuktar, `operation_list` på ein varmtvasstank, `effect_list` på eit lys, `source_list` og `sound_mode_list` på ein mediespelar.
+Det fungerer òg med kva entitet som helst som har vala sine i ei attributtliste. Det dekkjer `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` og `preset_modes` på ein klima-entitet, `preset_modes` og `direction` på ei vifte, `available_modes` på ein luftfuktar, `operation_list` på ein varmtvasstank, `effect_list` på eit lys, `source_list` og `sound_mode_list` på ein mediespelar, `fan_speed_list` på ein støvsugar og `activity_list` på ein fjernkontroll. Eit alarmkontrollpanel tilbyr modusane sine med `alarm_modes`, og når ein modus krev ein kode, kjem det opp eit tastatur i menyen for å skrive han inn.
 
 > [!TIP]
 > Du kan òg ha select-underknappar viss du vil, denne funksjonen er tilgjengeleg i alle korta som støttar underknappar.
@@ -2750,7 +2750,7 @@ Bubble Card snakkar språket ditt. Redigeringsverktøyet er omsett til dei 64 sp
 
 Nedst i redigeringsverktøyet, ved sida av versjonsnummeret, følgjer ein **Automatisk**-brytar språket i Home Assistant. Slå han av, så går heile redigeringsverktøyet tilbake til engelsk, noko som er praktisk når du følgjer ei rettleiing eller melder frå om eit problem. Valet ditt blir hugsa i nettlesaren.
 
-Denne dokumentasjonen er òg omsett, [til 62 språk](languages.md), alle bortsett frå britisk engelsk, som viser originalen. Desse sidene er opne for alle, så ei formulering som ikkje stemmer med din eigen Home Assistant kan rettast med eit par klikk. Den engelske versjonen er framleis referansen for sjølve innhaldet.
+Denne dokumentasjonen er òg omsett, [til 62 språk](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), alle bortsett frå britisk engelsk, som viser originalen. Desse sidene er opne for alle, så ei formulering som ikkje stemmer med din eigen Home Assistant kan rettast med eit par klikk. Den engelske versjonen er framleis referansen for sjølve innhaldet.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Har du spørsmål eller tankar om Bubble Card? Vil du dele dashborda eller oppda
 
 Bidrag er velkomne! Anten det er feilrettingar, nye funksjonar, omsetjingar eller forbetringar av dokumentasjonen, ikkje nøl med å opne ein pull request.
 
-Før du set i gang, les [utviklarrettleiinga](DEVELOPERS.md) som forklarer korleis du set opp det lokale miljøet ditt, byggjer prosjektet og testar endringane dine.
+Før du set i gang, les [utviklarrettleiinga](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) som forklarer korleis du set opp det lokale miljøet ditt, byggjer prosjektet og testar endringane dine.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

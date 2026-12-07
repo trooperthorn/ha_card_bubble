@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lexojeni këtë në një gjuhë tjetër](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lexojeni këtë në një gjuhë tjetër](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card është një koleksion kartash minimaliste dhe të personalizueshme për Home Assistant, me pop-up modernë dhe një Module Store të integruar me mbi 100 module të krijuara nga komuniteti.
 
@@ -171,8 +171,8 @@ Kjo kartë ju lejon të krijoni një pop-up me çfarëdo lloj përmbajtjeje. Çd
 | --- | --- | --- | --- | --- |
 | `hash` | string | **E detyrueshme** | Çdo hash unik (p.sh. `'#kitchen'`) me ' ' | Kjo është si do ta hapni pop-up-in tuaj |
 | `popup_style` | string | Opsionale | `bubble` (parazgjedhje), `classic` ose `home-assistant` | Përcakton stilin vizual të pop-up-it |
-| `popup_mode` | string | Opsionale | `default` (parazgjedhje), `fit-content`, `centered` ose `adaptive-dialog` | Përcakton mënyrën e faqosjes së pop-up-it |
-| `with_bottom_offset` | boolean | Opsionale | `true` ose `false` (parazgjedhje) | Përdoret vetëm me `popup_mode: fit-content` ose `adaptive-dialog`. Aplikon një zhvendosje në fund në mobile, e dobishme kur dashboard-i juaj përfshin një kartë footer. |
+| `popup_mode` | string | Opsionale | `default` (parazgjedhje), `fit-content`, `centered` ose `adaptive-dialog` | Përcakton mënyrën e faqosjes së pop-up-it. Me `popup_style: home-assistant`, përdoren vetëm `default` (lartësi e plotë në mobile, si paneli "More info") dhe `adaptive-dialog` (sipas përmbajtjes në mobile). |
+| `with_bottom_offset` | boolean | Opsionale | `true` ose `false` (parazgjedhje) | Përdoret vetëm me `popup_mode: fit-content` ose `adaptive-dialog`, si dhe me `popup_style: home-assistant`. Aplikon një zhvendosje në fund në mobile, e dobishme kur dashboard-i juaj përfshin një kartë footer. |
 | `full_width_on_mobile` | boolean | Opsionale | `true` ose `false` (parazgjedhje) | Përdoret vetëm me `popup_mode: centered`. Zgjeron pop-up-in në gjerësi të plotë ekrani në mobile, e dobishme në ekrane më të vogla. |
 | `performance_mode` | string | Opsionale | `default` (parazgjedhje) ose `performance` | Optimizon animacionin e hapjes së pop-up-it. `performance` vonon pak renderimin e përmbajtjes dhe blurimin e sfondit, dhe çaktivizon edhe blurin e backdrop-it nëse është vendosur. |
 | `auto_close` | string | Opsionale | Një afat kohor në milisekonda (p.sh. `10000` për 10s) | Mbyll automatikisht pop-up-in pas një afati kohor |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Kjo kartë ju lejon të shtoni një menu rënëse (dropdown) për entitetet tuaja `input_select` / `select`. Kjo kartë mbështet gjithashtu nën-butonat dhe të gjitha veçoritë e zakonshme të Bubble Card.
 
-Funksionon gjithashtu me çdo entitet që i shfaq opsionet e veta si listë atributesh: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` dhe `preset_modes` te një klimë, `available_modes` te një lagështues, `operation_list` te një ngrohës uji, `effect_list` te një dritë, `source_list` dhe `sound_mode_list` te një luajtës multimedial.
+Funksionon gjithashtu me çdo entitet që i shfaq opsionet e veta si listë atributesh. Kjo përfshin `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` dhe `preset_modes` te një klimë, `preset_modes` dhe `direction` te një ventilator, `available_modes` te një lagështues, `operation_list` te një ngrohës uji, `effect_list` te një dritë, `source_list` dhe `sound_mode_list` te një luajtës multimedial, `fan_speed_list` te një fshesë me korrent dhe `activity_list` te një telekomandë. Një panel kontrolli i alarmit i ofron mënyrat e veta me `alarm_modes`, dhe kur një mënyrë kërkon një kod, në meny shfaqet një tastierë për ta shkruar.
 
 > [!TIP]
 > Mund të keni gjithashtu nën-butona përzgjedhjeje nëse dëshironi, kjo veçori është e disponueshme në të gjitha kartat që mbështesin nën-butonat.
@@ -2750,7 +2750,7 @@ Bubble Card flet gjuhën tuaj. Editori i tij është përkthyer në 64 gjuhët q
 
 Në fund të editorit, pranë numrit të versionit, një çelës **Automatik** ndjek gjuhën e Home Assistant tuaj. Fikeni dhe i gjithë editori kthehet në anglisht, gjë që është e dobishme për të ndjekur një udhëzues ose për të raportuar një problem. Zgjedhja juaj mbahet mend në shfletuesin tuaj.
 
-Edhe ky dokumentacion është përkthyer, [në 62 gjuhë](languages.md), në të gjitha përveç anglishtes britanike, e cila përdor origjinalin. Ato faqe janë të hapura për të gjithë, kështu që një formulim që nuk përputhet me Home Assistant tuaj mund të rregullohet me pak klikime. Versioni në anglisht mbetet referenca për vetë përmbajtjen.
+Edhe ky dokumentacion është përkthyer, [në 62 gjuhë](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), në të gjitha përveç anglishtes britanike, e cila përdor origjinalin. Ato faqe janë të hapura për të gjithë, kështu që një formulim që nuk përputhet me Home Assistant tuaj mund të rregullohet me pak klikime. Versioni në anglisht mbetet referenca për vetë përmbajtjen.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Keni pyetje ose mendime rreth Bubble Card? Doni të ndani dashboard-et ose zbuli
 
 Kontributet janë të mirëpritura! Qofshin rregullime gabimesh, veçori të reja, përkthime, ose përmirësime dokumentacioni, mos hezitoni të hapni një pull request.
 
-Përpara se të filloni, ju lutemi lexoni [udhëzuesin për zhvilluesit](DEVELOPERS.md) i cili shpjegon si të konfiguroni mjedisin tuaj lokal, të ndërtoni projektin dhe të testoni ndryshimet tuaja.
+Përpara se të filloni, ju lutemi lexoni [udhëzuesin për zhvilluesit](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) i cili shpjegon si të konfiguroni mjedisin tuaj lokal, të ndërtoni projektin dhe të testoni ndryshimet tuaja.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

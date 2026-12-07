@@ -7,9 +7,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[اقرأ هذه الصفحة بلغة أخرى](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[اقرأ هذه الصفحة بلغة أخرى](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card هي مجموعة بطاقات بسيطة وقابلة للتخصيص لـ Home Assistant، تتميز بنوافذ منبثقة عصرية وبمتجر Module Store مدمج يضم أكثر من 100 وحدة من صنع المجتمع.
 
@@ -173,8 +173,8 @@ Bubble Card هي مجموعة بطاقات بسيطة وقابلة للتخصي�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **مطلوب** | أي رمز hash فريد (مثل `'#kitchen'`) بين علامتي ' ' | بهذه الطريقة ستفتح نافذتك المنبثقة |
 | `popup_style` | string | اختياري | `bubble` (افتراضي)، `classic` أو `home-assistant` | يحدد النمط المرئي للنافذة المنبثقة |
-| `popup_mode` | string | اختياري | `default` (افتراضي)، `fit-content`، `centered` أو `adaptive-dialog` | يحدد وضع تخطيط النافذة المنبثقة |
-| `with_bottom_offset` | boolean | اختياري | `true` أو `false` (افتراضي) | يُستخدم فقط مع `popup_mode: fit-content` أو `adaptive-dialog`. يطبّق إزاحة سفلية على الهاتف، مفيد عندما تتضمن لوحة التحكم لديك بطاقة تذييل. |
+| `popup_mode` | string | اختياري | `default` (افتراضي)، `fit-content`، `centered` أو `adaptive-dialog` | يحدد وضع تخطيط النافذة المنبثقة. مع `popup_style: home-assistant`، يُستخدم فقط `default` (ارتفاع كامل على الهاتف، مثل لوحة "مزيد من المعلومات") و`adaptive-dialog` (ملاءمة المحتوى على الهاتف). |
+| `with_bottom_offset` | boolean | اختياري | `true` أو `false` (افتراضي) | يُستخدم فقط مع `popup_mode: fit-content` أو `adaptive-dialog`، وكذلك مع `popup_style: home-assistant`. يطبّق إزاحة سفلية على الهاتف، مفيد عندما تتضمن لوحة التحكم لديك بطاقة تذييل. |
 | `full_width_on_mobile` | boolean | اختياري | `true` أو `false` (افتراضي) | يُستخدم فقط مع `popup_mode: centered`. يوسّع النافذة المنبثقة لتملأ عرض الشاشة بالكامل على الهاتف، مفيد على الشاشات الأصغر. |
 | `performance_mode` | string | اختياري | `default` (افتراضي) أو `performance` | يحسّن حركة فتح النافذة المنبثقة. يؤخر `performance` قليلًا عرض المحتوى وضبابية الخلفية، ويعطّل أيضًا ضبابية الطبقة الخلفية إذا كانت مضبوطة. |
 | `auto_close` | string | اختياري | مهلة بالمللي ثانية (مثل `10000` لعشر ثوانٍ) | إغلاق النافذة المنبثقة تلقائيًا بعد انقضاء المهلة |
@@ -726,7 +726,7 @@ icon_close: mdi:roller-shade-closed
 
 تتيح لك هذه البطاقة إضافة قائمة منسدلة لكيانات `input_select` / `select` الخاصة بك. تدعم هذه البطاقة أيضًا الأزرار الفرعية وجميع ميزات Bubble Card المشتركة.
 
-تعمل أيضًا مع أي كيان يعرض خياراته على شكل قائمة سمات: `hvac_modes` و`fan_modes` و`swing_modes` و`swing_horizontal_modes` و`preset_modes` في كيان التكييف، و`available_modes` في المرطب، و`operation_list` في سخان المياه، و`effect_list` في الإضاءة، و`source_list` و`sound_mode_list` في مشغل الوسائط.
+تعمل أيضًا مع أي كيان يعرض خياراته على شكل قائمة سمات. يشمل ذلك `hvac_modes` و`fan_modes` و`swing_modes` و`swing_horizontal_modes` و`preset_modes` في كيان التكييف، و`preset_modes` و`direction` في المروحة، و`available_modes` في المرطب، و`operation_list` في سخان المياه، و`effect_list` في الإضاءة، و`source_list` و`sound_mode_list` في مشغل الوسائط، و`fan_speed_list` في المكنسة الكهربائية، و`activity_list` في جهاز التحكم عن بعد. تعرض لوحة تحكم الإنذار أوضاعها عبر `alarm_modes`، وعندما يتطلب أحد الأوضاع رمزًا، تظهر لوحة أرقام في القائمة لإدخاله.
 
 > [!TIP]
 > يمكنك أيضًا الحصول على أزرار فرعية للاختيار إذا أردت، هذه الميزة متاحة في جميع البطاقات التي تدعم الأزرار الفرعية.
@@ -2752,7 +2752,7 @@ icon_container_color:
 
 في أسفل المحرر، بجوار رقم الإصدار، يتبع مفتاح **تلقائي** لغة Home Assistant لديك. أوقفه فيعود المحرر كله إلى الإنجليزية، وهو أمر مفيد لمتابعة شرح أو للإبلاغ عن مشكلة. ويُحفظ اختيارك في متصفحك.
 
-هذه الوثائق مترجمة أيضًا، [إلى 62 لغة](languages.md)، وهي كل اللغات ما عدا الإنجليزية البريطانية التي تقرأ النص الأصلي. هذه الصفحات مفتوحة للجميع، لذا يمكن تصحيح أي صياغة لا تطابق Home Assistant لديك ببضع نقرات. وتبقى النسخة الإنجليزية هي المرجع للمحتوى نفسه.
+هذه الوثائق مترجمة أيضًا، [إلى 62 لغة](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)، وهي كل اللغات ما عدا الإنجليزية البريطانية التي تقرأ النص الأصلي. هذه الصفحات مفتوحة للجميع، لذا يمكن تصحيح أي صياغة لا تطابق Home Assistant لديك ببضع نقرات. وتبقى النسخة الإنجليزية هي المرجع للمحتوى نفسه.
 
 <br>
 
@@ -2781,7 +2781,7 @@ icon_container_color:
 
 المساهمات مرحّب بها! سواء كانت إصلاحات للأخطاء أو ميزات جديدة أو ترجمات أو تحسينات للتوثيق، لا تتردد في فتح pull request.
 
-قبل البدء، يُرجى قراءة [دليل المطورين](DEVELOPERS.md) الذي يشرح كيفية إعداد بيئتك المحلية وبناء المشروع واختبار تعديلاتك.
+قبل البدء، يُرجى قراءة [دليل المطورين](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) الذي يشرح كيفية إعداد بيئتك المحلية وبناء المشروع واختبار تعديلاتك.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

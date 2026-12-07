@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Llegiu-ho en un altre idioma](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Llegiu-ho en un altre idioma](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card és una col·lecció de targetes minimalista i personalitzable per a Home Assistant, amb pop-ups moderns i un Module Store integrat que compta amb més de 100 mòduls creats per la comunitat.
 
@@ -171,8 +171,8 @@ Aquesta targeta us permet crear un pop-up amb qualsevol contingut. Cada pop-up e
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Obligatori** | Qualsevol hash únic (p. ex. `'#kitchen'`) amb ' ' | Així és com obrireu el vostre pop-up |
 | `popup_style` | string | Opcional | `bubble` (per defecte), `classic` o `home-assistant` | Defineix l'estil visual del pop-up |
-| `popup_mode` | string | Opcional | `default` (per defecte), `fit-content`, `centered` o `adaptive-dialog` | Defineix el mode de disposició del pop-up |
-| `with_bottom_offset` | boolean | Opcional | `true` o `false` (per defecte) | Només s'utilitza amb `popup_mode: fit-content` o `adaptive-dialog`. Aplica un marge inferior al mòbil, útil quan el vostre tauler inclou una targeta de peu de pàgina. |
+| `popup_mode` | string | Opcional | `default` (per defecte), `fit-content`, `centered` o `adaptive-dialog` | Defineix el mode de disposició del pop-up. Amb `popup_style: home-assistant`, només s'utilitzen `default` (alçada completa al mòbil, com el panell "Més informació") i `adaptive-dialog` (ajustat al contingut al mòbil). |
+| `with_bottom_offset` | boolean | Opcional | `true` o `false` (per defecte) | Només s'utilitza amb `popup_mode: fit-content` o `adaptive-dialog`, i amb `popup_style: home-assistant`. Aplica un marge inferior al mòbil, útil quan el vostre tauler inclou una targeta de peu de pàgina. |
 | `full_width_on_mobile` | boolean | Opcional | `true` o `false` (per defecte) | Només s'utilitza amb `popup_mode: centered`. Amplia el pop-up a tota l'amplada de la pantalla al mòbil, útil en pantalles petites. |
 | `performance_mode` | string | Opcional | `default` (per defecte) o `performance` | Optimitza l'animació d'obertura del pop-up. `performance` retarda lleugerament la renderització del contingut i el difuminat del fons, i també desactiva el difuminat del teló de fons si està definit. |
 | `auto_close` | string | Opcional | Un temps d'espera en mil·lisegons (p. ex. `10000` per a 10 s) | Tanca automàticament el pop-up després d'un temps d'espera |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Aquesta targeta us permet afegir un menú desplegable per a les vostres entitats `input_select` / `select`. Aquesta targeta també admet els subbotons i totes les funcions comunes de Bubble Card.
 
-També funciona amb qualsevol entitat que exposi les seves opcions com una llista d'atributs: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` i `preset_modes` en una climatització, `available_modes` en un humidificador, `operation_list` en un escalfador d'aigua, `effect_list` en un llum, `source_list` i `sound_mode_list` en un reproductor multimèdia.
+També funciona amb qualsevol entitat que exposi les seves opcions com una llista d'atributs. Això inclou `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` i `preset_modes` en una climatització, `preset_modes` i `direction` en un ventilador, `available_modes` en un humidificador, `operation_list` en un escalfador d'aigua, `effect_list` en un llum, `source_list` i `sound_mode_list` en un reproductor multimèdia, `fan_speed_list` en un aspirador i `activity_list` en un comandament. Un panell de control d'alarma ofereix els seus modes amb `alarm_modes`, i quan un mode necessita un codi, apareix un teclat al menú per escriure'l.
 
 > [!TIP]
 > Si voleu, també podeu tenir subbotons de selecció, aquesta funció està disponible a totes les targetes que admeten els subbotons.
@@ -2750,7 +2750,7 @@ Bubble Card parla la vostra llengua. El seu editor està traduït a les 64 lleng
 
 A la part inferior de l'editor, al costat del número de versió, un interruptor **Automàtic** segueix la llengua del vostre Home Assistant. Desactiveu-lo i tot l'editor torna a l'anglès, cosa pràctica per seguir un tutorial o per informar d'un problema. La vostra tria es recorda al navegador.
 
-Aquesta documentació també està traduïda, [a 62 llengües](languages.md), totes menys l'anglès britànic, que llegeix l'original. Aquestes pàgines són obertes a tothom, així una expressió que no coincideix amb el vostre Home Assistant es pot corregir en un parell de clics. La versió anglesa continua sent la referència per al contingut mateix.
+Aquesta documentació també està traduïda, [a 62 llengües](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), totes menys l'anglès britànic, que llegeix l'original. Aquestes pàgines són obertes a tothom, així una expressió que no coincideix amb el vostre Home Assistant es pot corregir en un parell de clics. La versió anglesa continua sent la referència per al contingut mateix.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Teniu preguntes o reflexions sobre Bubble Card? Voleu compartir els vostres taul
 
 Les contribucions són benvingudes! Ja siguin correccions d'errors, funcionalitats noves, traduccions o millores de la documentació, no dubteu a obrir una pull request.
 
-Abans de començar, llegiu la [guia per a desenvolupadors](DEVELOPERS.md), que explica com configurar el vostre entorn local, compilar el projecte i provar els vostres canvis.
+Abans de començar, llegiu la [guia per a desenvolupadors](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), que explica com configurar el vostre entorn local, compilar el projecte i provar els vostres canvis.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

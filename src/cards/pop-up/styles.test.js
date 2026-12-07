@@ -111,6 +111,33 @@ describe('pop-up styles', () => {
     expect(rule).not.toContain('padding-top: 40px');
   });
 
+  // A grid card lays out the #root a legacy pop-up takes as its shell as a
+  // grid, and square cells add a spacer before its children and a block
+  // display on each.
+  test('lays out a legacy pop-up held by a grid card as in a stack, open or in the editor', () => {
+    // Scoped to a grid card, where the stack gap is what the #root of a stack
+    // would give. Everywhere else the style decides, the Home Assistant one
+    // has no gap at all.
+    expect(styles).toMatch(/:host\(hui-grid-card\) #root\.bubble-pop-up \{\s*display: flex;\s*gap: var\(--vertical-stack-card-gap, var\(--stack-card-gap, 8px\)\);\s*\}/);
+    expect(styles).not.toMatch(/\n#root\.bubble-pop-up \{/);
+    expect(styles).toMatch(/\.bubble-pop-up\.popup-style-home-assistant \{[^}]*gap: 0;/);
+    // The spacer brings the blur layer back where Bubble drops it, in the editor
+    // and in the default performance mode.
+    expect(styles).toMatch(/:host\(\[square\]\) #root\.bubble-pop-up\.editor::before,\s*:host\(\[square\]\) #root\.bubble-pop-up\.popup-performance-default:not\(\.editor\)::before \{\s*content: none;\s*\}/);
+    expect(styles).toMatch(/\.bubble-pop-up\.popup-performance-default:not\(\.editor\)::before \{\s*content: none;\s*\}/);
+    expect(styles).toMatch(/:host\(\[square\]\) #root\.bubble-pop-up:not\(\.editor\)::before \{\s*width: auto;\s*padding-bottom: 0;\s*\}/);
+
+    const restored = styles.match(/:host\(\[square\]\) #root\.bubble-pop-up > \.bubble-pop-up-background,\s*:host\(\[square\]\) #root\.bubble-pop-up > \.bubble-header-container,\s*:host\(\[square\]\) #root\.bubble-pop-up > \.bubble-pop-up-container \{([^}]*)\}/)?.[1] ?? '';
+    expect(restored).toMatch(/^\s*display: flex;\s*$/);
+
+    // What it gives back is what the shell and its children have everywhere else.
+    expect(getBasePopUpRule()).toContain('display: flex;');
+    expect(getBasePopUpRule()).toContain('gap: var(--vertical-stack-card-gap, var(--stack-card-gap, 8px));');
+    expect(getBaseContainerRule()).toContain('display: flex;');
+    expect(styles.match(/\n\.bubble-header-container \{([^}]*)\}/)?.[1] ?? '').toContain('display: flex;');
+    expect(styles.match(/\n\.bubble-pop-up-background \{([^}]*)\}/)?.[1] ?? '').toContain('display: flex;');
+  });
+
   test('only creates the bottom-offset spacer for bottom-sheet layouts', () => {
     expect(styles).toContain('.bubble-pop-up.popup-mode-fit-content.popup-mode-with-bottom-offset:not(.editor) > .bubble-pop-up-container::after');
     expect(styles).toMatch(/@media \(max-width: 870px\), \(max-height: 500px\) \{[\s\S]*\.bubble-pop-up\.popup-mode-adaptive-dialog\.popup-mode-with-bottom-offset:not\(\.editor\) > \.bubble-pop-up-container::after\s*\{[^}]*content: "";/);
@@ -276,6 +303,24 @@ describe('pop-up styles', () => {
     expect(haStyle).toMatch(/max-height: calc\(100svh - var\(--ha-space-10, 40px\) - var\(--ha-space-2, 8px\)/);
     // And the option that shortens a dialog in this mode still shortens it.
     expect(haStyle).toContain('2 * var(--custom-height-offset-desktop, 0px)');
+  });
+
+  // ha-more-info-dialog sets --ha-bottom-sheet-height, a height and not only a
+  // ceiling. The sheet used to stop at its content, so it changed height with
+  // every card shown or hidden inside it.
+  test('gives its sheet the height of the more info dialog, on a narrow screen only', () => {
+    const narrow = haStyle.slice(haStyle.indexOf('@media (max-width: 870px), (max-height: 500px)'), haStyle.indexOf('@media only screen and (min-width: 871px) and (min-height: 501px)'));
+    const rule = /\.bubble-pop-up\.popup-style-home-assistant\.popup-mode-full-height-sheet:not\(\.editor\) \{\s*height: var\(--bubble-pop-up-available-height\);\s*\}/;
+
+    expect(narrow).toMatch(rule);
+    // Nowhere else, since a dialog on a wide screen keeps the size of its
+    // content and the preview of the editor is not a sheet.
+    expect(styles.match(/popup-mode-full-height-sheet/g)).toHaveLength(1);
+    // And a pop-up without the class keeps the ceiling alone, which is the
+    // sheet that follows its content. The first rule of the mode is its sheet.
+    const sheet = styles.match(/\.bubble-pop-up\.popup-mode-adaptive-dialog:not\(\.editor\) \{([^}]*)\}/)[1];
+    expect(sheet).toContain('max-height: var(--bubble-pop-up-available-height);');
+    expect(sheet).not.toMatch(/^\s*height:/m);
   });
 
   test('borrows nothing from the classic style any more', () => {

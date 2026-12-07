@@ -34,6 +34,8 @@ class StubElement {
         };
     }
 
+    addEventListener() {}
+
     get innerHTML() { return this._innerHTML; }
 
     // Assigning innerHTML wipes the children, the way the card resets its
@@ -101,6 +103,7 @@ jest.unstable_mockModule('../../tools/utils.js', () => ({
     },
     setLayout: jest.fn(),
     isDocumentRTL: () => false,
+    fireEvent: jest.fn(),
 }));
 
 jest.unstable_mockModule('../../tools/text-scrolling.js', () => ({

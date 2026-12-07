@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Darllenwch hyn mewn iaith arall](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Darllenwch hyn mewn iaith arall](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Mae Bubble Card yn gasgliad o gardiau minimalaidd a chyfaddasadwy ar gyfer Home Assistant, sy'n cynnwys naidlenni modern a Module Store integredig gyda dros 100 o fodiwlau a wnaed gan y gymuned.
 
@@ -171,8 +171,8 @@ Mae'r cerdyn hwn yn caniatáu i chi greu naidlen gydag unrhyw gynnwys. Mae pob n
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Gofynnol** | Unrhyw hash unigryw (e.e. `'#kitchen'`) gyda ' ' | Dyma sut y byddwch yn agor eich naidlen |
 | `popup_style` | string | Dewisol | `bubble` (diofyn), `classic` or `home-assistant` | Diffiniwch arddull weledol y naidlen |
-| `popup_mode` | string | Dewisol | `default` (diofyn), `fit-content`, `centered` or `adaptive-dialog` | Diffiniwch fodd cynllun y naidlen |
-| `with_bottom_offset` | boolean | Dewisol | `true` or `false` (diofyn) | Dim ond gyda `popup_mode: fit-content` neu `adaptive-dialog` y'i defnyddir. Yn rhoi atred waelod ar symudol, defnyddiol pan fo'ch dangosfwrdd yn cynnwys cerdyn troedyn. |
+| `popup_mode` | string | Dewisol | `default` (diofyn), `fit-content`, `centered` or `adaptive-dialog` | Diffiniwch fodd cynllun y naidlen. Gyda `popup_style: home-assistant`, dim ond `default` (uchder llawn ar symudol, fel y panel "More info") ac `adaptive-dialog` (yn ffitio'r cynnwys ar symudol) a ddefnyddir. |
+| `with_bottom_offset` | boolean | Dewisol | `true` or `false` (diofyn) | Dim ond gyda `popup_mode: fit-content` neu `adaptive-dialog`, a hefyd gyda `popup_style: home-assistant`, y'i defnyddir. Yn rhoi atred waelod ar symudol, defnyddiol pan fo'ch dangosfwrdd yn cynnwys cerdyn troedyn. |
 | `full_width_on_mobile` | boolean | Dewisol | `true` or `false` (diofyn) | Dim ond gyda `popup_mode: centered` y'i defnyddir. Yn ehangu'r naidlen i led llawn y sgrin ar symudol, defnyddiol ar sgriniau llai. |
 | `performance_mode` | string | Dewisol | `default` (diofyn) or `performance` | Optimeiddio animeiddiad agor y naidlen. Mae `performance` yn oedi ychydig ar rendro'r cynnwys a phylurwch y cefndir, ac yn analluogi hefyd blur y cefndir os yw wedi'i osod. |
 | `auto_close` | string | Dewisol | Terfyn amser mewn milieiliadau (e.e. `10000` am 10eil) | Cau'r naidlen yn awtomatig ar ôl terfyn amser |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Mae'r cerdyn hwn yn eich galluogi i ychwanegu dewislen ollwng ar gyfer eich endidau `input_select` / `select`. Mae'r cerdyn hwn hefyd yn cefnogi'r is-fotymau a holl nodweddion cyffredin Bubble Card.
 
-Mae hefyd yn gweithio gydag unrhyw endid sy'n dangos ei opsiynau fel rhestr o briodoleddau: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` a `preset_modes` ar endid hinsawdd, `available_modes` ar leithydd, `operation_list` ar wresogydd dŵr, `effect_list` ar olau, `source_list` a `sound_mode_list` ar chwaraeydd cyfryngau.
+Mae hefyd yn gweithio gydag unrhyw endid sy'n dangos ei opsiynau fel rhestr o briodoleddau. Mae hynny'n cynnwys `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` a `preset_modes` ar endid hinsawdd, `preset_modes` a `direction` ar wyntyll, `available_modes` ar leithydd, `operation_list` ar wresogydd dŵr, `effect_list` ar olau, `source_list` a `sound_mode_list` ar chwaraeydd cyfryngau, `fan_speed_list` ar sugnwr llwch ac `activity_list` ar declyn rheoli o bell. Mae panel rheoli larwm yn cynnig ei foddau gydag `alarm_modes`, a phan fydd modd angen cod, mae bysellbad yn ymddangos yn y ddewislen i'w deipio.
 
 > [!TIP]
 > Gallwch hefyd gael is-fotymau dewis os ydych am hynny, mae'r nodwedd hon ar gael ym mhob cerdyn sy'n cefnogi'r is-fotymau.
@@ -2750,7 +2750,7 @@ Mae Bubble Card yn siarad eich iaith. Mae ei olygydd wedi'i gyfieithu i'r 64 iai
 
 Ar waelod y golygydd, wrth ymyl rhif y fersiwn, mae switsh **Awtomatig** yn dilyn iaith eich Home Assistant. Diffoddwch ef ac mae'r golygydd cyfan yn dychwelyd i'r Saesneg, sy'n ddefnyddiol i ddilyn tiwtorial neu i adrodd am broblem. Cofir eich dewis yn eich porwr.
 
-Mae'r ddogfennaeth hon wedi'i chyfieithu hefyd, [i 62 iaith](languages.md), pob un ohonynt heblaw Saesneg Prydeinig, sy'n dangos y gwreiddiol. Mae'r tudalennau hynny'n agored i bawb, felly gellir cywiro geiriad nad yw'n cyfateb i'ch Home Assistant chi mewn ychydig o gliciau. Mae'r fersiwn Saesneg yn aros yn gyfeirnod ar gyfer y cynnwys ei hun.
+Mae'r ddogfennaeth hon wedi'i chyfieithu hefyd, [i 62 iaith](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), pob un ohonynt heblaw Saesneg Prydeinig, sy'n dangos y gwreiddiol. Mae'r tudalennau hynny'n agored i bawb, felly gellir cywiro geiriad nad yw'n cyfateb i'ch Home Assistant chi mewn ychydig o gliciau. Mae'r fersiwn Saesneg yn aros yn gyfeirnod ar gyfer y cynnwys ei hun.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Oes gennych chi gwestiynau neu syniadau am Bubble Card? Eisiau rhannu eich dashf
 
 Mae cyfraniadau'n cael croeso! Boed yn drwsio namau, nodweddion newydd, cyfieithiadau, neu welliannau dogfennaeth, mae croeso i chi agor pull request.
 
-Cyn dechrau, darllenwch y [canllaw datblygwr](DEVELOPERS.md) sy'n esbonio sut i osod eich amgylchedd lleol, adeiladu'r prosiect, a phrofi eich newidiadau.
+Cyn dechrau, darllenwch y [canllaw datblygwr](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) sy'n esbonio sut i osod eich amgylchedd lleol, adeiladu'r prosiect, a phrofi eich newidiadau.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 
