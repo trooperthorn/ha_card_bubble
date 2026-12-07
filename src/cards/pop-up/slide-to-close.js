@@ -84,6 +84,9 @@ const SWIPE_LOCKED_TAGS = new Set([
     'ha-map',
     // Charts pan and pinch-zoom on touch since Home Assistant 2026.11.
     'ha-chart-base',
+    // Fork patch (ha_card_bubble): the light hue scrubber tile feature
+    // (home-assistant/frontend#54219, 2026.11) drags sideways and vertically.
+    'ha-control-scrubber',
     'ha-more-info-control-select-container',
     'ha-filter-chip',
     'input',

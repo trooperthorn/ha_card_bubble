@@ -356,6 +356,16 @@ describe('gestures the pop-up must not take', () => {
         expect(popUp.style.transform).toBe('');
     });
 
+    // Fork test (ha_card_bubble): the 2026.11 light hue scrubber keeps its drags.
+    test('leaves a drag that starts on a scrubber to the scrubber', () => {
+        const { context, popUp } = harness();
+
+        context.handleTouchStart(touchEvent([{ y: 300 }], { path: [createNode(), createNode({ localName: 'ha-control-scrubber' }), popUp] }));
+
+        expect(documentListeners.touchmove ?? []).toHaveLength(0);
+        expect(popUp.style.transform).toBe('');
+    });
+
     test('a sideways swipe is handed back untouched, so a tab strip keeps it', () => {
         const { context, popUp, closePopup } = harness();
 
