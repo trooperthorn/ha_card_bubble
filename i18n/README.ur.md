@@ -7,9 +7,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[اسے کسی دوسری زبان میں پڑھیں](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[اسے کسی دوسری زبان میں پڑھیں](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card ایک مینیمل اور حسبِ ضرورت کارڈز کا مجموعہ ہے جو Home Assistant کے لیے بنایا گیا ہے، جس میں جدید پاپ اپس اور 100 سے زیادہ کمیونٹی کے بنائے ہوئے ماڈیولز پر مشتمل ایک مربوط Module Store شامل ہے۔
 
@@ -173,8 +173,8 @@ Bubble Card ایک مینیمل اور حسبِ ضرورت کارڈز کا مج�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **لازمی** | کوئی بھی منفرد ہیش (مثلاً `'#kitchen'`) بغیر ' ' کے | یہی طریقہ ہے جس سے آپ اپنا پاپ اپ کھولیں گے |
 | `popup_style` | string | اختیاری | `bubble` (ڈیفالٹ)، `classic` یا `home-assistant` | پاپ اپ کا بصری اسٹائل متعین کریں |
-| `popup_mode` | string | اختیاری | `default` (ڈیفالٹ)، `fit-content`، `centered` یا `adaptive-dialog` | پاپ اپ کا لے آؤٹ موڈ متعین کریں |
-| `with_bottom_offset` | boolean | اختیاری | `true` یا `false` (ڈیفالٹ) | صرف `popup_mode: fit-content` یا `adaptive-dialog` کے ساتھ استعمال ہوتا ہے۔ موبائل پر نچلا آفسیٹ لاگو کرتا ہے، مفید جب آپ کے ڈیش بورڈ میں فوٹر کارڈ شامل ہو۔ |
+| `popup_mode` | string | اختیاری | `default` (ڈیفالٹ)، `fit-content`، `centered` یا `adaptive-dialog` | پاپ اپ کا لے آؤٹ موڈ متعین کریں۔ `popup_style: home-assistant` کے ساتھ صرف `default` (موبائل پر پوری اونچائی، "More info" پینل کی طرح) اور `adaptive-dialog` (موبائل پر مواد کے مطابق) استعمال ہوتے ہیں۔ |
+| `with_bottom_offset` | boolean | اختیاری | `true` یا `false` (ڈیفالٹ) | صرف `popup_mode: fit-content` یا `adaptive-dialog` کے ساتھ، اور `popup_style: home-assistant` کے ساتھ استعمال ہوتا ہے۔ موبائل پر نچلا آفسیٹ لاگو کرتا ہے، مفید جب آپ کے ڈیش بورڈ میں فوٹر کارڈ شامل ہو۔ |
 | `full_width_on_mobile` | boolean | اختیاری | `true` یا `false` (ڈیفالٹ) | صرف `popup_mode: centered` کے ساتھ استعمال ہوتا ہے۔ موبائل پر پاپ اپ کو مکمل اسکرین چوڑائی تک پھیلاتا ہے، چھوٹی اسکرینز پر مفید۔ |
 | `performance_mode` | string | اختیاری | `default` (ڈیفالٹ) یا `performance` | پاپ اپ کھلنے کی اینیمیشن کو بہتر بناتا ہے۔ `performance` مواد کی رینڈرنگ اور پس منظر کے بلر کو معمولی سا موخر کرتا ہے، اور اگر سیٹ ہو تو بیک ڈراپ بلر بھی غیر فعال کر دیتا ہے۔ |
 | `auto_close` | string | اختیاری | ملی سیکنڈ میں ٹائم آؤٹ (مثلاً 10s کے لیے `10000`) | ٹائم آؤٹ کے بعد پاپ اپ خود بخود بند ہو جائے |
@@ -726,7 +726,7 @@ icon_close: mdi:roller-shade-closed
 
 یہ کارڈ آپ کو اپنی `input_select` / `select` انٹیٹیز کے لیے ڈراپ ڈاؤن مینو شامل کرنے دیتا ہے۔ یہ کارڈ ذیلی بٹن اور تمام عام Bubble Card خصوصیات کو بھی سپورٹ کرتا ہے۔
 
-یہ کسی بھی ایسی انٹیٹی کے ساتھ بھی کام کرتا ہے جو اپنے اختیارات ایک صفت کی فہرست کے طور پر ظاہر کرتی ہے: کلائمیٹ پر `hvac_modes`، `fan_modes`، `swing_modes`، `swing_horizontal_modes` اور `preset_modes`، ہیومیڈیفائر پر `available_modes`، واٹر ہیٹر پر `operation_list`، لائٹ پر `effect_list`، میڈیا پلیئر پر `source_list` اور `sound_mode_list`۔
+یہ کسی بھی ایسی انٹیٹی کے ساتھ بھی کام کرتا ہے جو اپنے اختیارات ایک صفت کی فہرست کے طور پر ظاہر کرتی ہے۔ اس میں کلائمیٹ پر `hvac_modes`، `fan_modes`، `swing_modes`، `swing_horizontal_modes` اور `preset_modes`، فین پر `preset_modes` اور `direction`، ہیومیڈیفائر پر `available_modes`، واٹر ہیٹر پر `operation_list`، لائٹ پر `effect_list`، میڈیا پلیئر پر `source_list` اور `sound_mode_list`، ویکیوم پر `fan_speed_list` اور ریموٹ پر `activity_list` شامل ہیں۔ الارم کنٹرول پینل اپنے موڈز `alarm_modes` کے ذریعے پیش کرتا ہے، اور جب کسی موڈ کو کوڈ درکار ہو تو اسے ٹائپ کرنے کے لیے مینو میں ایک کی پیڈ ظاہر ہوتا ہے۔
 
 > [!TIP]
 > آپ چاہیں تو سلیکٹ ذیلی بٹن بھی رکھ سکتے ہیں، یہ خصوصیت ان تمام کارڈز میں دستیاب ہے جو ذیلی بٹن سپورٹ کرتے ہیں۔
@@ -2752,7 +2752,7 @@ Bubble Card آپ کی زبان بولتا ہے۔ اس کا ایڈیٹر ان 64 
 
 ایڈیٹر کے نیچے، ورژن نمبر کے ساتھ، ایک **خودکار** سوئچ آپ کے Home Assistant کی زبان کی پیروی کرتا ہے۔ اسے بند کر دیں تو پورا ایڈیٹر واپس انگریزی میں چلا جاتا ہے، جو کسی ٹیوٹوریل پر عمل کرنے یا کوئی مسئلہ رپورٹ کرنے کے لیے کارآمد ہے۔ آپ کا انتخاب آپ کے براؤزر میں یاد رکھا جاتا ہے۔
 
-یہ دستاویزات بھی ترجمہ ہو چکی ہیں، [62 زبانوں میں](languages.md)، برطانوی انگریزی کے سوا باقی سب میں، برطانوی انگریزی اصل ہی دکھاتی ہے۔ یہ صفحات سب کے لیے کھلے ہیں، اس لیے کوئی ایسا انداز جو آپ کے اپنے Home Assistant سے میل نہ کھاتا ہو، چند کلکس میں درست کیا جا سکتا ہے۔ مواد کے لیے انگریزی نسخہ ہی حوالہ رہتا ہے۔
+یہ دستاویزات بھی ترجمہ ہو چکی ہیں، [62 زبانوں میں](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)، برطانوی انگریزی کے سوا باقی سب میں، برطانوی انگریزی اصل ہی دکھاتی ہے۔ یہ صفحات سب کے لیے کھلے ہیں، اس لیے کوئی ایسا انداز جو آپ کے اپنے Home Assistant سے میل نہ کھاتا ہو، چند کلکس میں درست کیا جا سکتا ہے۔ مواد کے لیے انگریزی نسخہ ہی حوالہ رہتا ہے۔
 
 <br>
 
@@ -2781,7 +2781,7 @@ Bubble Card کے بارے میں سوالات یا خیالات ہیں؟ اپن�
 
 تعاون کا خیرمقدم ہے! چاہے وہ بگ فکسز ہوں، نئے فیچرز، ترجمے، یا دستاویزات میں بہتری، بلا جھجھک ایک pull request کھولیں۔
 
-شروع کرنے سے پہلے، براہ کرم [ڈویلپر گائیڈ](DEVELOPERS.md) پڑھیں جو آپ کے مقامی ماحول کو ترتیب دینے، پروجیکٹ بنانے، اور آپ کی تبدیلیوں کو ٹیسٹ کرنے کا احاطہ کرتی ہے۔
+شروع کرنے سے پہلے، براہ کرم [ڈویلپر گائیڈ](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) پڑھیں جو آپ کے مقامی ماحول کو ترتیب دینے، پروجیکٹ بنانے، اور آپ کی تبدیلیوں کو ٹیسٹ کرنے کا احاطہ کرتی ہے۔
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

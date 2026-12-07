@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lees dit in een andere taal](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lees dit in een andere taal](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card is een minimalistische en aanpasbare kaartcollectie voor Home Assistant, met moderne pop-ups en een geïntegreerde Module Store met meer dan 100 door de community gemaakte modules.
 
@@ -171,8 +171,8 @@ Met deze kaart kun je een pop-up met willekeurige inhoud maken. Elke pop-up is *
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Vereist** | Elke unieke hash (bijv. `'#kitchen'`) met ' ' | Hiermee open je je pop-up |
 | `popup_style` | string | Optioneel | `bubble` (standaard), `classic` of `home-assistant` | Bepaalt de visuele stijl van de pop-up |
-| `popup_mode` | string | Optioneel | `default` (standaard), `fit-content`, `centered` of `adaptive-dialog` | Bepaalt de lay-outmodus van de pop-up |
-| `with_bottom_offset` | boolean | Optioneel | `true` of `false` (standaard) | Alleen gebruikt met `popup_mode: fit-content` of `adaptive-dialog`. Past een onderste marge toe op mobiel, handig wanneer je dashboard een voettekstkaart bevat. |
+| `popup_mode` | string | Optioneel | `default` (standaard), `fit-content`, `centered` of `adaptive-dialog` | Bepaalt de lay-outmodus van de pop-up. Met `popup_style: home-assistant` worden alleen `default` (volledige hoogte op mobiel, zoals het "Meer info" paneel) en `adaptive-dialog` (aangepast aan de inhoud op mobiel) gebruikt. |
+| `with_bottom_offset` | boolean | Optioneel | `true` of `false` (standaard) | Alleen gebruikt met `popup_mode: fit-content` of `adaptive-dialog`, en met `popup_style: home-assistant`. Past een onderste marge toe op mobiel, handig wanneer je dashboard een voettekstkaart bevat. |
 | `full_width_on_mobile` | boolean | Optioneel | `true` of `false` (standaard) | Alleen gebruikt met `popup_mode: centered`. Vergroot de pop-up naar de volledige schermbreedte op mobiel, handig op kleinere schermen. |
 | `performance_mode` | string | Optioneel | `default` (standaard) of `performance` | Optimaliseert de openingsanimatie van de pop-up. `performance` vertraagt het renderen van de inhoud en de achtergrondvervaging iets, en schakelt ook de backdrop-vervaging uit als die is ingesteld. |
 | `auto_close` | string | Optioneel | Een timeout in milliseconden (bijv. `10000` voor 10s) | Sluit de pop-up automatisch na een timeout |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Met deze kaart voeg je een dropdownmenu toe voor je `input_select`- / `select`-entiteiten. Deze kaart ondersteunt ook subknoppen en alle gangbare Bubble Card-functies.
 
-Deze kaart werkt ook met elke entiteit die haar opties in een attributenlijst aanbiedt: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` en `preset_modes` op een klimaatentiteit, `available_modes` op een luchtbevochtiger, `operation_list` op een boiler, `effect_list` op een lamp, `source_list` en `sound_mode_list` op een mediaspeler.
+Deze kaart werkt ook met elke entiteit die haar opties in een attributenlijst aanbiedt. Dat omvat `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` en `preset_modes` op een klimaatentiteit, `preset_modes` en `direction` op een ventilator, `available_modes` op een luchtbevochtiger, `operation_list` op een boiler, `effect_list` op een lamp, `source_list` en `sound_mode_list` op een mediaspeler, `fan_speed_list` op een stofzuiger en `activity_list` op een afstandsbediening. Een alarmbedieningspaneel biedt zijn modi aan met `alarm_modes`, en wanneer een modus een code vereist, verschijnt er een toetsenblok in het menu om die in te voeren.
 
 > [!TIP]
 > Je kunt ook select-subknoppen gebruiken als je dat wilt, deze functie is beschikbaar in alle kaarten die subknoppen ondersteunen.
@@ -2750,7 +2750,7 @@ Bubble Card spreekt jouw taal. De editor is vertaald in de 64 talen die Home Ass
 
 Onderaan de editor, naast het versienummer, volgt een schakelaar **Automatisch** de taal van je Home Assistant. Zet die uit en de hele editor gaat terug naar het Engels, wat handig is om een tutorial te volgen of een probleem te melden. Je keuze wordt in je browser onthouden.
 
-Deze documentatie is ook vertaald, [in 62 talen](languages.md), alle behalve Brits Engels, dat het origineel toont. Die pagina's staan voor iedereen open, dus een formulering die niet overeenkomt met je eigen Home Assistant kan met een paar klikken worden verbeterd. De Engelse versie blijft de referentie voor de inhoud zelf.
+Deze documentatie is ook vertaald, [in 62 talen](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), alle behalve Brits Engels, dat het origineel toont. Die pagina's staan voor iedereen open, dus een formulering die niet overeenkomt met je eigen Home Assistant kan met een paar klikken worden verbeterd. De Engelse versie blijft de referentie voor de inhoud zelf.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Heb je vragen of ideeën over Bubble Card? Wil je je dashboards of ontdekkingen 
 
 Bijdragen zijn welkom! Of het nu gaat om bugfixes, nieuwe functies, vertalingen of verbeteringen aan de documentatie, aarzel niet om een pull request te openen.
 
-Lees voordat je begint de [ontwikkelaarshandleiding](DEVELOPERS.md), waarin wordt uitgelegd hoe je je lokale omgeving opzet, het project bouwt en je wijzigingen test.
+Lees voordat je begint de [ontwikkelaarshandleiding](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), waarin wordt uitgelegd hoe je je lokale omgeving opzet, het project bouwt en je wijzigingen test.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

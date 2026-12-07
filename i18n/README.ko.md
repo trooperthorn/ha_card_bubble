@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[다른 언어로 읽기](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[다른 언어로 읽기](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card는 Home Assistant를 위한 미니멀하고 커스터마이즈 가능한 카드 모음으로, 모던한 팝업과 100개 이상의 커뮤니티 제작 모듈을 갖춘 통합 Module Store를 제공합니다.
 
@@ -171,8 +171,8 @@ Bubble Card는 Home Assistant를 위한 미니멀하고 커스터마이즈 가�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Required** | ' '가 포함된 어떤 고유한 해시 (예: `'#kitchen'`) | 팝업을 여는 방법 |
 | `popup_style` | string | Optional | `bubble` (default), `classic` 또는 `home-assistant` | 팝업의 시각적 스타일을 정의 |
-| `popup_mode` | string | Optional | `default` (default), `fit-content`, `centered` 또는 `adaptive-dialog` | 팝업의 레이아웃 모드를 정의 |
-| `with_bottom_offset` | boolean | Optional | `true` 또는 `false` (default) | `popup_mode: fit-content` 또는 `adaptive-dialog`에서만 사용됩니다. 모바일에서 하단 오프셋을 적용하며, 대시보드에 푸터 카드가 있을 때 유용합니다. |
+| `popup_mode` | string | Optional | `default` (default), `fit-content`, `centered` 또는 `adaptive-dialog` | 팝업의 레이아웃 모드를 정의합니다. `popup_style: home-assistant`에서는 `default` (모바일에서 전체 높이, "추가 정보" 패널과 동일)와 `adaptive-dialog` (모바일에서 콘텐츠에 맞춤)만 사용됩니다. |
+| `with_bottom_offset` | boolean | Optional | `true` 또는 `false` (default) | `popup_mode: fit-content` 또는 `adaptive-dialog`, 그리고 `popup_style: home-assistant`에서만 사용됩니다. 모바일에서 하단 오프셋을 적용하며, 대시보드에 푸터 카드가 있을 때 유용합니다. |
 | `full_width_on_mobile` | boolean | Optional | `true` 또는 `false` (default) | `popup_mode: centered`에서만 사용됩니다. 모바일에서 팝업을 화면 전체 너비로 확장하며, 작은 화면에서 유용합니다. |
 | `performance_mode` | string | Optional | `default` (default) 또는 `performance` | 팝업 열기 애니메이션을 최적화합니다. `performance`는 콘텐츠 렌더링과 배경 블러를 약간 지연시키며, 설정되어 있다면 백드롭 블러도 비활성화합니다. |
 | `auto_close` | string | Optional | 밀리초 단위 타임아웃 (예: 10초는 `10000`) | 타임아웃 후 팝업을 자동으로 닫음 |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 이 카드를 사용하면 `input_select` / `select` 엔티티를 위한 드롭다운 메뉴를 추가할 수 있습니다. 이 카드는 서브 버튼과 Bubble Card의 모든 공통 기능도 지원합니다.
 
-옵션을 속성 목록으로 제공하는 모든 엔티티에서도 작동합니다: 냉난방의 `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes`, `preset_modes`, 가습기의 `available_modes`, 온수기의 `operation_list`, 조명의 `effect_list`, 미디어 플레이어의 `source_list`와 `sound_mode_list`입니다.
+옵션을 속성 목록으로 제공하는 모든 엔티티에서도 작동합니다. 냉난방의 `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes`, `preset_modes`, 송풍기의 `preset_modes`와 `direction`, 가습기의 `available_modes`, 온수기의 `operation_list`, 조명의 `effect_list`, 미디어 플레이어의 `source_list`와 `sound_mode_list`, 청소기의 `fan_speed_list`, 리모컨의 `activity_list`가 여기에 해당합니다. 알람 제어판은 `alarm_modes`로 모드를 제공하며, 모드에 코드가 필요하면 코드를 입력할 키패드가 메뉴에 나타납니다.
 
 > [!TIP]
 > 원한다면 선택 서브 버튼도 사용할 수 있습니다. 이 기능은 서브 버튼을 지원하는 모든 카드에서 사용할 수 있습니다.
@@ -2750,7 +2750,7 @@ Bubble Card는 여러분의 언어로 말합니다. 편집기는 Home Assistant�
 
 편집기 하단의 버전 번호 옆에 있는 **자동** 스위치는 Home Assistant 언어를 따릅니다. 이를 끄면 편집기 전체가 영어로 돌아가며, 튜토리얼을 따라 하거나 이슈를 보고할 때 유용합니다. 선택한 값은 브라우저에 기억됩니다.
 
-이 문서도 [62개 언어로](languages.md) 번역되어 있으며, 영국 영어만 원문을 그대로 보여줍니다. 해당 페이지는 누구에게나 열려 있으므로, 여러분의 Home Assistant와 맞지 않는 표현은 몇 번의 클릭으로 고칠 수 있습니다. 내용 자체의 기준은 영어판입니다.
+이 문서도 [62개 언어로](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) 번역되어 있으며, 영국 영어만 원문을 그대로 보여줍니다. 해당 페이지는 누구에게나 열려 있으므로, 여러분의 Home Assistant와 맞지 않는 표현은 몇 번의 클릭으로 고칠 수 있습니다. 내용 자체의 기준은 영어판입니다.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Card에 대해 궁금한 점이나 의견이 있으신가요? 대시보�
 
 기여는 언제나 환영합니다! 버그 수정이든, 새로운 기능이든, 번역이든, 문서 개선이든, 편하게 풀 리퀘스트를 열어 주세요.
 
-시작하기 전에, 로컬 환경 설정, 프로젝트 빌드, 변경 사항 테스트 방법을 다루는 [개발자 가이드](DEVELOPERS.md)를 먼저 읽어 주세요.
+시작하기 전에, 로컬 환경 설정, 프로젝트 빌드, 변경 사항 테스트 방법을 다루는 [개발자 가이드](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md)를 먼저 읽어 주세요.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lire dans une autre langue](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lire dans une autre langue](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card est une collection de cartes minimalistes et personnalisables pour Home Assistant, avec des pop-ups modernes et un Module Store intégré qui réunit plus de 100 modules créés par la communauté.
 
@@ -171,8 +171,8 @@ Cette carte vous permet de créer une pop-up avec le contenu de votre choix. Cha
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Requis** | N'importe quel hash unique (ex. `'#kitchen'`) avec ' ' | C'est ainsi que vous ouvrirez votre pop-up |
 | `popup_style` | string | Optionnel | `bubble` (par défaut), `classic` ou `home-assistant` | Définit le style visuel de la pop-up |
-| `popup_mode` | string | Optionnel | `default` (par défaut), `fit-content`, `centered` ou `adaptive-dialog` | Définit le mode de disposition de la pop-up |
-| `with_bottom_offset` | boolean | Optionnel | `true` ou `false` (par défaut) | Utilisé uniquement avec `popup_mode: fit-content` ou `adaptive-dialog`. Applique un décalage en bas sur mobile, utile lorsque votre tableau de bord comprend une carte de pied de page. |
+| `popup_mode` | string | Optionnel | `default` (par défaut), `fit-content`, `centered` ou `adaptive-dialog` | Définit le mode de disposition de la pop-up. Avec `popup_style: home-assistant`, seuls `default` (pleine hauteur sur mobile, comme le panneau « Plus d'infos ») et `adaptive-dialog` (ajusté au contenu sur mobile) sont utilisés. |
+| `with_bottom_offset` | boolean | Optionnel | `true` ou `false` (par défaut) | Utilisé uniquement avec `popup_mode: fit-content` ou `adaptive-dialog`, et avec `popup_style: home-assistant`. Applique un décalage en bas sur mobile, utile lorsque votre tableau de bord comprend une carte de pied de page. |
 | `full_width_on_mobile` | boolean | Optionnel | `true` ou `false` (par défaut) | Utilisé uniquement avec `popup_mode: centered`. Étend la pop-up sur toute la largeur de l'écran sur mobile, utile sur les petits écrans. |
 | `performance_mode` | string | Optionnel | `default` (par défaut) ou `performance` | Optimise l'animation d'ouverture de la pop-up. `performance` retarde légèrement le rendu du contenu et le flou du fond, et désactive aussi le flou de l'arrière-plan s'il est défini. |
 | `auto_close` | string | Optionnel | Un délai en millisecondes (ex. `10000` pour 10 s) | Ferme automatiquement la pop-up après un délai |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Cette carte vous permet d'ajouter un menu déroulant pour vos entités `input_select` / `select`. Elle prend également en charge les sous-boutons et toutes les fonctionnalités communes de Bubble Card.
 
-Elle fonctionne aussi avec toute entité qui expose ses options sous forme de liste d'attributs : `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` et `preset_modes` sur un thermostat, `available_modes` sur un humidificateur, `operation_list` sur un chauffe-eau, `effect_list` sur une lumière, `source_list` et `sound_mode_list` sur un lecteur multimédia.
+Elle fonctionne aussi avec toute entité qui expose ses options sous forme de liste d'attributs. Cela couvre `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` et `preset_modes` sur un thermostat, `preset_modes` et `direction` sur un ventilateur, `available_modes` sur un humidificateur, `operation_list` sur un chauffe-eau, `effect_list` sur une lumière, `source_list` et `sound_mode_list` sur un lecteur multimédia, `fan_speed_list` sur un aspirateur et `activity_list` sur une télécommande. Une centrale d'alarme propose ses modes avec `alarm_modes`, et quand un mode demande un code, un clavier apparaît dans le menu pour le saisir.
 
 > [!TIP]
 > Vous pouvez aussi avoir des sous-boutons de type sélecteur si vous le souhaitez, cette fonctionnalité est disponible dans toutes les cartes qui prennent en charge les sous-boutons.
@@ -2750,7 +2750,7 @@ Bubble Card parle votre langue. Son éditeur est traduit dans les 64 langues pri
 
 En bas de l'éditeur, à côté du numéro de version, un interrupteur **Auto** suit la langue de votre Home Assistant. Désactivez-le et tout l'éditeur repasse en anglais, ce qui est pratique pour suivre un tutoriel ou pour signaler un problème. Votre choix est mémorisé dans votre navigateur.
 
-Cette documentation est traduite elle aussi, [en 62 langues](languages.md), toutes sauf l'anglais britannique, qui affiche l'original. Ces pages sont ouvertes à tout le monde, donc une formulation qui ne correspond pas à votre propre Home Assistant peut être corrigée en quelques clics. La version anglaise reste la référence pour le contenu lui-même.
+Cette documentation est traduite elle aussi, [en 62 langues](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), toutes sauf l'anglais britannique, qui affiche l'original. Ces pages sont ouvertes à tout le monde, donc une formulation qui ne correspond pas à votre propre Home Assistant peut être corrigée en quelques clics. La version anglaise reste la référence pour le contenu lui-même.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Vous avez des questions ou des idées à propos de Bubble Card ? Envie de parta
 
 Les contributions sont les bienvenues ! Qu'il s'agisse de corrections de bugs, de nouvelles fonctionnalités, de traductions ou d'améliorations de la documentation, n'hésitez pas à ouvrir une pull request.
 
-Avant de vous lancer, lisez le [guide du développeur](DEVELOPERS.md), qui explique comment préparer votre environnement local, compiler le projet et tester vos modifications.
+Avant de vous lancer, lisez le [guide du développeur](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), qui explique comment préparer votre environnement local, compiler le projet et tester vos modifications.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

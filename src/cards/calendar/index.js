@@ -1,33 +1,38 @@
+import { updateCalendarSubscriptions } from './subscriptions.js';
 import { changeEventList, changeEvents } from './changes.js'
 import { changeSubButtons } from "../../components/sub-button/changes.js";
 import { createStructure } from './create.js';
 import { changeStyle } from './changes.js'
 
-const CALENDAR_REFRESH_MS = 1000 * 60 * 15;
+async function refreshCalendar(context, isCurrent = () => true) {
+  const request = context._calendarRequest = (context._calendarRequest || 0) + 1;
+  const snapshot = { config: context.config, _hass: context._hass };
+  await changeEventList(snapshot);
+  if (context._calendarRequest === request && context.isConnected !== false && isCurrent()) {
+    context.events = snapshot.events;
+    changeEvents(context);
+  }
+}
 
 export function handleCalendar(context) {
   if (context.cardType !== `calendar`) {
     createStructure(context);
   }
 
+  updateCalendarSubscriptions(context, (isCurrent) => refreshCalendar(context, isCurrent));
+
   const cacheKey = JSON.stringify(context.config.entities.map(e => context._hass?.states?.[e.entity])); 
 
-  // Fork patch (ha_card_bubble): refresh at least every 15 minutes, by
-  // timestamp. Upstream started a new 15-minute setTimeout on every calendar
-  // state change and never cleared the previous one, so each pending timer kept
-  // a removed card alive until it fired. The calendar renders on every hass
-  // update (tools/render-gate.js), so the refresh still lands on the first
-  // update after the interval, as it did when the timer cleared the key.
-  const now = Date.now();
-  const refreshDue = now - (context._calendarFetchedAt ?? 0) >= CALENDAR_REFRESH_MS;
-
-  if (context.cacheKey !== cacheKey || refreshDue) {
+  if (context.cacheKey !== cacheKey) {
     context.cacheKey = cacheKey;
-    context._calendarFetchedAt = now;
 
-    changeEventList(context).then(() => {
-      changeEvents(context);
-    });
+    // Force refresh every 15 minutes
+    clearTimeout(context._calendarRefreshTimer);
+    context._calendarRefreshTimer = setTimeout(() => {
+      context.cacheKey = '';
+    }, 1000 * 60 * 15);
+
+    refreshCalendar(context);
   }
 
   changeStyle(context);

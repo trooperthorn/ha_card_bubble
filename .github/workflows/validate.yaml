@@ -51,7 +51,7 @@ jobs:
           fi
       - name: No removed or unregistered elements in the bundle
         # build/formfield-loader.cjs renames ha-formfield (removed in Home
-        # Assistant 2026.11) to the fork's bubble-formfield, and mwc-button /
+        # Assistant 2026.11) to upstream's bubble-formfield, and mwc-button /
         # mwc-icon-button (no longer registered) to ha-button / ha-icon-button.
         # The --ha-formfield-* CSS custom properties are intentionally kept.
         run: |
@@ -63,7 +63,8 @@ jobs:
         # The entry file is what every client parses at startup: 1,073,092
         # bytes at upstream v3.4.1, 736,165 with the editor loaded on demand,
         # 696,988 with the stylesheets minified, 585,318 with js-yaml and the
-        # pop-up onboarding loaded on demand. See docs/decisions.md.
+        # pop-up onboarding loaded on demand, 608,193 after the upstream
+        # v3.4.3 merge. See docs/decisions.md.
         run: |
           SIZE="$(wc -c < dist/bubble-card.js)"
           echo "dist/bubble-card.js is ${SIZE} bytes"

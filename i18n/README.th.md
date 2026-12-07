@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[อ่านหน้านี้ในภาษาอื่น](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[อ่านหน้านี้ในภาษาอื่น](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card คือชุดการ์ดแบบมินิมอลและปรับแต่งได้สำหรับ Home Assistant มาพร้อมป๊อปอัปสไตล์ทันสมัยและ Module Store ในตัวที่มีโมดูลจากชุมชนกว่า 100 รายการ
 
@@ -171,8 +171,8 @@ Bubble Card คือชุดการ์ดแบบมินิมอลแ�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Required** | แฮชที่ไม่ซ้ำกันใด ๆ (เช่น `'#kitchen'`) โดยมี ' ' | นี่คือวิธีที่คุณจะเปิดป๊อปอัปของคุณ |
 | `popup_style` | string | Optional | `bubble` (ค่าเริ่มต้น), `classic` หรือ `home-assistant` | กำหนดสไตล์การแสดงผลของป๊อปอัป |
-| `popup_mode` | string | Optional | `default` (ค่าเริ่มต้น), `fit-content`, `centered` หรือ `adaptive-dialog` | กำหนดโหมดเลย์เอาต์ของป๊อปอัป |
-| `with_bottom_offset` | boolean | Optional | `true` หรือ `false` (ค่าเริ่มต้น) | ใช้ได้เฉพาะกับ `popup_mode: fit-content` หรือ `adaptive-dialog` เท่านั้น ใช้ระยะห่างด้านล่างบนมือถือ มีประโยชน์เมื่อแดชบอร์ดของคุณมีการ์ดฟุตเตอร์ |
+| `popup_mode` | string | Optional | `default` (ค่าเริ่มต้น), `fit-content`, `centered` หรือ `adaptive-dialog` | กำหนดโหมดเลย์เอาต์ของป๊อปอัป เมื่อใช้ `popup_style: home-assistant` จะใช้ได้เฉพาะ `default` (เต็มความสูงบนมือถือ เหมือนแผง "More info") และ `adaptive-dialog` (พอดีกับเนื้อหาบนมือถือ) เท่านั้น |
+| `with_bottom_offset` | boolean | Optional | `true` หรือ `false` (ค่าเริ่มต้น) | ใช้ได้เฉพาะกับ `popup_mode: fit-content` หรือ `adaptive-dialog` และกับ `popup_style: home-assistant` เท่านั้น ใช้ระยะห่างด้านล่างบนมือถือ มีประโยชน์เมื่อแดชบอร์ดของคุณมีการ์ดฟุตเตอร์ |
 | `full_width_on_mobile` | boolean | Optional | `true` หรือ `false` (ค่าเริ่มต้น) | ใช้ได้เฉพาะกับ `popup_mode: centered` เท่านั้น ขยายป๊อปอัปให้เต็มความกว้างหน้าจอบนมือถือ มีประโยชน์บนจอที่เล็กกว่า |
 | `performance_mode` | string | Optional | `default` (ค่าเริ่มต้น) หรือ `performance` | ปรับแอนิเมชันการเปิดป๊อปอัปให้เหมาะสม `performance` จะหน่วงการเรนเดอร์เนื้อหาและเบลอพื้นหลังเล็กน้อย และปิดการเบลอฉากหลังด้วยหากตั้งค่าไว้ |
 | `auto_close` | string | Optional | ระยะเวลาหมดเวลาเป็นมิลลิวินาที (เช่น `10000` สำหรับ 10 วินาที) | ปิดป๊อปอัปอัตโนมัติหลังจากหมดเวลา |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 การ์ดนี้ให้คุณเพิ่มเมนูแบบดรอปดาวน์สำหรับเอนทิตี `input_select` / `select` ได้ การ์ดนี้ยังรองรับปุ่มย่อยและฟีเจอร์ทั่วไปของ Bubble Card ทั้งหมด
 
-การ์ดนี้ยังใช้ได้กับเอนทิตีใด ๆ ที่แสดงตัวเลือกของตัวเองเป็นรายการแอตทริบิวต์ ได้แก่ `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` และ `preset_modes` ของเครื่องปรับอากาศ, `available_modes` ของเครื่องเพิ่มความชื้น, `operation_list` ของเครื่องทำน้ำอุ่น, `effect_list` ของไฟ, `source_list` และ `sound_mode_list` ของเครื่องเล่นสื่อ
+การ์ดนี้ยังใช้ได้กับเอนทิตีใด ๆ ที่แสดงตัวเลือกของตัวเองเป็นรายการแอตทริบิวต์ ได้แก่ `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` และ `preset_modes` ของเครื่องปรับอากาศ, `preset_modes` และ `direction` ของพัดลม, `available_modes` ของเครื่องเพิ่มความชื้น, `operation_list` ของเครื่องทำน้ำอุ่น, `effect_list` ของไฟ, `source_list` และ `sound_mode_list` ของเครื่องเล่นสื่อ, `fan_speed_list` ของเครื่องดูดฝุ่น และ `activity_list` ของรีโมต แผงควบคุมสัญญาณกันขโมยมีโหมดให้เลือกผ่าน `alarm_modes` และเมื่อโหมดใดต้องใช้รหัส จะมีแป้นตัวเลขปรากฏในเมนูเพื่อให้พิมพ์รหัส
 
 > [!TIP]
 > คุณสามารถมีปุ่มย่อยแบบเลือกได้เช่นกันหากต้องการ ฟีเจอร์นี้ใช้ได้กับทุกการ์ดที่รองรับปุ่มย่อย
@@ -2750,7 +2750,7 @@ Bubble Card พูดภาษาของคุณ ตัวแก้ไขข�
 
 ที่ด้านล่างของตัวแก้ไข ข้างหมายเลขเวอร์ชัน มีสวิตช์ **อัตโนมัติ** ที่ตามภาษา Home Assistant ของคุณ ปิดมันแล้วตัวแก้ไขทั้งหมดจะกลับไปเป็นภาษาอังกฤษ ซึ่งสะดวกเวลาทำตามบทเรียนหรือรายงานปัญหา ตัวเลือกของคุณจะถูกจดจำไว้ในเบราว์เซอร์
 
-เอกสารนี้ก็ถูกแปลเช่นกัน [ใน 62 ภาษา](languages.md) ทุกภาษายกเว้นภาษาอังกฤษแบบบริติชที่ใช้ต้นฉบับ หน้าเหล่านั้นเปิดให้ทุกคนแก้ไข ถ้อยคำที่ไม่ตรงกับ Home Assistant ของคุณจึงแก้ไขได้ในไม่กี่คลิก เวอร์ชันภาษาอังกฤษยังคงเป็นข้อมูลอ้างอิงสำหรับเนื้อหาเอง
+เอกสารนี้ก็ถูกแปลเช่นกัน [ใน 62 ภาษา](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) ทุกภาษายกเว้นภาษาอังกฤษแบบบริติชที่ใช้ต้นฉบับ หน้าเหล่านั้นเปิดให้ทุกคนแก้ไข ถ้อยคำที่ไม่ตรงกับ Home Assistant ของคุณจึงแก้ไขได้ในไม่กี่คลิก เวอร์ชันภาษาอังกฤษยังคงเป็นข้อมูลอ้างอิงสำหรับเนื้อหาเอง
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Card พูดภาษาของคุณ ตัวแก้ไขข�
 
 ยินดีต้อนรับการมีส่วนร่วมทุกรูปแบบ! ไม่ว่าจะเป็นการแก้บั๊ก ฟีเจอร์ใหม่ การแปล หรือการปรับปรุงเอกสาร อย่าลังเลที่จะเปิด pull request
 
-ก่อนเริ่มต้น โปรดอ่าน[คู่มือสำหรับนักพัฒนา](DEVELOPERS.md) ซึ่งครอบคลุมวิธีตั้งค่าสภาพแวดล้อมในเครื่องของคุณ การ build โปรเจกต์ และการทดสอบการเปลี่ยนแปลงของคุณ
+ก่อนเริ่มต้น โปรดอ่าน[คู่มือสำหรับนักพัฒนา](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) ซึ่งครอบคลุมวิธีตั้งค่าสภาพแวดล้อมในเครื่องของคุณ การ build โปรเจกต์ และการทดสอบการเปลี่ยนแปลงของคุณ
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

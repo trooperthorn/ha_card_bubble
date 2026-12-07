@@ -1,6 +1,7 @@
 import { 
   isStateOn,
-  getStateSurfaceColor
+  getStateSurfaceColor,
+  getSurfaceStep
 } from '../../tools/utils.js';
 import { getLightColorSignature } from '../../tools/icon.js';
 import {
@@ -63,6 +64,14 @@ function getDisplayedPercentage(context) {
   }
 }
 
+// A ramp belongs to the state it was started for. Left running, it keeps
+// writing its own target on its frames, over whatever was settled since.
+function cancelFillRamp(context) {
+  if (!context._sliderAnimRaf) return;
+  try { cancelAnimationFrame(context._sliderAnimRaf); } catch (_) {}
+  context._sliderAnimRaf = null;
+}
+
 function animateToPercentage(context, targetPercentage) {
   if (!context || !context.elements) return;
   if (context.dragging) return; // Never animate during drag
@@ -77,8 +86,7 @@ function animateToPercentage(context, targetPercentage) {
   // Cancel any existing animation on this context. Before the snap and not
   // after: a ramp left running would keep writing its own target over the
   // position settled below, on its own frames.
-  try { if (context._sliderAnimRaf) cancelAnimationFrame(context._sliderAnimRaf); } catch (_) {}
-  context._sliderAnimRaf = null;
+  cancelFillRamp(context);
 
   // If small delta, snap immediately. A settle flush snaps whatever the delta
   // is: the pop-up is open and motionless by then, so a ramp starting there is
@@ -269,10 +277,27 @@ export function updateSliderStyle(context) {
       rangeFill.classList.add('slider-use-accent-color');
     }
     rangeFill.style.setProperty('--bubble-slider-fill-color', surfaceColor);
+
+    // A sub-slider is laid over the slider of its card. A slider card keeps
+    // its background transparent and paints its fill instead, so the
+    // comparison above finds nothing to step away from, and two fills of the
+    // same color left nothing to show where the sub-slider's own one ended.
+    // Only the direction is decided here. The stylesheet mixes it into
+    // whatever the fill really paints, the accent of a theme or of a module
+    // included.
+    if (context.getCardRangeFill) {
+      const cardFillColor = context.getCardRangeFill()?.style.getPropertyValue('--bubble-slider-fill-color');
+      const step = cardFillColor ? getSurfaceStep(context, surfaceColor, cardFillColor) : null;
+      rangeFill.classList.toggle('steps-darker', step === 'darker');
+      rangeFill.classList.toggle('steps-lighter', step === 'lighter');
+    }
   } else {
     if (hasLightColorClass || hasAccentColorClass) {
       rangeFill.classList.remove('slider-use-light-color', 'slider-use-accent-color');
       rangeFill.style.removeProperty('--bubble-slider-fill-color');
+    }
+    if (context.getCardRangeFill) {
+      rangeFill.classList.remove('steps-darker', 'steps-lighter');
     }
   }
 
@@ -307,6 +332,12 @@ export function updateSlider(
     return;
   }
   context._sliderSyncedState = stateObj;
+
+  // The state moved on, and a ramp still running was heading for the previous
+  // one. A light group going off reports a member first, the group a little
+  // dimmer, then the group off a few tens of ms later. The fill dropped to 0
+  // and the ramp of the first report put it back where it was (#2647).
+  cancelFillRamp(context);
 
   const previousPercentage = readDisplayedPercentage(context);
 

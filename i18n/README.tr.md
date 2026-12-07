@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Bunu başka bir dilde okuyun](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Bunu başka bir dilde okuyun](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card, Home Assistant için minimalist ve özelleştirilebilir bir kart koleksiyonudur: modern pop-up'lar ve 100'den fazla topluluk yapımı modül içeren entegre bir Module Store sunar.
 
@@ -171,8 +171,8 @@ Bu kart, istediğiniz içerikle bir pop-up oluşturmanızı sağlar. Her pop-up 
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Gerekli** | ' ' ile herhangi bir benzersiz hash (ör. `'#kitchen'`) | Pop-up'ınızı bu şekilde açacaksınız |
 | `popup_style` | string | İsteğe bağlı | `bubble` (varsayılan), `classic` veya `home-assistant` | Pop-up'ın görsel stilini tanımlar |
-| `popup_mode` | string | İsteğe bağlı | `default` (varsayılan), `fit-content`, `centered` veya `adaptive-dialog` | Pop-up'ın düzen modunu tanımlar |
-| `with_bottom_offset` | boolean | İsteğe bağlı | `true` veya `false` (varsayılan) | Yalnızca `popup_mode: fit-content` veya `adaptive-dialog` ile kullanılır. Mobilde alt kısma bir boşluk uygular, panonuzda bir footer kart varsa faydalıdır. |
+| `popup_mode` | string | İsteğe bağlı | `default` (varsayılan), `fit-content`, `centered` veya `adaptive-dialog` | Pop-up'ın düzen modunu tanımlar. `popup_style: home-assistant` ile yalnızca `default` (mobilde tam yükseklik, "Daha fazla bilgi" paneli gibi) ve `adaptive-dialog` (mobilde içeriğe sığdırılır) kullanılır. |
+| `with_bottom_offset` | boolean | İsteğe bağlı | `true` veya `false` (varsayılan) | Yalnızca `popup_mode: fit-content` veya `adaptive-dialog` ile ve `popup_style: home-assistant` ile kullanılır. Mobilde alt kısma bir boşluk uygular, panonuzda bir footer kart varsa faydalıdır. |
 | `full_width_on_mobile` | boolean | İsteğe bağlı | `true` veya `false` (varsayılan) | Yalnızca `popup_mode: centered` ile kullanılır. Pop-up'ı mobilde tam ekran genişliğine genişletir, daha küçük ekranlarda faydalıdır. |
 | `performance_mode` | string | İsteğe bağlı | `default` (varsayılan) veya `performance` | Pop-up açılış animasyonunu optimize eder. `performance` içerik render'ını ve arka plan bulanıklığını hafifçe geciktirir, ayrıca ayarlanmışsa arka plan bulanıklığını devre dışı bırakır. |
 | `auto_close` | string | İsteğe bağlı | Milisaniye cinsinden bir zaman aşımı (ör. 10 saniye için `10000`) | Belirli bir sürenin sonunda pop-up'ı otomatik kapatır |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Bu kart, `input_select` / `select` varlıklarınız için bir açılır menü eklemenizi sağlar. Bu kart ayrıca alt düğmeleri ve tüm ortak Bubble Card özelliklerini destekler.
 
-Ayrıca seçeneklerini bir özellik listesi olarak sunan her varlıkla çalışır: bir iklim varlığında `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ve `preset_modes`, bir nemlendiricide `available_modes`, bir su ısıtıcısında `operation_list`, bir ışıkta `effect_list`, bir medya oynatıcıda `source_list` ve `sound_mode_list`.
+Ayrıca seçeneklerini bir özellik listesi olarak sunan her varlıkla çalışır. Buna bir iklim varlığında `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ve `preset_modes`, bir fanda `preset_modes` ve `direction`, bir nemlendiricide `available_modes`, bir su ısıtıcısında `operation_list`, bir ışıkta `effect_list`, bir medya oynatıcıda `source_list` ve `sound_mode_list`, bir robot süpürgede `fan_speed_list` ve bir uzaktan kumandada `activity_list` dahildir. Bir alarm kontrol paneli modlarını `alarm_modes` ile sunar ve bir mod kod gerektirdiğinde, kodu yazmak için menüde bir tuş takımı belirir.
 
 > [!TIP]
 > İsterseniz seçim alt düğmelerine de sahip olabilirsiniz, bu özellik alt düğmeleri destekleyen tüm kartlarda mevcuttur.
@@ -2750,7 +2750,7 @@ Bubble Card sizin dilinizi konuşur. Editörü, Home Assistant'ın desteklediği
 
 Editörün altında, sürüm numarasının yanındaki bir **Otomatik** anahtarı Home Assistant dilinizi izler. Onu kapatın, tüm editör İngilizceye döner, bu da bir eğitimi takip etmek ya da bir sorun bildirmek için kullanışlıdır. Seçiminiz tarayıcınızda hatırlanır.
 
-Bu belgeler de çevrildi, [62 dilde](languages.md), İngiliz İngilizcesi dışında hepsinde, o da orijinali kullanır. Bu sayfalar herkese açıktır, bu yüzden kendi Home Assistant'ınıza uymayan bir ifade birkaç tıklamayla düzeltilebilir. İçeriğin kendisi için İngilizce sürüm başvuru kaynağı olarak kalır.
+Bu belgeler de çevrildi, [62 dilde](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), İngiliz İngilizcesi dışında hepsinde, o da orijinali kullanır. Bu sayfalar herkese açıktır, bu yüzden kendi Home Assistant'ınıza uymayan bir ifade birkaç tıklamayla düzeltilebilir. İçeriğin kendisi için İngilizce sürüm başvuru kaynağı olarak kalır.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Card hakkında sorularınız veya düşünceleriniz mi var? Panolarınız
 
 Katkılarınız için teşekkürler! İster hata düzeltmesi, ister yeni özellik, ister çeviri, ister belge iyileştirmesi olsun, bir pull request açmaktan çekinmeyin.
 
-Başlamadan önce, yerel ortamınızı nasıl kuracağınızı, projeyi nasıl derleyeceğinizi ve değişikliklerinizi nasıl test edeceğinizi anlatan [geliştirici rehberini](DEVELOPERS.md) okuyun.
+Başlamadan önce, yerel ortamınızı nasıl kuracağınızı, projeyi nasıl derleyeceğinizi ve değişikliklerinizi nasıl test edeceğinizi anlatan [geliştirici rehberini](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) okuyun.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Διαβάστε το σε άλλη γλώσσα](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Διαβάστε το σε άλλη γλώσσα](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Το Bubble Card είναι μια μινιμαλιστική και προσαρμόσιμη συλλογή καρτών για το Home Assistant, με μοντέρνα pop-up και ένα ενσωματωμένο Module Store με πάνω από 100 modules φτιαγμένα από την κοινότητα.
 
@@ -171,8 +171,8 @@
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Απαιτείται** | Οποιοδήποτε μοναδικό hash (π.χ. `'#kitchen'`) με ' ' | Έτσι θα ανοίγετε το pop-up σας |
 | `popup_style` | string | Προαιρετικό | `bubble` (προεπιλογή), `classic` ή `home-assistant` | Ορίζει το οπτικό στυλ του pop-up |
-| `popup_mode` | string | Προαιρετικό | `default` (προεπιλογή), `fit-content`, `centered` ή `adaptive-dialog` | Ορίζει τη διάταξη του pop-up |
-| `with_bottom_offset` | boolean | Προαιρετικό | `true` ή `false` (προεπιλογή) | Χρησιμοποιείται μόνο με `popup_mode: fit-content` ή `adaptive-dialog`. Εφαρμόζει μια μετατόπιση κάτω σε κινητό, χρήσιμη όταν το dashboard σας περιλαμβάνει μια κάρτα υποσέλιδου. |
+| `popup_mode` | string | Προαιρετικό | `default` (προεπιλογή), `fit-content`, `centered` ή `adaptive-dialog` | Ορίζει τη διάταξη του pop-up. Με `popup_style: home-assistant`, χρησιμοποιούνται μόνο το `default` (πλήρες ύψος σε κινητό, όπως το πάνελ «Περισσότερες πληροφορίες») και το `adaptive-dialog` (προσαρμογή στο περιεχόμενο σε κινητό). |
+| `with_bottom_offset` | boolean | Προαιρετικό | `true` ή `false` (προεπιλογή) | Χρησιμοποιείται μόνο με `popup_mode: fit-content` ή `adaptive-dialog`, καθώς και με `popup_style: home-assistant`. Εφαρμόζει μια μετατόπιση κάτω σε κινητό, χρήσιμη όταν το dashboard σας περιλαμβάνει μια κάρτα υποσέλιδου. |
 | `full_width_on_mobile` | boolean | Προαιρετικό | `true` ή `false` (προεπιλογή) | Χρησιμοποιείται μόνο με `popup_mode: centered`. Επεκτείνει το pop-up σε πλήρες πλάτος οθόνης σε κινητό, χρήσιμο σε μικρότερες οθόνες. |
 | `performance_mode` | string | Προαιρετικό | `default` (προεπιλογή) ή `performance` | Βελτιστοποιεί το animation ανοίγματος του pop-up. Το `performance` καθυστερεί ελαφρώς την απόδοση του περιεχομένου και τη θόλωση του φόντου, επίσης απενεργοποιεί τη θόλωση backdrop αν έχει οριστεί. |
 | `auto_close` | string | Προαιρετικό | Ένα χρονικό όριο σε χιλιοστά του δευτερολέπτου (π.χ. `10000` για 10 δευτερόλεπτα) | Κλείνει αυτόματα το pop-up μετά από ένα χρονικό όριο |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Αυτή η κάρτα σας επιτρέπει να προσθέσετε ένα αναπτυσσόμενο μενού για τις οντότητες `input_select` / `select` σας. Αυτή η κάρτα υποστηρίζει επίσης τα υπο-κουμπιά και όλα τα κοινά χαρακτηριστικά του Bubble Card.
 
-Λειτουργεί επίσης με κάθε οντότητα που εκθέτει τις επιλογές της ως λίστα χαρακτηριστικών: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` και `preset_modes` σε έναν κλιματισμό, `available_modes` σε έναν υγραντήρα, `operation_list` σε έναν θερμοσίφωνα, `effect_list` σε ένα φωτιστικό, `source_list` και `sound_mode_list` σε ένα media player.
+Λειτουργεί επίσης με κάθε οντότητα που εκθέτει τις επιλογές της ως λίστα χαρακτηριστικών. Αυτό καλύπτει `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` και `preset_modes` σε έναν κλιματισμό, `preset_modes` και `direction` σε έναν ανεμιστήρα, `available_modes` σε έναν υγραντήρα, `operation_list` σε έναν θερμοσίφωνα, `effect_list` σε ένα φωτιστικό, `source_list` και `sound_mode_list` σε ένα media player, `fan_speed_list` σε μια σκούπα και `activity_list` σε ένα τηλεχειριστήριο. Ένας πίνακας ελέγχου συναγερμού προσφέρει τις λειτουργίες του με το `alarm_modes`, και όταν μια λειτουργία χρειάζεται κωδικό, εμφανίζεται ένα πληκτρολόγιο στο μενού για να τον πληκτρολογήσετε.
 
 > [!TIP]
 > Μπορείτε επίσης να έχετε υπο-κουμπιά επιλογής αν το θέλετε, αυτό το χαρακτηριστικό είναι διαθέσιμο σε όλες τις κάρτες που υποστηρίζουν τα υπο-κουμπιά.
@@ -2750,7 +2750,7 @@ icon_container_color:
 
 Στο κάτω μέρος του επεξεργαστή, δίπλα στον αριθμό έκδοσης, ένας διακόπτης **Αυτόματο** ακολουθεί τη γλώσσα του Home Assistant σας. Απενεργοποιήστε τον και όλος ο επεξεργαστής επιστρέφει στα αγγλικά, κάτι βολικό για να ακολουθήσετε έναν οδηγό ή να αναφέρετε ένα πρόβλημα. Η επιλογή σας απομνημονεύεται στο πρόγραμμα περιήγησής σας.
 
-Και αυτή η τεκμηρίωση είναι μεταφρασμένη, [σε 62 γλώσσες](languages.md), σε όλες εκτός από τα βρετανικά αγγλικά, που εμφανίζουν το πρωτότυπο. Οι σελίδες αυτές είναι ανοιχτές σε όλους, οπότε μια διατύπωση που δεν ταιριάζει με το δικό σας Home Assistant μπορεί να διορθωθεί με δύο κλικ. Η αγγλική έκδοση παραμένει η αναφορά για το ίδιο το περιεχόμενο.
+Και αυτή η τεκμηρίωση είναι μεταφρασμένη, [σε 62 γλώσσες](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), σε όλες εκτός από τα βρετανικά αγγλικά, που εμφανίζουν το πρωτότυπο. Οι σελίδες αυτές είναι ανοιχτές σε όλους, οπότε μια διατύπωση που δεν ταιριάζει με το δικό σας Home Assistant μπορεί να διορθωθεί με δύο κλικ. Η αγγλική έκδοση παραμένει η αναφορά για το ίδιο το περιεχόμενο.
 
 <br>
 
@@ -2779,7 +2779,7 @@ icon_container_color:
 
 Οι συνεισφορές είναι ευπρόσδεκτες! Είτε πρόκειται για διορθώσεις σφαλμάτων, νέα χαρακτηριστικά, μεταφράσεις ή βελτιώσεις τεκμηρίωσης, μη διστάσετε να ανοίξετε ένα pull request.
 
-Πριν ξεκινήσετε, παρακαλώ διαβάστε τον [οδηγό προγραμματιστή](DEVELOPERS.md) που καλύπτει τον τρόπο ρύθμισης του τοπικού σας περιβάλλοντος, τη δημιουργία του project και τη δοκιμή των αλλαγών σας.
+Πριν ξεκινήσετε, παρακαλώ διαβάστε τον [οδηγό προγραμματιστή](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) που καλύπτει τον τρόπο ρύθμισης του τοπικού σας περιβάλλοντος, τη δημιουργία του project και τη δοκιμή των αλλαγών σας.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

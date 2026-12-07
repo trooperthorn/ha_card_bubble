@@ -2,7 +2,9 @@
 import { html } from 'lit';
 import { isReadOnlyEntityId } from '../../slider/helpers.js';
 import { makeGenericSliderSettings } from '../../slider/editor.js';
+import { getSelectableAttributes, getSelectListLabel } from '../../dropdown/lists.js';
 import { getLazyLoadedPanelContent, renderDropdown } from '../../../editor/utils.js';
+import { acceptConditions } from '../../../editor/config-identity.js';
 import { loadSubButtonClipboard } from './clipboard.js';
 import setupTranslation from '../../../tools/localize.js';
 
@@ -28,13 +30,12 @@ export function makeUnifiedSubButtonEditor(editor, button, index, path, updateVa
     try { setTimeout(() => updateValueFn({ sub_button_type: 'select' })); } catch (_) {}
   }
   
-  const entityAttribute = editor.hass.states[entity]?.attributes;
-  const hasSelectAttributeList = editor._selectable_attributes.some(attr => entityAttribute?.[attr]);
-  const selectableAttributeList = Object.keys(editor.hass.states[entity]?.attributes || {}).map((attributeName) => {
-    let state = editor.hass.states[entity];
-    let formattedName = editor.hass.formatEntityAttributeName(state, attributeName);
-    return { label: formattedName, value: attributeName };
-  }).filter(attribute => editor._selectable_attributes.includes(attribute.value));
+  const entityState = editor.hass.states[entity];
+  const selectableAttributeList = getSelectableAttributes(entity, entityState).map((attributeName) => ({
+    label: getSelectListLabel(editor.hass, entityState, attributeName),
+    value: attributeName,
+  }));
+  const hasSelectAttributeList = selectableAttributeList.length > 0;
   const conditions = button.visibility ?? [];
 
   // Supported types based on entity capabilities
@@ -312,16 +313,19 @@ export function makeUnifiedSubButtonEditor(editor, button, index, path, updateVa
             </h4>
             <div class="content">
               ${getLazyLoadedPanelContent(editor, visibilityPanelKey, !!editor._expandedPanelStates[visibilityPanelKey], () => html`
-                <ha-formfield label="${t('editor.sub_button.hide_unavailable')}">
+                <bubble-formfield label="${t('editor.sub_button.hide_unavailable')}">
                   <ha-switch
                     .checked=${button.hide_when_parent_unavailable ?? false}
                     @change=${(ev) => updateValueFn({ hide_when_parent_unavailable: ev.target.checked })}
                   ></ha-switch>
-                </ha-formfield>
+                </bubble-formfield>
                 <ha-card-conditions-editor
                   .hass=${editor.hass}
                   .conditions=${conditions}
-                  @value-changed=${(ev) => updateValueFn({ visibility: ev.detail.value })}
+                  @value-changed=${(ev) => {
+                    const visibility = acceptConditions(button.visibility, ev.detail.value);
+                    if (visibility !== button.visibility) updateValueFn({ visibility });
+                  }}
                 >
                 </ha-card-conditions-editor>
                 <ha-alert alert-type="info">
@@ -345,28 +349,28 @@ export function makeUnifiedSubButtonEditor(editor, button, index, path, updateVa
             <div class="content">
               ${getLazyLoadedPanelContent(editor, layoutPanelKey, !!editor._expandedPanelStates[layoutPanelKey], () => html`
                 ${isBottomSection ? html`
-                  <ha-formfield label="${t('editor.sub_button.fill_width')}">
+                  <bubble-formfield label="${t('editor.sub_button.fill_width')}">
                     <ha-switch
                       .checked=${effectiveFillWidth ?? true}
                       @change=${(ev) => updateValueFn({ fill_width: ev.target.checked })}
                     ></ha-switch>
-                  </ha-formfield>
+                  </bubble-formfield>
                 ` : ''}
                 ${button.sub_button_type === 'slider' ? html`
-                  <ha-formfield label="${t('editor.sub_button.always_slider')}">
+                  <bubble-formfield label="${t('editor.sub_button.always_slider')}">
                     <ha-switch
                       .checked=${button.always_visible ?? false}
                       @change=${(ev) => updateValueFn({ always_visible: ev.target.checked })}
                     ></ha-switch>
-                  </ha-formfield>
+                  </bubble-formfield>
                 ` : ''}
                 ${button.sub_button_type === 'slider' && button.always_visible ? html`
-                  <ha-formfield label="${t('editor.sub_button.show_info')}">
+                  <bubble-formfield label="${t('editor.sub_button.show_info')}">
                     <ha-switch
                       .checked=${button.show_button_info ?? false}
                       @change=${(ev) => updateValueFn({ show_button_info: ev.target.checked })}
                     ></ha-switch>
-                  </ha-formfield>
+                  </bubble-formfield>
                 ` : ''}
                 <ha-form
                   .hass=${editor.hass}

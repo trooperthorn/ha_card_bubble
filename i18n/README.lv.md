@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lasīt citā valodā](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lasīt citā valodā](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card ir minimālistiska un pielāgojama kartīšu kolekcija Home Assistant, kas piedāvā modernus uznirstošos logus un integrētu Module Store ar vairāk nekā 100 kopienas veidotiem moduļiem.
 
@@ -171,8 +171,8 @@ Visas opcijas var konfigurēt Home Assistant redaktorā. Bet zemāk esošajā do
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Obligāts** | Jebkurš unikāls hash (piemēram, `'#kitchen'`) ar ' ' | Šādi jūs atvērsiet savu uznirstošo logu |
 | `popup_style` | string | Neobligāts | `bubble` (noklusējums), `classic` vai `home-assistant` | Nosaka uznirstošā loga vizuālo stilu |
-| `popup_mode` | string | Neobligāts | `default` (noklusējums), `fit-content`, `centered` vai `adaptive-dialog` | Nosaka uznirstošā loga izkārtojuma režīmu |
-| `with_bottom_offset` | boolean | Neobligāts | `true` vai `false` (noklusējums) | Izmanto tikai kopā ar `popup_mode: fit-content` vai `adaptive-dialog`. Pielieto apakšējo nobīdi mobilajā ierīcē, noderīgi, ja jūsu vadības panelim ir kājene. |
+| `popup_mode` | string | Neobligāts | `default` (noklusējums), `fit-content`, `centered` vai `adaptive-dialog` | Nosaka uznirstošā loga izkārtojuma režīmu. Kopā ar `popup_style: home-assistant` tiek izmantoti tikai `default` (pilns augstums mobilajā ierīcē, tāpat kā panelim "More info") un `adaptive-dialog` (pielāgots saturam mobilajā ierīcē). |
+| `with_bottom_offset` | boolean | Neobligāts | `true` vai `false` (noklusējums) | Izmanto tikai kopā ar `popup_mode: fit-content` vai `adaptive-dialog`, kā arī ar `popup_style: home-assistant`. Pielieto apakšējo nobīdi mobilajā ierīcē, noderīgi, ja jūsu vadības panelim ir kājene. |
 | `full_width_on_mobile` | boolean | Neobligāts | `true` vai `false` (noklusējums) | Izmanto tikai kopā ar `popup_mode: centered`. Izplata uznirstošo logu pilnā ekrāna platumā mobilajā ierīcē, noderīgi mazākiem displejiem. |
 | `performance_mode` | string | Neobligāts | `default` (noklusējums) vai `performance` | Optimizē uznirstošā loga atvēršanas animāciju. `performance` nedaudz aizkavē satura renderēšanu un fona izpludinājumu, kā arī atspējo fona aizmugures izpludinājumu, ja tas ir iestatīts. |
 | `auto_close` | string | Neobligāts | Noildze milisekundēs (piemēram, `10000` 10 sekundēm) | Automātiski aizvērt uznirstošo logu pēc noildzes |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Šī kartīte ļauj pievienot nolaižamo izvēlni jūsu `input_select` / `select` entītijām. Šī kartīte atbalsta arī papildpogas un visas Bubble Card kopīgās funkcijas.
 
-Tā darbojas arī ar jebkuru entītiju, kas savas opcijas piedāvā kā atribūtu sarakstu: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` un `preset_modes` klimata entītijai, `available_modes` gaisa mitrinātājam, `operation_list` ūdens sildītājam, `effect_list` gaismai, `source_list` un `sound_mode_list` multivides atskaņotājam.
+Tā darbojas arī ar jebkuru entītiju, kas savas opcijas piedāvā kā atribūtu sarakstu. Tas ietver `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` un `preset_modes` klimata entītijai, `preset_modes` un `direction` ventilatoram, `available_modes` gaisa mitrinātājam, `operation_list` ūdens sildītājam, `effect_list` gaismai, `source_list` un `sound_mode_list` multivides atskaņotājam, `fan_speed_list` putekļsūcējam un `activity_list` tālvadības pultij. Signalizācijas vadības panelis savus režīmus piedāvā ar `alarm_modes`, un, kad režīmam vajadzīgs kods, izvēlnē parādās tastatūra tā ievadīšanai.
 
 > [!TIP]
 > Ja vēlaties, varat izmantot arī izvēles papildpogas, šī funkcija ir pieejama visās kartītēs, kas atbalsta papildpogas.
@@ -2750,7 +2750,7 @@ Bubble Card runā jūsu valodā. Tā redaktors ir iztulkots 64 valodās, ko atba
 
 Redaktora lejasdaļā, blakus versijas numuram, slēdzis **Automātiski** seko jūsu Home Assistant valodai. Izslēdziet to, un viss redaktors atgriezīsies angļu valodā, kas noder, sekojot pamācībai vai ziņojot par problēmu. Jūsu izvēle tiek iegaumēta pārlūkā.
 
-Arī šī dokumentācija ir tulkota, [62 valodās](languages.md), visās, izņemot britu angļu, kurā redzams oriģināls. Šīs lapas ir atvērtas ikvienam, tāpēc formulējumu, kas neatbilst jūsu paša Home Assistant, var izlabot pāris klikšķos. Par satura atskaites punktu paliek angļu versija.
+Arī šī dokumentācija ir tulkota, [62 valodās](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), visās, izņemot britu angļu, kurā redzams oriģināls. Šīs lapas ir atvērtas ikvienam, tāpēc formulējumu, kas neatbilst jūsu paša Home Assistant, var izlabot pāris klikšķos. Par satura atskaites punktu paliek angļu versija.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Vai jums ir jautājumi vai domas par Bubble Card? Vēlaties dalīties ar saviem 
 
 Ieguldījumi ir laipni gaidīti! Vai tie būtu kļūdu labojumi, jaunas funkcijas, tulkojumi vai dokumentācijas uzlabojumi, nevilcinieties atvērt pull request.
 
-Pirms sākat, lūdzu, izlasiet [izstrādātāja rokasgrāmatu](DEVELOPERS.md), kas apraksta, kā iestatīt lokālo vidi, veidot projektu un testēt savas izmaiņas.
+Pirms sākat, lūdzu, izlasiet [izstrādātāja rokasgrāmatu](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), kas apraksta, kā iestatīt lokālo vidi, veidot projektu un testēt savas izmaiņas.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

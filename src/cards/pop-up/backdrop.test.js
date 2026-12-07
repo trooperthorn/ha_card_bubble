@@ -1,4 +1,7 @@
 import { describe, expect, jest, test } from '@jest/globals';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function createMockClassList(initialClasses = []) {
     const classes = new Set(initialClasses);
@@ -102,9 +105,12 @@ jest.unstable_mockModule('../../tools/style.js', () => ({
     convertToRGBA: jest.fn((color) => `rgba(${color})`),
 }));
 
+const mountPopUpOverlay = jest.fn();
+
 jest.unstable_mockModule('../../tools/utils.js', () => ({
     createElement,
     getCachedBodyStyles,
+    mountPopUpOverlay,
 }));
 
 jest.unstable_mockModule('../../tools/style-processor.js', () => ({
@@ -154,6 +160,46 @@ describe('backdrop transitions', () => {
         jest.runOnlyPendingTimers();
 
         jest.useRealTimers();
+    });
+
+    test('mounts the backdrop next to the pop-up it opens for', () => {
+        const popUp = createElement('div', 'bubble-pop-up');
+        const context = { config: {}, popUp };
+
+        getBackdrop(context).showBackdrop(context);
+
+        expect(mountPopUpOverlay).toHaveBeenLastCalledWith(expect.anything(), popUp);
+    });
+
+    // On 2026.11 the backdrop moves next to each pop-up it opens for. Moved
+    // while it shows, its @starting-style faded it out and back in.
+    test('keeps its opacity when it moves from one open pop-up to the next', () => {
+        const first = createElement('div', 'bubble-pop-up');
+        first.parentNode = createElement('div');
+        const next = createElement('div', 'bubble-pop-up');
+        next.parentNode = createElement('div');
+        const { showBackdrop, backdropElement } = getBackdrop({ config: {}, popUp: first });
+        showBackdrop({ config: {}, popUp: first });
+        expect(backdropElement.classList.contains('is-visible')).toBe(true);
+
+        // What the move does, and what the transition was while it happened.
+        let transitionAtMove = null;
+        mountPopUpOverlay.mockImplementationOnce((host, popUp) => {
+            transitionAtMove = backdropElement.style.getPropertyValue('transition');
+            host.parentNode = popUp.parentNode;
+        });
+        const readAt = [];
+        global.getComputedStyle = jest.fn((element) => {
+            readAt.push(element.style.getPropertyValue('transition'));
+            return { opacity: '1' };
+        });
+
+        showBackdrop({ config: {}, popUp: next });
+
+        expect(transitionAtMove).toBe('none');
+        expect(readAt).toEqual(['none']);
+        expect(backdropElement.style.getPropertyValue('transition')).toBe('');
+        delete global.getComputedStyle;
     });
 
     test('does not let passive backdrop access steal the active popup styles', () => {
@@ -267,5 +313,67 @@ describe('backdrop transitions', () => {
 
         jest.runOnlyPendingTimers();
         jest.useRealTimers();
+    });
+
+    test('reopens a backdrop taken out of rendering without a layout read', () => {
+        jest.useFakeTimers();
+        global.requestAnimationFrame = jest.fn((callback) => {
+            callback();
+            return 1;
+        });
+
+        const context = {
+            config: {
+                hash: '#popup-a',
+            },
+        };
+
+        const sharedBackdrop = getBackdrop(context);
+        const { backdropElement } = sharedBackdrop;
+        const host = body.children[0];
+
+        expect(host.shadowRoot.children[0]).toBe(backdropElement);
+
+        sharedBackdrop.showBackdrop(context);
+        sharedBackdrop.hideBackdrop();
+
+        // The host stays rendered for the length of the fade out.
+        jest.advanceTimersByTime(299);
+        expect(host.style.display).toBe('');
+
+        jest.advanceTimersByTime(1);
+        expect(host.style.display).toBe('none');
+
+        host.getBoundingClientRect.mockClear();
+        backdropElement.getBoundingClientRect.mockClear();
+
+        sharedBackdrop.showBackdrop(context);
+
+        // Rendered again and visible in one task, so the first style the engine
+        // computes is the visible one and the starting style of backdrop.css
+        // is what the fade starts from.
+        expect(host.style.display).toBe('');
+        expect(backdropElement.classList.contains('is-visible')).toBe(true);
+        expect(backdropElement.classList.contains('is-hidden')).toBe(false);
+        expect(host.getBoundingClientRect).not.toHaveBeenCalled();
+        expect(backdropElement.getBoundingClientRect).not.toHaveBeenCalled();
+
+        jest.runOnlyPendingTimers();
+        jest.useRealTimers();
+    });
+});
+
+describe('backdrop styles', () => {
+    const styles = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'backdrop.css'), 'utf8');
+
+    test('gives a backdrop that comes back into rendering a transparent style to fade from', () => {
+        const baseRule = styles.match(/^\.bubble-backdrop\s*\{([^}]*)\}/m)?.[1] ?? '';
+        const visibleRule = styles.search(/^\.bubble-backdrop\.is-visible\s*\{\s*opacity:\s*1;\s*\}/m);
+        const startingRule = styles.search(/^@starting-style\s*\{\s*\.bubble-backdrop\.is-visible\s*\{\s*opacity:\s*0;\s*\}\s*\}/m);
+
+        expect(baseRule).toContain('transition: opacity 0.3s;');
+        expect(visibleRule).toBeGreaterThan(-1);
+        // Same specificity as the visible rule, so it only wins when it comes after.
+        expect(startingRule).toBeGreaterThan(visibleRule);
     });
 });

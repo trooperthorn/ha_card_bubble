@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Đọc trang này bằng ngôn ngữ khác](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Đọc trang này bằng ngôn ngữ khác](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card là một bộ sưu tập thẻ tối giản và có thể tùy chỉnh dành cho Home Assistant, với các pop-up hiện đại và một Module Store tích hợp gồm hơn 100 mô-đun do cộng đồng tạo ra.
 
@@ -171,8 +171,8 @@ Thẻ này cho phép bạn tạo một pop-up với bất kỳ nội dung nào. 
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Bắt buộc** | Bất kỳ hash duy nhất nào (ví dụ: `'#kitchen'`) với ' ' | Đây là cách bạn sẽ mở pop-up của mình |
 | `popup_style` | string | Tùy chọn | `bubble` (mặc định), `classic` hoặc `home-assistant` | Xác định kiểu hiển thị của pop-up |
-| `popup_mode` | string | Tùy chọn | `default` (mặc định), `fit-content`, `centered` hoặc `adaptive-dialog` | Xác định chế độ bố cục của pop-up |
-| `with_bottom_offset` | boolean | Tùy chọn | `true` hoặc `false` (mặc định) | Chỉ dùng với `popup_mode: fit-content` hoặc `adaptive-dialog`. Áp dụng một khoảng đệm dưới cùng trên di động, hữu ích khi dashboard của bạn có thẻ footer. |
+| `popup_mode` | string | Tùy chọn | `default` (mặc định), `fit-content`, `centered` hoặc `adaptive-dialog` | Xác định chế độ bố cục của pop-up. Với `popup_style: home-assistant`, chỉ dùng `default` (chiều cao đầy đủ trên di động, giống bảng "Thêm thông tin") và `adaptive-dialog` (vừa nội dung trên di động). |
+| `with_bottom_offset` | boolean | Tùy chọn | `true` hoặc `false` (mặc định) | Chỉ dùng với `popup_mode: fit-content` hoặc `adaptive-dialog`, và với `popup_style: home-assistant`. Áp dụng một khoảng đệm dưới cùng trên di động, hữu ích khi dashboard của bạn có thẻ footer. |
 | `full_width_on_mobile` | boolean | Tùy chọn | `true` hoặc `false` (mặc định) | Chỉ dùng với `popup_mode: centered`. Mở rộng pop-up ra toàn màn hình trên di động, hữu ích trên các màn hình nhỏ hơn. |
 | `performance_mode` | string | Tùy chọn | `default` (mặc định) hoặc `performance` | Tối ưu hóa hoạt ảnh mở pop-up. `performance` trì hoãn nhẹ việc hiển thị nội dung và làm mờ nền, đồng thời tắt hiệu ứng mờ hậu cảnh nếu được thiết lập. |
 | `auto_close` | string | Tùy chọn | Thời gian chờ tính bằng mili giây (ví dụ: `10000` cho 10 giây) | Tự động đóng pop-up sau một khoảng thời gian chờ |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Thẻ này cho phép bạn thêm một menu thả xuống cho các thực thể `input_select` / `select` của bạn. Thẻ này cũng hỗ trợ các nút phụ và tất cả các tính năng chung của Bubble Card.
 
-Nó cũng hoạt động với bất kỳ thực thể nào công bố các tùy chọn của mình dưới dạng một danh sách thuộc tính: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` và `preset_modes` trên một thực thể điều hòa, `available_modes` trên một máy tạo ẩm, `operation_list` trên một máy nước nóng, `effect_list` trên một đèn, `source_list` và `sound_mode_list` trên một trình phát đa phương tiện.
+Nó cũng hoạt động với bất kỳ thực thể nào công bố các tùy chọn của mình dưới dạng một danh sách thuộc tính. Điều đó bao gồm `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` và `preset_modes` trên một thực thể điều hòa, `preset_modes` và `direction` trên một quạt, `available_modes` trên một máy tạo ẩm, `operation_list` trên một máy nước nóng, `effect_list` trên một đèn, `source_list` và `sound_mode_list` trên một trình phát đa phương tiện, `fan_speed_list` trên một máy hút bụi và `activity_list` trên một điều khiển từ xa. Một bảng điều khiển an ninh cung cấp các chế độ của mình bằng `alarm_modes`, và khi một chế độ cần mã, một bàn phím số xuất hiện trong menu để nhập mã.
 
 > [!TIP]
 > Bạn cũng có thể có các nút phụ chọn nếu muốn, tính năng này khả dụng trong tất cả các thẻ hỗ trợ nút phụ.
@@ -2750,7 +2750,7 @@ Bubble Card nói ngôn ngữ của bạn. Trình chỉnh sửa của nó đượ
 
 Ở cuối trình chỉnh sửa, bên cạnh số phiên bản, một công tắc **Tự động** đi theo ngôn ngữ Home Assistant của bạn. Tắt nó đi thì toàn bộ trình chỉnh sửa trở lại tiếng Anh, điều này tiện khi làm theo một hướng dẫn hoặc khi báo lỗi. Lựa chọn của bạn được ghi nhớ trong trình duyệt.
 
-Tài liệu này cũng được dịch, [sang 62 ngôn ngữ](languages.md), tất cả trừ tiếng Anh Anh, vốn dùng bản gốc. Những trang đó mở cho tất cả mọi người, nên một cách diễn đạt không khớp với Home Assistant của riêng bạn có thể được sửa chỉ trong vài cú nhấp. Bản tiếng Anh vẫn là tham chiếu cho chính nội dung.
+Tài liệu này cũng được dịch, [sang 62 ngôn ngữ](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), tất cả trừ tiếng Anh Anh, vốn dùng bản gốc. Những trang đó mở cho tất cả mọi người, nên một cách diễn đạt không khớp với Home Assistant của riêng bạn có thể được sửa chỉ trong vài cú nhấp. Bản tiếng Anh vẫn là tham chiếu cho chính nội dung.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bạn có câu hỏi hay ý tưởng gì về Bubble Card không? Muốn chia s�
 
 Mọi đóng góp đều được hoan nghênh! Dù là sửa lỗi, tính năng mới, bản dịch hay cải thiện tài liệu, đừng ngần ngại mở một pull request.
 
-Trước khi bắt đầu, vui lòng đọc [hướng dẫn dành cho nhà phát triển](DEVELOPERS.md), trong đó có nói về cách thiết lập môi trường cục bộ, build dự án và kiểm thử các thay đổi của bạn.
+Trước khi bắt đầu, vui lòng đọc [hướng dẫn dành cho nhà phát triển](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), trong đó có nói về cách thiết lập môi trường cục bộ, build dự án và kiểm thử các thay đổi của bạn.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

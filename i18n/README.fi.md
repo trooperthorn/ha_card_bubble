@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lue tämä toisella kielellä](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lue tämä toisella kielellä](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card on minimalistinen ja muokattava korttikokoelma Home Assistantiin, jossa on modernit ponnahdusikkunat ja sisäänrakennettu Module Store yli 100 yhteisön tekemällä moduulilla.
 
@@ -171,8 +171,8 @@ Tämä kortti antaa sinun luoda ponnahdusikkunan minkä tahansa sisällön kanss
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Pakollinen** | Mikä tahansa yksilöllinen hash (esim. `'#kitchen'`) heittomerkeillä ' ' | Näin avaat ponnahdusikkunasi |
 | `popup_style` | string | Valinnainen | `bubble` (oletus), `classic` tai `home-assistant` | Määrittää ponnahdusikkunan visuaalisen tyylin |
-| `popup_mode` | string | Valinnainen | `default` (oletus), `fit-content`, `centered` tai `adaptive-dialog` | Määrittää ponnahdusikkunan asettelutilan |
-| `with_bottom_offset` | boolean | Valinnainen | `true` tai `false` (oletus) | Käytetään vain asetuksen `popup_mode: fit-content` tai `adaptive-dialog` kanssa. Lisää alamarginaalin mobiilissa, hyödyllinen kun kojelaudassasi on alatunnistekortti. |
+| `popup_mode` | string | Valinnainen | `default` (oletus), `fit-content`, `centered` tai `adaptive-dialog` | Määrittää ponnahdusikkunan asettelutilan. Asetuksen `popup_style: home-assistant` kanssa käytetään vain arvoja `default` (täysi korkeus mobiilissa, kuten "Lisätiedot" paneeli) ja `adaptive-dialog` (sovitetaan sisältöön mobiilissa). |
+| `with_bottom_offset` | boolean | Valinnainen | `true` tai `false` (oletus) | Käytetään vain asetuksen `popup_mode: fit-content` tai `adaptive-dialog` kanssa sekä asetuksen `popup_style: home-assistant` kanssa. Lisää alamarginaalin mobiilissa, hyödyllinen kun kojelaudassasi on alatunnistekortti. |
 | `full_width_on_mobile` | boolean | Valinnainen | `true` tai `false` (oletus) | Käytetään vain asetuksen `popup_mode: centered` kanssa. Laajentaa ponnahdusikkunan koko näytön leveyteen mobiilissa, hyödyllinen pienemmillä näytöillä. |
 | `performance_mode` | string | Valinnainen | `default` (oletus) tai `performance` | Optimoi ponnahdusikkunan avausanimaation. `performance` viivästyttää hieman sisällön renderöintiä ja taustan sumennusta, poistaa myös taustan sumennuksen käytöstä, jos se on asetettu. |
 | `auto_close` | string | Valinnainen | Aikakatkaisu millisekunteina (esim. `10000` 10 sekunnille) | Sulkee ponnahdusikkunan automaattisesti aikakatkaisun jälkeen |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Tämän kortin avulla voit lisätä pudotusvalikon `input_select` / `select` entiteeteillesi. Tämä kortti tukee myös alipainikkeita ja kaikkia yleisiä Bubble Card ominaisuuksia.
 
-Tämä kortti toimii myös minkä tahansa entiteetin kanssa, joka tarjoaa vaihtoehtonsa attribuuttiluettelona: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ja `preset_modes` ilmastointientiteetissä, `available_modes` ilmankostuttimessa, `operation_list` vedenlämmittimessä, `effect_list` valaisimessa, `source_list` ja `sound_mode_list` mediasoittimessa.
+Tämä kortti toimii myös minkä tahansa entiteetin kanssa, joka tarjoaa vaihtoehtonsa attribuuttiluettelona. Näitä ovat `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ja `preset_modes` ilmastointientiteetissä, `preset_modes` ja `direction` tuulettimessa, `available_modes` ilmankostuttimessa, `operation_list` vedenlämmittimessä, `effect_list` valaisimessa, `source_list` ja `sound_mode_list` mediasoittimessa, `fan_speed_list` imurissa ja `activity_list` kaukosäätimessä. Hälytysjärjestelmän ohjauspaneeli tarjoaa tilansa `alarm_modes`-luettelona, ja kun tila vaatii koodin, valikkoon ilmestyy näppäimistö sen syöttämistä varten.
 
 > [!TIP]
 > Voit myös käyttää valinta-alipainikkeita halutessasi, tämä ominaisuus on saatavilla kaikissa korteissa, jotka tukevat alipainikkeita.
@@ -2750,7 +2750,7 @@ Bubble Card puhuu sinun kieltäsi. Sen editori on käännetty niille 64 kielelle
 
 Editorin alalaidassa, versionumeron vieressä, **Automaattinen**-kytkin seuraa Home Assistantisi kieltä. Kytke se pois, niin koko editori palaa englanniksi, mikä on kätevää ohjeen seuraamiseen tai ongelmasta ilmoittamiseen. Valintasi muistetaan selaimessasi.
 
-Myös tämä dokumentaatio on käännetty, [62 kielelle](languages.md), kaikille paitsi brittienglannille, joka näyttää alkuperäisen. Nuo sivut ovat avoimia kaikille, joten sanamuodon joka ei vastaa omaa Home Assistantiasi voi korjata parilla klikkauksella. Englanninkielinen versio pysyy itse sisällön viitteenä.
+Myös tämä dokumentaatio on käännetty, [62 kielelle](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), kaikille paitsi brittienglannille, joka näyttää alkuperäisen. Nuo sivut ovat avoimia kaikille, joten sanamuodon joka ei vastaa omaa Home Assistantiasi voi korjata parilla klikkauksella. Englanninkielinen versio pysyy itse sisällön viitteenä.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Onko sinulla kysymyksiä tai ajatuksia Bubble Cardista? Haluatko jakaa kojelauta
 
 Panokset ovat tervetulleita! Olipa kyseessä virheiden korjaus, uudet ominaisuudet, käännökset tai dokumentaation parannukset, avaa vapaasti pull request.
 
-Ennen aloittamista, lue [kehittäjän opas](DEVELOPERS.md), joka käsittelee kuinka asettaa paikallinen ympäristösi, rakentaa projekti ja testata muutoksesi.
+Ennen aloittamista, lue [kehittäjän opas](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), joka käsittelee kuinka asettaa paikallinen ympäristösi, rakentaa projekti ja testata muutoksesi.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

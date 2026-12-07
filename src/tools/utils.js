@@ -1,7 +1,7 @@
 import { isColorCloseToWhite } from "./style.js";
-import { updateContentContainerFixedClass } from "../components/base-card/index.js";
+import { syncMainButtonsBottomClass, updateContentContainerFixedClass } from "../components/base-card/index.js";
 import { getIconColor } from "./icon.js";
-import { adjustColor, areColorsSimilar, calculateLuminance, hexToRgb, rgbStringToRgb } from "./color.js";
+import { adjustColor, areColorsSimilar, calculateLuminance, contrastRatio, hexToRgb, relativeLuminance, rgbStringToRgb } from "./color.js";
 import { resolveTemplate } from "./render-template.js";
 import { isTemplate } from "./jinja.js";
 import { resolveLovelaceRoot } from "./ha-boundary.js";
@@ -24,20 +24,11 @@ export const fireEvent = (node, type, detail, options) => {
     return event;
 };
 
-// Fork patch (ha_card_bubble, upstream #2643, fixed upstream but unreleased at
-// v3.4.1): honour the Vibrate option of the Home Assistant user profile. The
-// browser path already ignores haptic events when it is off, but the Companion
-// app forwards every one to native haptics. Drop at the next upstream sync.
-const vibrateDisabled = () => {
-    try {
-        return document.querySelector('home-assistant')?.hass?.vibrate === false;
-    } catch (_) {
-        return false;
-    }
-};
-
+// Home Assistant's Vibrate setting (user profile) only silences haptics in a
+// browser. Its companion apps get every haptic event whatever the setting, so
+// it is checked here for the cards to honour it there too (#712).
 export const forwardHaptic = hapticType => {
-    if (vibrateDisabled()) return;
+    if (document.querySelector('home-assistant')?.hass?.vibrate === false) return;
     fireEvent(window, "haptic", hapticType)
 }
 
@@ -305,14 +296,29 @@ function resolveSurfaceRgb(expression, context) {
   return hexToRgb(accent) || rgbStringToRgb(accent);
 }
 
-// How light the colour a surface expression paints really is. It goes through
-// the same resolution as getStateSurfaceColor, so a variable a card scopes to
-// itself is read, which resolveCssVariable alone does not do. Unlike
-// isColorLight it takes an expression that may already be a computed colour.
-export function isSurfaceColorLight(expression, context, threshold = 0.5) {
+// Which of a light or a dark icon reads better on the colour a surface paints,
+// by WCAG contrast rather than a threshold. Each tone is the theme's own text
+// when that text has it, and otherwise what the sub-button stylesheet paints
+// instead, white, or the 65 % black it lays over the surface. A threshold on
+// luminance cut right through the whites of a bulb, which go from 0.53 to 0.70
+// in a dark theme, and left two lamps a hair apart in white and in dark, while
+// the text of a light theme stayed dark on a navy or a violet.
+export function getSurfaceIconTone(expression, context) {
   const rgb = resolveSurfaceRgb(expression, context);
-  if (!rgb) return false;
-  return calculateLuminance(...rgb) > threshold;
+  if (!rgb) return null;
+
+  const text = resolveCssVariable('var(--primary-text-color, #ffffff)');
+  const textRgb = hexToRgb(text) || rgbStringToRgb(text) || [255, 255, 255];
+  const textIsLight = calculateLuminance(...textRgb) > 0.5;
+
+  const surface = relativeLuminance(...rgb);
+  const light = relativeLuminance(...(textIsLight ? textRgb : [255, 255, 255]));
+  const dark = relativeLuminance(...(textIsLight ? rgb.map((channel) => channel * 0.35) : textRgb));
+
+  return {
+    tone: contrastRatio(surface, dark) > contrastRatio(surface, light) ? 'dark' : 'light',
+    textIsLight,
+  };
 }
 
 export function getStateSurfaceColor(context, entity = context.config.entity, useLightBackground = true, cardBackgroundColor = null, subButtonColor = null) {
@@ -371,6 +377,24 @@ export function getStateSurfaceColor(context, entity = context.config.entity, us
   } catch (_) {
     return baseColorExpr;
   }
+}
+
+// Whether a surface would paint the color of the one it is laid over, and
+// which way it then has to step to be told apart, darker under a light text,
+// lighter under a dark one, the way getStateSurfaceColor steps. Only the
+// direction comes out of here. The colors are compared as the expressions
+// resolve from the document, which is enough to say two surfaces of one card
+// share a color, and too little to say which one a module or a theme makes it.
+export function getSurfaceStep(context, expression, behindExpression) {
+  if (!expression || !behindExpression) return null;
+  const painted = resolveSurfaceRgb(expression, context);
+  const behind = resolveSurfaceRgb(behindExpression, context);
+  if (!painted || !behind || !areColorsSimilar(painted, behind)) return null;
+
+  const textColor = resolveCssVariable('var(--primary-text-color, #ffffff)');
+  const textRgb = hexToRgb(textColor) || rgbStringToRgb(textColor);
+  const isTextLight = textRgb ? calculateLuminance(...textRgb) > 0.5 : true;
+  return isTextLight ? 'darker' : 'lighter';
 }
 
 // `html` says the name is about to be written as markup (the scrolling text
@@ -979,7 +1003,6 @@ export function setLayout(context, targetElementOverride = null, defaultLayoutOv
     const applyMainButtonsLayout = () => {
         const buttonsContainer = context.elements?.buttonsContainer;
         const cardWrapper = context.elements?.cardWrapper;
-        const bottomSubButtonContainer = context.elements?.bottomSubButtonContainer;
         if (!buttonsContainer || !cardWrapper) {
             return;
         }
@@ -992,9 +1015,9 @@ export function setLayout(context, targetElementOverride = null, defaultLayoutOv
         const alignClasses = ['align-start', 'align-center', 'align-end', 'align-space-between'];
         buttonsContainer.classList.remove('bottom-fixed', 'full-width', ...alignClasses);
         cardWrapper.classList.remove('has-bottom-buttons');
-        bottomSubButtonContainer?.classList.remove('with-main-buttons-bottom');
 
         if (position !== 'bottom') {
+            syncMainButtonsBottomClass(context);
             return;
         }
 
@@ -1013,21 +1036,10 @@ export function setLayout(context, targetElementOverride = null, defaultLayoutOv
         }
 
         cardWrapper.classList.add('has-bottom-buttons');
-        
-        // Only add with-main-buttons-bottom if main buttons are actually visible.
-        // Skip the forced-layout getComputedStyle call while a popup is opening
-        // (data-bubblePopupOpening marker is set) to avoid blocking the interaction frame.
-        const popupOpening = context?.popUp?.dataset?.bubblePopupOpening === 'true';
 
-        if (!popupOpening) {
-            const isMainButtonsVisible = !buttonsContainer.classList.contains('hidden') && 
-                                         buttonsContainer.style.display !== 'none' &&
-                                         getComputedStyle(buttonsContainer).display !== 'none';
-            
-            if (isMainButtonsVisible) {
-                bottomSubButtonContainer?.classList.add('with-main-buttons-bottom');
-            }
-        }
+        // Only with main buttons that really show, read at the next frame for
+        // every card at once (see syncMainButtonsBottomClass).
+        syncMainButtonsBottomClass(context);
     };
 
     let determinedLayoutClass;
@@ -1183,6 +1195,10 @@ const scrollLockGutterProperty = '--bubble-scroll-lock-size';
 const scrollLockGutterClass = 'bubble-scroll-lock-gutter';
 // Engines that reserve the gutter themselves never read the size.
 const scrollLockSizeIsRead = typeof CSS === 'undefined' || !CSS.supports?.('scrollbar-gutter', 'stable');
+// Web Awesome keeps here the scrollbar width it measured before hiding it, for
+// as long as one of Home Assistant's dialogs or sheets holds the page.
+const webAwesomeLockSizeProperty = '--wa-scroll-lock-size';
+let rootGutterBeforeLock = null;
 // The class on the body only ever marked state: nothing in the project styled
 // it, so the document stayed scrollable the whole time a pop-up was open. The
 // layer below catches what happens outside the pop-up, but a gesture that
@@ -1301,23 +1317,102 @@ function handleScrollLockWheel(event) {
     preventScrollLockEvent(event);
 }
 
-function getScrollLockLayer() {
+// Home Assistant 2026.11 made the panel a stacking context of its own
+// (isolation: isolate, home-assistant/frontend#54801, kept by #55485), so the
+// z-index of a pop-up only counts inside the panel. A layer appended to the body
+// now sat above the whole panel, pop-up included: the pop-up looked dimmed and
+// every tap on it landed on the layer (#2689). Mounted right before the pop-up,
+// the layer shares its stacking context again, whichever ancestor Home
+// Assistant isolates. Without a pop-up to follow, the body still does.
+//
+// Only where Home Assistant isolates its panel: on the versions before, the
+// layers stay on the body, where they dim the sidebar as well.
+let isolationCheckedMain = null;
+let isolationOfCheckedMain = false;
+
+function homeAssistantIsolatesPanel() {
+    const main = document.querySelector?.('home-assistant')?.shadowRoot
+        ?.querySelector?.('home-assistant-main');
+    // Not rendered yet, asked again on the next open.
+    if (!main?.shadowRoot) {
+        return false;
+    }
+    if (main === isolationCheckedMain) {
+        return isolationOfCheckedMain;
+    }
+
+    // The 2026.11 betas isolated partial-panel-resolver first, then its host.
+    const isolated = (element) => {
+        try {
+            return !!element && getComputedStyle(element).isolation === 'isolate';
+        } catch (error) {
+            return false;
+        }
+    };
+    isolationCheckedMain = main;
+    isolationOfCheckedMain = isolated(main) || isolated(main.shadowRoot.querySelector?.('partial-panel-resolver'));
+    return isolationOfCheckedMain;
+}
+
+export function mountPopUpOverlay(element, popUp) {
+    if (!element) {
+        return;
+    }
+
+    const isolated = homeAssistantIsolatesPanel();
+    const parent = popUp?.parentNode;
+    if (parent && typeof parent.insertBefore === 'function' && isolated) {
+        if (element.parentNode !== parent) {
+            parent.insertBefore(element, popUp);
+        }
+        return;
+    }
+
+    if (!element.parentNode || element.isConnected === false || (!isolated && element.parentNode !== document.body)) {
+        document.body?.appendChild(element);
+    }
+}
+
+// Inside the shadow root of a card, the rules in the head no longer reach the
+// layer, so it carries its own.
+function setScrollLockLayerActive(layer, active) {
+    if (!layer) {
+        return;
+    }
+
+    layer.classList.toggle(scrollLockLayerActiveClass, active);
+    if (layer.style) {
+        layer.style.display = active ? 'block' : 'none';
+        layer.style.pointerEvents = active ? 'auto' : 'none';
+    }
+}
+
+function getScrollLockLayer(popUp) {
     if (!document?.body) {
         return null;
     }
 
-    if (scrollLockLayerElement?.parentNode === document.body) {
-        return scrollLockLayerElement;
-    }
-
-    let layer = document.getElementById(scrollLockLayerId);
+    let layer = scrollLockLayerElement || document.getElementById(scrollLockLayerId);
     if (!layer) {
         layer = document.createElement('div');
         layer.id = scrollLockLayerId;
         layer.setAttribute('aria-hidden', 'true');
         layer.classList.add(scrollLockLayerClass);
-        document.body.appendChild(layer);
+        if (layer.style) {
+            Object.assign(layer.style, {
+                position: 'fixed',
+                inset: '0',
+                zIndex: '4',
+                display: 'none',
+                background: 'transparent',
+                pointerEvents: 'none',
+                touchAction: 'none',
+                overscrollBehavior: 'none',
+            });
+        }
     }
+
+    mountPopUpOverlay(layer, popUp);
 
     if (!layer.classList.contains(scrollLockLayerClass)) {
         layer.classList.add(scrollLockLayerClass);
@@ -1334,15 +1429,48 @@ function getScrollLockLayer() {
 }
 
 function getExistingScrollLockLayer() {
-    if (scrollLockLayerElement?.parentNode === document.body) {
-        return scrollLockLayerElement;
+    if (!scrollLockLayerElement) {
+        scrollLockLayerElement = document.getElementById(scrollLockLayerId);
     }
-
-    scrollLockLayerElement = document.getElementById(scrollLockLayerId);
     return scrollLockLayerElement;
 }
 
-export function toggleBodyScroll(disable) {
+// Web Awesome locks the page behind Home Assistant's dialogs with an !important
+// rule inside a cascade layer, and that outranks any !important outside one.
+// Opened over a pop-up, a more-info measures no scrollbar (this lock already
+// hid it) and clears the gutter, which moved the whole dashboard by half a
+// scrollbar until the dialog closed. Only a declaration on the element itself
+// outranks that rule. The class rule stays under it, for the moment Home
+// Assistant's popover lock removes this one while a pop-up is still open.
+function reserveRootGutter(rootStyle) {
+    if (typeof rootStyle?.setProperty !== 'function') {
+        return;
+    }
+
+    rootGutterBeforeLock = {
+        value: rootStyle.getPropertyValue?.('scrollbar-gutter') || '',
+        priority: rootStyle.getPropertyPriority?.('scrollbar-gutter') || '',
+    };
+    rootStyle.setProperty('scrollbar-gutter', 'stable', 'important');
+}
+
+// Whatever was there before goes back, the way Home Assistant's own lock does
+// it. A gutter that another lock rewrote or removed since is theirs to handle.
+function releaseRootGutter(rootStyle) {
+    const before = rootGutterBeforeLock;
+    rootGutterBeforeLock = null;
+    if (!before || rootStyle?.getPropertyValue?.('scrollbar-gutter') !== 'stable') {
+        return;
+    }
+
+    if (before.value) {
+        rootStyle.setProperty('scrollbar-gutter', before.value, before.priority);
+    } else {
+        rootStyle.removeProperty?.('scrollbar-gutter');
+    }
+}
+
+export function toggleBodyScroll(disable, popUp) {
     const body = document.body;
     if (!body) return;
 
@@ -1354,38 +1482,52 @@ export function toggleBodyScroll(disable) {
         }
 
         injectNoScrollStyles();
-        const scrollLockLayer = getScrollLockLayer();
+        const scrollLockLayer = getScrollLockLayer(popUp);
 
         // The gutter is measured while the scrollbar is still there, since
         // hiding the overflow is what takes it away. Only read where there is a
         // window to read it from.
         const root = document.documentElement;
         if (root) {
+            const rootStyle = root.style;
             const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : undefined;
-            const gutter = typeof viewportWidth === 'number' && typeof root.clientWidth === 'number'
+            let gutter = typeof viewportWidth === 'number' && typeof root.clientWidth === 'number'
                 ? Math.max(0, viewportWidth - root.clientWidth)
                 : 0;
+            // Another lock may already have hidden the scrollbar. The page is
+            // still laid out around its gutter, but clientWidth stops counting
+            // it, so the measure above reads nothing and the gutter went the
+            // moment that lock let go. Web Awesome, behind Home Assistant's
+            // dialogs, kept the width it measured first, and Home Assistant's
+            // popover lock kept the gutter itself.
+            if (gutter < 2) {
+                gutter = parseFloat(rootStyle?.getPropertyValue?.(webAwesomeLockSizeProperty)) || 0;
+            }
             // A gutter only keeps the place of a scrollbar that was there. On a
             // page too short to scroll, reserving one anyway pushed the whole
             // dashboard aside by the width of a scrollbar that never existed
             // (#2629). Home Assistant's own scroll lock has the same condition,
             // and the 2px margin is Web Awesome's.
-            const hasGutter = gutter >= 2;
+            const hasGutter = gutter >= 2 || rootStyle?.getPropertyValue?.('scrollbar-gutter') === 'stable';
             root.classList?.toggle?.(scrollLockGutterClass, hasGutter);
             root.classList?.add(scrollLockBodyClass);
+
+            if (hasGutter && !scrollLockSizeIsRead) {
+                reserveRootGutter(rootStyle);
+            }
 
             // Only the fallback for engines without scrollbar-gutter reads the
             // size, and it reads it on the body. Written inline on <html>, it
             // changed the declaration count that identifies the theme, so every
             // open and every close passed for a theme change, and as an
             // inherited property it restyled the whole page each time.
-            if (hasGutter && scrollLockSizeIsRead) {
+            if (gutter >= 2 && scrollLockSizeIsRead) {
                 body.style?.setProperty?.(scrollLockGutterProperty, `${gutter}px`);
             }
         }
 
         body.classList.add(scrollLockBodyClass);
-        scrollLockLayer?.classList.add(scrollLockLayerActiveClass);
+        setScrollLockLayerActive(scrollLockLayer, true);
         return;
     }
 
@@ -1395,10 +1537,11 @@ export function toggleBodyScroll(disable) {
 
     const root = document.documentElement;
     root?.classList?.remove(scrollLockBodyClass, scrollLockGutterClass);
+    releaseRootGutter(root?.style);
     body.style?.removeProperty?.(scrollLockGutterProperty);
 
     body.classList.remove(scrollLockBodyClass);
-    getExistingScrollLockLayer()?.classList.remove(scrollLockLayerActiveClass);
+    setScrollLockLayerActive(getExistingScrollLockLayer(), false);
 }
 
 export function formatNumericValue(value, decimals = 0, unit = '', locale = 'en-US') {

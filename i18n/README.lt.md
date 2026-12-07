@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Skaitykite tai kita kalba](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Skaitykite tai kita kalba](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card yra minimalistinė ir individualiai pritaikoma kortelių kolekcija, skirta Home Assistant, su modernaus stiliaus iškylančiaisiais langais ir integruota Module Store parduotuve, kurioje yra daugiau kaip 100 bendruomenės sukurtų modulių.
 
@@ -171,8 +171,8 @@ Visos parinktys gali būti sukonfigūruotos Home Assistant redaktoriuje. Tačiau
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Privaloma** | Bet kokia unikali maiša (pvz. `'#kitchen'`) su ' ' | Taip atidarysite savo iškylantįjį langą |
 | `popup_style` | string | Neprivaloma | `bubble` (numatyta), `classic` arba `home-assistant` | Nustato iškylančiojo lango vizualinį stilių |
-| `popup_mode` | string | Neprivaloma | `default` (numatyta), `fit-content`, `centered` arba `adaptive-dialog` | Nustato iškylančiojo lango išdėstymo režimą |
-| `with_bottom_offset` | boolean | Neprivaloma | `true` arba `false` (numatyta) | Naudojama tik su `popup_mode: fit-content` arba `adaptive-dialog`. Pritaiko apatinį poslinkį mobiliajame įrenginyje, naudinga, kai jūsų prietaisų skydelyje yra poraštės kortelė. |
+| `popup_mode` | string | Neprivaloma | `default` (numatyta), `fit-content`, `centered` arba `adaptive-dialog` | Nustato iškylančiojo lango išdėstymo režimą. Su `popup_style: home-assistant` naudojami tik `default` (visas aukštis mobiliajame įrenginyje, kaip "More info" langas) ir `adaptive-dialog` (pritaikytas turiniui mobiliajame įrenginyje). |
+| `with_bottom_offset` | boolean | Neprivaloma | `true` arba `false` (numatyta) | Naudojama tik su `popup_mode: fit-content` arba `adaptive-dialog`, taip pat su `popup_style: home-assistant`. Pritaiko apatinį poslinkį mobiliajame įrenginyje, naudinga, kai jūsų prietaisų skydelyje yra poraštės kortelė. |
 | `full_width_on_mobile` | boolean | Neprivaloma | `true` arba `false` (numatyta) | Naudojama tik su `popup_mode: centered`. Išplečia iškylantįjį langą per visą ekrano plotį mobiliajame įrenginyje, naudinga mažesniuose ekranuose. |
 | `performance_mode` | string | Neprivaloma | `default` (numatyta) arba `performance` | Optimizuoja iškylančiojo lango atidarymo animaciją. `performance` šiek tiek atideda turinio atvaizdavimą ir fono suliejimą, taip pat išjungia fono suliejimą (backdrop blur), jei jis nustatytas. |
 | `auto_close` | string | Neprivaloma | Laiko limitas milisekundėmis (pvz. `10000` reiškia 10 s) | Automatiškai uždaro iškylantįjį langą po nustatyto laiko |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Ši kortelė leidžia pridėti išskleidžiamąjį meniu jūsų `input_select` / `select` entitetams. Ši kortelė taip pat palaiko papildomus mygtukus ir visas įprastas Bubble Card funkcijas.
 
-Ji taip pat veikia su bet kuriuo entitetu, kuris savo parinktis pateikia kaip atributų sąrašą: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ir `preset_modes` klimato entitete, `available_modes` drėkintuve, `operation_list` vandens šildytuve, `effect_list` šviestuve, `source_list` ir `sound_mode_list` medijos leistuve.
+Ji taip pat veikia su bet kuriuo entitetu, kuris savo parinktis pateikia kaip atributų sąrašą. Tai apima `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ir `preset_modes` klimato entitete, `preset_modes` ir `direction` ventiliatoriuje, `available_modes` drėkintuve, `operation_list` vandens šildytuve, `effect_list` šviestuve, `source_list` ir `sound_mode_list` medijos leistuve, `fan_speed_list` dulkių siurblyje ir `activity_list` nuotolinio valdymo pulte. Signalizacijos valdymo pultas savo režimus siūlo per `alarm_modes`, o kai režimui reikia kodo, meniu atsiranda klaviatūra jam įvesti.
 
 > [!TIP]
 > Jei norite, galite turėti ir pasirinkimo papildomus mygtukus, ši funkcija prieinama visose kortelėse, kurios palaiko papildomus mygtukus.
@@ -2750,7 +2750,7 @@ Bubble Card kalba jūsų kalba. Jos redaktorius išverstas į 64 kalbas, kurias 
 
 Redaktoriaus apačioje, šalia versijos numerio, jungiklis **Automatinis** seka jūsų Home Assistant kalbą. Išjunkite jį ir visas redaktorius grįš į anglų kalbą, o tai patogu sekant vadovą ar pranešant apie problemą. Jūsų pasirinkimas įsimenamas naršyklėje.
 
-Ši dokumentacija taip pat išversta, [į 62 kalbas](languages.md), į visas, išskyrus britų anglų, kuri rodo originalą. Tie puslapiai atviri visiems, tad formuluotę, kuri neatitinka jūsų paties Home Assistant, galima pataisyti keliais spustelėjimais. Turinio atskaitos tašku lieka angliška versija.
+Ši dokumentacija taip pat išversta, [į 62 kalbas](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), į visas, išskyrus britų anglų, kuri rodo originalą. Tie puslapiai atviri visiems, tad formuluotę, kuri neatitinka jūsų paties Home Assistant, galima pataisyti keliais spustelėjimais. Turinio atskaitos tašku lieka angliška versija.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Turite klausimų ar minčių apie Bubble Card? Norite pasidalyti savo prietaisų
 
 Prisidėjimai laukiami! Nesvarbu, ar tai klaidų taisymas, naujos funkcijos, vertimai ar dokumentacijos patobulinimai, nedvejodami sukurkite pull request.
 
-Prieš pradėdami, perskaitykite [kūrėjo vadovą](DEVELOPERS.md), kuriame aprašoma, kaip nusistatyti vietinę aplinką, sukurti (build) projektą ir išbandyti savo pakeitimus.
+Prieš pradėdami, perskaitykite [kūrėjo vadovą](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), kuriame aprašoma, kaip nusistatyti vietinę aplinką, sukurti (build) projektą ir išbandyti savo pakeitimus.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Irakurri hau beste hizkuntza batean](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Irakurri hau beste hizkuntza batean](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card Home Assistant-erako txartel-bilduma minimalista eta pertsonalizagarria da, laster-leiho modernoak eta 100 modulu baino gehiagoko Module Store integratua eskaintzen dituena.
 
@@ -171,8 +171,8 @@ Txartel honek edukin edozein duen laster-leiho bat sortzeko aukera ematen dizu. 
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Beharrezkoa** | Edozein hash bakar (adib. `'#kitchen'`) ' ' gabe | Zure laster-leihoa irekitzeko modua da hau |
 | `popup_style` | string | Aukerakoa | `bubble` (lehenetsia), `classic` edo `home-assistant` | Laster-leihoaren estilo bisuala definitzen du |
-| `popup_mode` | string | Aukerakoa | `default` (lehenetsia), `fit-content`, `centered` edo `adaptive-dialog` | Laster-leihoaren diseinu modua definitzen du |
-| `with_bottom_offset` | boolean | Aukerakoa | `true` edo `false` (lehenetsia) | `popup_mode: fit-content` edo `adaptive-dialog` erabiltzen denean bakarrik erabiltzen da. Beheko desplazamendu bat aplikatzen du mugikorrean, baliagarria zure panelak orri-oina badu. |
+| `popup_mode` | string | Aukerakoa | `default` (lehenetsia), `fit-content`, `centered` edo `adaptive-dialog` | Laster-leihoaren diseinu modua definitzen du. `popup_style: home-assistant` erabiltzen denean, `default` (altuera osoa mugikorrean, "Informazio gehiago" panela bezala) eta `adaptive-dialog` (edukira egokitua mugikorrean) bakarrik erabiltzen dira. |
+| `with_bottom_offset` | boolean | Aukerakoa | `true` edo `false` (lehenetsia) | `popup_mode: fit-content` edo `adaptive-dialog` erabiltzen denean bakarrik erabiltzen da, baita `popup_style: home-assistant` erabiltzen denean ere. Beheko desplazamendu bat aplikatzen du mugikorrean, baliagarria zure panelak orri-oina badu. |
 | `full_width_on_mobile` | boolean | Aukerakoa | `true` edo `false` (lehenetsia) | `popup_mode: centered` erabiltzen denean bakarrik erabiltzen da. Laster-leihoa pantaila osoaren zabalerara zabaltzen du mugikorrean, baliagarria pantaila txikietan. |
 | `performance_mode` | string | Aukerakoa | `default` (lehenetsia) edo `performance` | Laster-leihoa irekitzeko animazioa optimizatzen du. `performance` aukerak edukiaren errendatzea eta atzeko planoaren lausotzea pixka bat atzeratzen ditu, eta baita backdrop lausotzea desgaitzen ere ezarrita badago. |
 | `auto_close` | string | Aukerakoa | Milisegundotan denbora-muga bat (adib. `10000` 10s-rako) | Laster-leihoa automatikoki ixten du denbora-muga baten ondoren |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Txartel honek zure `input_select` / `select` entitateentzako hedapen-menu bat gehitzeko aukera ematen dizu. Txartel honek azpibotoiak eta Bubble Card-en ezaugarri arrunt guztiak ere onartzen ditu.
 
-Bere aukerak atributu-zerrenda gisa erakusten dituen edozein entitaterekin ere funtzionatzen du: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` eta `preset_modes` klimatizazio batean, `available_modes` hezegailu batean, `operation_list` ur-berogailu batean, `effect_list` argi batean, `source_list` eta `sound_mode_list` multimedia-erreproduzigailu batean.
+Bere aukerak atributu-zerrenda gisa erakusten dituen edozein entitaterekin ere funtzionatzen du. Horren barruan daude `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` eta `preset_modes` klimatizazio batean, `preset_modes` eta `direction` haizagailu batean, `available_modes` hezegailu batean, `operation_list` ur-berogailu batean, `effect_list` argi batean, `source_list` eta `sound_mode_list` multimedia-erreproduzigailu batean, `fan_speed_list` xurgagailu batean eta `activity_list` urruneko aginte batean. Alarma-kontrol panel batek bere moduak `alarm_modes` bidez eskaintzen ditu, eta modu batek kodea behar duenean, teklatu bat agertzen da menuan hura idazteko.
 
 > [!TIP]
 > Hautaketa-azpibotoiak ere izan ditzakezu nahi izanez gero, ezaugarri hau azpibotoiak onartzen dituzten txartel guztietan dago erabilgarri.
@@ -2750,7 +2750,7 @@ Bubble Cardek zure hizkuntza hitz egiten du. Bere editorea Home Assistantek onar
 
 Editorearen behealdean, bertsio-zenbakiaren ondoan, **Automatikoa** etengailu batek zure Home Assistanten hizkuntzari jarraitzen dio. Itzali eta editore osoa ingelesera itzultzen da, tutorial bat jarraitzeko edo arazo baten berri emateko erabilgarria. Zure aukera nabigatzailean gogoratzen da.
 
-Dokumentazio hau ere itzulita dago, [62 hizkuntzatan](languages.md), britainiar ingelesa izan ezik denetan, hark jatorrizkoa erakusten baitu. Orri horiek denentzat daude irekita, beraz zure Home Assistantekin bat ez datorren esaldi bat klik pare batean zuzen daiteke. Ingelesezko bertsioak edukiaren erreferentzia izaten jarraitzen du.
+Dokumentazio hau ere itzulita dago, [62 hizkuntzatan](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), britainiar ingelesa izan ezik denetan, hark jatorrizkoa erakusten baitu. Orri horiek denentzat daude irekita, beraz zure Home Assistantekin bat ez datorren esaldi bat klik pare batean zuzen daiteke. Ingelesezko bertsioak edukiaren erreferentzia izaten jarraitzen du.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Cardi buruzko galderarik edo iritzirik baduzu? Zure dashboardak edo aurki
 
 Ekarpenak ongi etorriak dira! Akats-konponketak, funtzio berriak, itzulpenak edo dokumentazio hobekuntzak izan, ez izan zalantzarik pull request bat irekitzeko.
 
-Hasi baino lehen, irakurri [garatzailearentzako gida](DEVELOPERS.md), zure ingurune lokala nola konfiguratu, proiektua nola eraiki eta zure aldaketak nola probatu azaltzen duena.
+Hasi baino lehen, irakurri [garatzailearentzako gida](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), zure ingurune lokala nola konfiguratu, proiektua nola eraiki eta zure aldaketak nola probatu azaltzen duena.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

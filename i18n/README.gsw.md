@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lueg das inere andere Sprach a](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lueg das inere andere Sprach a](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card isch e minimalistischi und aapassbari Kartesammlig für Home Assistant, mit modärne Pop-ups und emene integrierte Module Store mit über 100 vo dr Community erstellte Module.
 
@@ -171,8 +171,8 @@ Mit dere Karte chasch e Pop-up mit beliebigem Inhalt erstelle. Jedes Pop-up isch
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Erforderlich** | Jede eindeutige Hash (z.B. `'#kitchen'`) mit ' ' | So machsch di Pop-up uf |
 | `popup_style` | string | Optional | `bubble` (Standard), `classic` oder `home-assistant` | Definiert de visuälli Stil vom Pop-up |
-| `popup_mode` | string | Optional | `default` (Standard), `fit-content`, `centered` oder `adaptive-dialog` | Definiert de Layout-Modus vom Pop-up |
-| `with_bottom_offset` | boolean | Optional | `true` oder `false` (Standard) | Wird nur mit `popup_mode: fit-content` oder `adaptive-dialog` verwendet. Fügt uf em Handy en Abstand unde derzue, praktisch wenn di Dashboard e Footer-Karte het. |
+| `popup_mode` | string | Optional | `default` (Standard), `fit-content`, `centered` oder `adaptive-dialog` | Definiert de Layout-Modus vom Pop-up. Mit `popup_style: home-assistant` werded nur `default` (volli Höchi uf em Handy, wie s "Meh Info"-Panel) und `adaptive-dialog` (am Inhalt aapasst uf em Handy) verwendet. |
+| `with_bottom_offset` | boolean | Optional | `true` oder `false` (Standard) | Wird nur mit `popup_mode: fit-content` oder `adaptive-dialog` und mit `popup_style: home-assistant` verwendet. Fügt uf em Handy en Abstand unde derzue, praktisch wenn di Dashboard e Footer-Karte het. |
 | `full_width_on_mobile` | boolean | Optional | `true` oder `false` (Standard) | Wird nur mit `popup_mode: centered` verwendet. Streckt s Pop-up uf em Handy uf volli Bildschirmbreiti, praktisch bi chline Display. |
 | `performance_mode` | string | Optional | `default` (Standard) oder `performance` | Optimiert d Öffnigs-Animation vom Pop-up. `performance` verzögeret s Render vom Inhalt und d Hindergrund-Unschärfi liecht, deaktiviert au d Backdrop-Unschärfi falls gsetzt. |
 | `auto_close` | string | Optional | E Timeout i Millisekunde (z.B. `10000` für 10s) | Schliesst s Pop-up automatisch nach emene Timeout |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Die Charte erlaubt dir, es Dropdown-Menü für dini `input_select` / `select`-Entities z füege. Die Charte unterstützt au d Sub-Buttons und alli gmeinsame Bubble-Card-Funktione.
 
-Si funktioniert au mit jedere Entity, wo ihri Optione als Attributliste zeigt: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` und `preset_modes` bimene Klima, `available_modes` bimene Luftbefüechter, `operation_list` bimene Boiler, `effect_list` bimene Liecht, `source_list` und `sound_mode_list` bimene Mediaplayer.
+Si funktioniert au mit jedere Entity, wo ihri Optione als Attributliste zeigt. Dezue ghöred `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` und `preset_modes` bimene Klima, `preset_modes` und `direction` bimene Ventilator, `available_modes` bimene Luftbefüechter, `operation_list` bimene Boiler, `effect_list` bimene Liecht, `source_list` und `sound_mode_list` bimene Mediaplayer, `fan_speed_list` bimene Staubsuuger und `activity_list` bi ere Fernbedienig. E Alarmzentrale büütet ihri Modi mit `alarm_modes` aa, und wenn en Modus en Code bruucht, erschiint im Menü es Taschtefäld zum en iigäh.
 
 > [!TIP]
 > Du chasch au Uswahl-Sub-Buttons ha, wenn du wottsch, die Funktion isch in alle Charte verfüegbar, wo Sub-Buttons unterstütze.
@@ -2750,7 +2750,7 @@ Bubble Card redt dini Sprach. Sin Editor isch i die 64 Sprache übersetzt, wo Ho
 
 Zunterscht im Editor, näbem Versionsnummere, folgt en **Automatisch**-Schalter de Sprach vo dim Home Assistant. Schalt en ab und de ganz Editor gaht zrugg uf Änglisch, was praktisch isch zum eme Tutorial folge oder es Problem melde. Dini Wahl wird i dim Browser gmerkt.
 
-Die Dokumentation isch au übersetzt, [i 62 Sprache](languages.md), alli usser britischs Änglisch, wo s Original liest. Die Site sind für alli offe, drum cha e Formulierig, wo nöd zu dim eigene Home Assistant passt, i es paar Klick korrigiert werde. D änglisch Version bliibt d Referänz für de Inhalt sälber.
+Die Dokumentation isch au übersetzt, [i 62 Sprache](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), alli usser britischs Änglisch, wo s Original liest. Die Site sind für alli offe, drum cha e Formulierig, wo nöd zu dim eigene Home Assistant passt, i es paar Klick korrigiert werde. D änglisch Version bliibt d Referänz für de Inhalt sälber.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Hesch Frage oder Gedanke zu Bubble Card? Witt dini Dashboards oder Entdeckige te
 
 Beiträg sind willkomme! Öb Bugfixe, neui Funktione, Übersetzige oder Dokumentations-Verbesserige, zöger nöd, e Pull Request z'eröffne.
 
-Bevor du aafangsch, lis bitte dr [Entwickler-Guide](DEVELOPERS.md), wo erklärt, wie du dini lokali Umgäbig ufsetzisch, s'Projekt buildisch und dini Änderige testisch.
+Bevor du aafangsch, lis bitte dr [Entwickler-Guide](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), wo erklärt, wie du dini lokali Umgäbig ufsetzisch, s'Projekt buildisch und dini Änderige testisch.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

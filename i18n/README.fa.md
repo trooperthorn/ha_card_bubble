@@ -7,9 +7,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[این را به زبان دیگری بخوانید](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[این را به زبان دیگری بخوانید](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card یک مجموعه کارت مینیمال و قابل شخصی‌سازی برای Home Assistant است که با پاپ‌آپ‌های مدرن و یک Module Store یکپارچه با بیش از ۱۰۰ ماژول ساخته دست کاربران همراه است.
 
@@ -173,8 +173,8 @@ Bubble Card یک مجموعه کارت مینیمال و قابل شخصی‌س�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **الزامی** | هر هش یکتا (مثلاً `'#kitchen'`) با ' ' | این نحوه باز کردن پاپ‌آپ شماست |
 | `popup_style` | string | اختیاری | `bubble` (پیش‌فرض)، `classic` یا `home-assistant` | سبک بصری پاپ‌آپ را تعریف می‌کند |
-| `popup_mode` | string | اختیاری | `default` (پیش‌فرض)، `fit-content`، `centered` یا `adaptive-dialog` | حالت چیدمان پاپ‌آپ را تعریف می‌کند |
-| `with_bottom_offset` | boolean | اختیاری | `true` یا `false` (پیش‌فرض) | فقط با `popup_mode: fit-content` یا `adaptive-dialog` استفاده می‌شود. یک افست پایینی را در موبایل اعمال می‌کند، مفید وقتی داشبورد شما یک کارت فوتر دارد. |
+| `popup_mode` | string | اختیاری | `default` (پیش‌فرض)، `fit-content`، `centered` یا `adaptive-dialog` | حالت چیدمان پاپ‌آپ را تعریف می‌کند. با `popup_style: home-assistant`، فقط `default` (تمام‌ارتفاع در موبایل، مانند پنل «More info») و `adaptive-dialog` (متناسب با محتوا در موبایل) استفاده می‌شوند. |
+| `with_bottom_offset` | boolean | اختیاری | `true` یا `false` (پیش‌فرض) | فقط با `popup_mode: fit-content` یا `adaptive-dialog` و همچنین با `popup_style: home-assistant` استفاده می‌شود. یک افست پایینی را در موبایل اعمال می‌کند، مفید وقتی داشبورد شما یک کارت فوتر دارد. |
 | `full_width_on_mobile` | boolean | اختیاری | `true` یا `false` (پیش‌فرض) | فقط با `popup_mode: centered` استفاده می‌شود. پاپ‌آپ را در موبایل به عرض کامل صفحه گسترش می‌دهد، مفید برای نمایشگرهای کوچک‌تر. |
 | `performance_mode` | string | اختیاری | `default` (پیش‌فرض) یا `performance` | انیمیشن باز شدن پاپ‌آپ را بهینه می‌کند. `performance` رندر محتوا و تاری پس‌زمینه را کمی به تأخیر می‌اندازد، همچنین در صورت تنظیم بودن، تاری پس‌زمینه (backdrop blur) را غیرفعال می‌کند. |
 | `auto_close` | string | اختیاری | یک زمان‌سنج به میلی‌ثانیه (مثلاً `10000` برای ۱۰ ثانیه) | پاپ‌آپ را پس از یک زمان‌سنج به‌طور خودکار می‌بندد |
@@ -726,7 +726,7 @@ icon_close: mdi:roller-shade-closed
 
 این کارت به شما امکان افزودن یک منوی کشویی برای موجودیت‌های `input_select` / `select` را می‌دهد. این کارت همچنین از زیردکمه‌ها و تمام قابلیت‌های رایج Bubble Card پشتیبانی می‌کند.
 
-این کارت با هر موجودیتی که گزینه‌هایش را به صورت یک فهرست ویژگی ارائه می‌کند نیز کار می‌کند: `hvac_modes`، `fan_modes`، `swing_modes`، `swing_horizontal_modes` و `preset_modes` روی یک دستگاه سرمایش و گرمایش، `available_modes` روی یک رطوبت‌ساز، `operation_list` روی یک آبگرمکن، `effect_list` روی یک لامپ، `source_list` و `sound_mode_list` روی یک پخش‌کننده رسانه.
+این کارت با هر موجودیتی که گزینه‌هایش را به صورت یک فهرست ویژگی ارائه می‌کند نیز کار می‌کند. این شامل `hvac_modes`، `fan_modes`، `swing_modes`، `swing_horizontal_modes` و `preset_modes` روی یک دستگاه سرمایش و گرمایش، `preset_modes` و `direction` روی یک پنکه، `available_modes` روی یک رطوبت‌ساز، `operation_list` روی یک آبگرمکن، `effect_list` روی یک لامپ، `source_list` و `sound_mode_list` روی یک پخش‌کننده رسانه، `fan_speed_list` روی یک جاروبرقی و `activity_list` روی یک کنترل از راه دور می‌شود. یک پنل کنترل دزدگیر حالت‌هایش را با `alarm_modes` ارائه می‌کند، و وقتی حالتی به کد نیاز دارد، یک صفحه‌کلید در منو ظاهر می‌شود تا آن را وارد کنید.
 
 > [!TIP]
 > در صورت تمایل می‌توانید زیردکمه‌های انتخاب هم داشته باشید؛ این قابلیت در تمام کارت‌هایی که از زیردکمه‌ها پشتیبانی می‌کنند در دسترس است.
@@ -2752,7 +2752,7 @@ Bubble Card به زبان شما صحبت می‌کند. ویرایشگر آن �
 
 در پایین ویرایشگر، کنار شماره نسخه، یک کلید **خودکار** از زبان Home Assistant شما پیروی می‌کند. آن را خاموش کنید تا کل ویرایشگر به انگلیسی برگردد، که برای دنبال کردن یک آموزش یا گزارش یک مشکل مفید است. انتخاب شما در مرورگرتان به خاطر سپرده می‌شود.
 
-این مستندات هم ترجمه شده است، [به 62 زبان](languages.md)، به همه آن‌ها جز انگلیسی بریتانیایی که متن اصلی را نشان می‌دهد. این صفحه‌ها برای همه باز هستند، بنابراین عبارتی که با Home Assistant خودتان همخوانی ندارد در چند کلیک قابل اصلاح است. نسخه انگلیسی مرجع خود محتوا باقی می‌ماند.
+این مستندات هم ترجمه شده است، [به 62 زبان](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)، به همه آن‌ها جز انگلیسی بریتانیایی که متن اصلی را نشان می‌دهد. این صفحه‌ها برای همه باز هستند، بنابراین عبارتی که با Home Assistant خودتان همخوانی ندارد در چند کلیک قابل اصلاح است. نسخه انگلیسی مرجع خود محتوا باقی می‌ماند.
 
 <br>
 
@@ -2781,7 +2781,7 @@ Bubble Card به زبان شما صحبت می‌کند. ویرایشگر آن �
 
 مشارکت‌ها با آغوش باز پذیرفته می‌شوند! چه رفع اشکال باشد، چه ویژگی‌های جدید، ترجمه‌ها یا بهبود مستندات، در باز کردن یک pull request تردید نکنید.
 
-پیش از شروع، لطفاً [راهنمای توسعه‌دهنده](DEVELOPERS.md) را بخوانید که نحوه راه‌اندازی محیط محلی، ساخت پروژه و آزمایش تغییرات شما را توضیح می‌دهد.
+پیش از شروع، لطفاً [راهنمای توسعه‌دهنده](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) را بخوانید که نحوه راه‌اندازی محیط محلی، ساخت پروژه و آزمایش تغییرات شما را توضیح می‌دهد.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 
