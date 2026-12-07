@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Прочитајте ово на другом језику](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Прочитајте ово на другом језику](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card је минималистичка и прилагодљива колекција картица за Home Assistant, са модерним искачућим прозорима и интегрисаним Module Store-ом који садржи преко 100 модула које је направила заједница.
 
@@ -171,8 +171,8 @@ Bubble Card је минималистичка и прилагодљива кол
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Обавезно** | Било који јединствени hash (нпр. `'#kitchen'`) са ' ' | Овако ћете отворити свој искачући прозор |
 | `popup_style` | string | Опционо | `bubble` (подразумевано), `classic` или `home-assistant` | Дефинише визуелни стил искачућег прозора |
-| `popup_mode` | string | Опционо | `default` (подразумевано), `fit-content`, `centered` или `adaptive-dialog` | Дефинише режим распореда искачућег прозора |
-| `with_bottom_offset` | boolean | Опционо | `true` или `false` (подразумевано) | Користи се само са `popup_mode: fit-content` или `adaptive-dialog`. Примењује доњи размак на мобилном уређају, корисно када ваш контролни панел садржи footer картицу. |
+| `popup_mode` | string | Опционо | `default` (подразумевано), `fit-content`, `centered` или `adaptive-dialog` | Дефинише режим распореда искачућег прозора. Са `popup_style: home-assistant` користе се само `default` (пуна висина на мобилном уређају, као панел „More info") и `adaptive-dialog` (прилагођен садржају на мобилном уређају). |
+| `with_bottom_offset` | boolean | Опционо | `true` или `false` (подразумевано) | Користи се само са `popup_mode: fit-content` или `adaptive-dialog`, као и са `popup_style: home-assistant`. Примењује доњи размак на мобилном уређају, корисно када ваш контролни панел садржи footer картицу. |
 | `full_width_on_mobile` | boolean | Опционо | `true` или `false` (подразумевано) | Користи се само са `popup_mode: centered`. Проширује искачући прозор на пуну ширину екрана на мобилном уређају, корисно на мањим екранима. |
 | `performance_mode` | string | Опционо | `default` (подразумевано) или `performance` | Оптимизује анимацију отварања искачућег прозора. `performance` благо одлаже рендеровање садржаја и замућење позадине, а такође онемогућава замућење позадине (backdrop blur) ако је постављено. |
 | `auto_close` | string | Опционо | Тајмаут у милисекундама (нпр. `10000` за 10с) | Аутоматски затвара искачући прозор након тајмаута |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Ова картица вам омогућава да додате падајући мени за ваше `input_select` / `select` ентитете. Ова картица такође подржава под-дугмад и све уобичајене Bubble Card функције.
 
-Такође ради са сваким ентитетом који своје опције излаже као листу атрибута: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` и `preset_modes` код климе, `available_modes` код овлаживача, `operation_list` код бојлера, `effect_list` код светла, `source_list` и `sound_mode_list` код медија плејера.
+Такође ради са сваким ентитетом који своје опције излаже као листу атрибута. То обухвата `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` и `preset_modes` код климе, `preset_modes` и `direction` код вентилатора, `available_modes` код овлаживача, `operation_list` код бојлера, `effect_list` код светла, `source_list` и `sound_mode_list` код медија плејера, `fan_speed_list` код усисивача и `activity_list` код даљинског. Алармни панел нуди своје режиме кроз `alarm_modes`, а када режим тражи код, у менију се појави тастатура за његов унос.
 
 > [!TIP]
 > Такође можете имати под-дугмад типа избора ако желите, ова функција је доступна у свим картицама које подржавају под-дугмад.
@@ -2750,7 +2750,7 @@ Bubble Card говори вашим језиком. Његов едитор је
 
 На дну едитора, поред броја верзије, прекидач **Аутоматски** прати језик вашег Home Assistant-а. Искључите га и цео едитор се враћа на енглески, што је згодно када пратите упутство или пријављујете проблем. Ваш избор се памти у вашем прегледачу.
 
-И ова документација је преведена, [на 62 језика](languages.md), на све осим на британски енглески, који користи оригинал. Те странице су отворене за свакога, па се формулација која не одговара вашем Home Assistant-у може исправити у неколико кликова. Енглеска верзија остаје референца за сам садржај.
+И ова документација је преведена, [на 62 језика](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), на све осим на британски енглески, који користи оригинал. Те странице су отворене за свакога, па се формулација која не одговара вашем Home Assistant-у може исправити у неколико кликова. Енглеска верзија остаје референца за сам садржај.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Card говори вашим језиком. Његов едитор је
 
 Доприноси су добродошли! Било да су у питању исправке грешака, нове функције, преводи или побољшања документације, слободно отворите pull request.
 
-Пре него што почнете, прочитајте [водич за програмере](DEVELOPERS.md) који описује како да подесите локално окружење, изградите пројекат и тестирате своје измене.
+Пре него што почнете, прочитајте [водич за програмере](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) који описује како да подесите локално окружење, изградите пројекат и тестирате своје измене.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

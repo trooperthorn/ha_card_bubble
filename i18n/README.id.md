@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Baca ini dalam bahasa lain](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Baca ini dalam bahasa lain](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card adalah koleksi kartu yang minimalis dan dapat disesuaikan untuk Home Assistant, dengan pop-up modern dan Module Store terintegrasi yang berisi lebih dari 100 modul buatan komunitas.
 
@@ -171,8 +171,8 @@ Kartu ini memungkinkan Anda membuat pop-up dengan konten apa pun. Setiap pop-up 
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Wajib** | Hash unik apa pun (misalnya `'#kitchen'`) dengan ' ' | Cara Anda membuka pop-up Anda |
 | `popup_style` | string | Opsional | `bubble` (default), `classic` atau `home-assistant` | Menentukan gaya visual pop-up |
-| `popup_mode` | string | Opsional | `default` (default), `fit-content`, `centered` atau `adaptive-dialog` | Menentukan mode tata letak pop-up |
-| `with_bottom_offset` | boolean | Opsional | `true` atau `false` (default) | Hanya digunakan dengan `popup_mode: fit-content` atau `adaptive-dialog`. Menerapkan offset bawah pada mobile, berguna jika dashboard Anda menyertakan kartu footer. |
+| `popup_mode` | string | Opsional | `default` (default), `fit-content`, `centered` atau `adaptive-dialog` | Menentukan mode tata letak pop-up. Dengan `popup_style: home-assistant`, hanya `default` (tinggi penuh pada mobile, seperti panel "More info") dan `adaptive-dialog` (menyesuaikan konten pada mobile) yang digunakan. |
+| `with_bottom_offset` | boolean | Opsional | `true` atau `false` (default) | Hanya digunakan dengan `popup_mode: fit-content` atau `adaptive-dialog`, dan dengan `popup_style: home-assistant`. Menerapkan offset bawah pada mobile, berguna jika dashboard Anda menyertakan kartu footer. |
 | `full_width_on_mobile` | boolean | Opsional | `true` atau `false` (default) | Hanya digunakan dengan `popup_mode: centered`. Memperluas pop-up ke lebar layar penuh pada mobile, berguna pada layar yang lebih kecil. |
 | `performance_mode` | string | Opsional | `default` (default) atau `performance` | Mengoptimalkan animasi pembukaan pop-up. `performance` sedikit menunda rendering konten dan blur latar belakang, serta menonaktifkan blur backdrop jika disetel. |
 | `auto_close` | string | Opsional | Batas waktu dalam milidetik (misalnya `10000` untuk 10 detik) | Menutup pop-up secara otomatis setelah batas waktu |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Kartu ini memungkinkan Anda menambahkan menu dropdown untuk entitas `input_select` / `select` Anda. Kartu ini juga mendukung subtombol dan semua fitur umum Bubble Card.
 
-Kartu ini juga berfungsi dengan entitas apa pun yang menampilkan opsinya sebagai daftar atribut: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` dan `preset_modes` pada entitas iklim, `available_modes` pada pelembap udara, `operation_list` pada pemanas air, `effect_list` pada lampu, `source_list` dan `sound_mode_list` pada pemutar media.
+Kartu ini juga berfungsi dengan entitas apa pun yang menampilkan opsinya sebagai daftar atribut. Ini mencakup `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` dan `preset_modes` pada entitas iklim, `preset_modes` dan `direction` pada kipas angin, `available_modes` pada pelembap udara, `operation_list` pada pemanas air, `effect_list` pada lampu, `source_list` dan `sound_mode_list` pada pemutar media, `fan_speed_list` pada penyedot debu dan `activity_list` pada remote. Panel kontrol alarm menawarkan modenya dengan `alarm_modes`, dan ketika sebuah mode memerlukan kode, papan tombol muncul di menu untuk mengetikkannya.
 
 > [!TIP]
 > Anda juga bisa memiliki subtombol select jika diinginkan, fitur ini tersedia di semua kartu yang mendukung subtombol.
@@ -2750,7 +2750,7 @@ Bubble Card berbicara dalam bahasa Anda. Editornya diterjemahkan ke dalam 64 bah
 
 Di bagian bawah editor, di sebelah nomor versi, sakelar **Otomatis** mengikuti bahasa Home Assistant Anda. Matikan dan seluruh editor kembali ke bahasa Inggris, yang praktis untuk mengikuti tutorial atau melaporkan masalah. Pilihan Anda diingat di peramban Anda.
 
-Dokumentasi ini juga diterjemahkan, [dalam 62 bahasa](languages.md), semuanya kecuali bahasa Inggris Britania, yang menampilkan naskah aslinya. Halaman tersebut terbuka untuk semua orang, jadi istilah yang tidak cocok dengan Home Assistant Anda sendiri bisa diperbaiki dalam beberapa klik. Versi bahasa Inggris tetap menjadi acuan untuk isinya sendiri.
+Dokumentasi ini juga diterjemahkan, [dalam 62 bahasa](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), semuanya kecuali bahasa Inggris Britania, yang menampilkan naskah aslinya. Halaman tersebut terbuka untuk semua orang, jadi istilah yang tidak cocok dengan Home Assistant Anda sendiri bisa diperbaiki dalam beberapa klik. Versi bahasa Inggris tetap menjadi acuan untuk isinya sendiri.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Punya pertanyaan atau pendapat tentang Bubble Card? Ingin membagikan dashboard a
 
 Kontribusi sangat diterima! Baik itu perbaikan bug, fitur baru, terjemahan, atau perbaikan dokumentasi, jangan ragu untuk membuka pull request.
 
-Sebelum memulai, silakan baca [panduan pengembang](DEVELOPERS.md) yang menjelaskan cara mengatur lingkungan lokal Anda, membangun proyek, dan menguji perubahan Anda.
+Sebelum memulai, silakan baca [panduan pengembang](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) yang menjelaskan cara mengatur lingkungan lokal Anda, membangun proyek, dan menguji perubahan Anda.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

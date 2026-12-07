@@ -6,8 +6,10 @@ import {
 } from 'lit';
 import { version } from '../var/version.js';
 import { fireEvent } from '../tools/utils.js';
+import { keepEqualParts, acceptConditions } from './config-identity.js';
 // Custom selector for object fields with dynamic entity-attribute context support
 import '../components/editor/ha-selector-bc_object.js';
+import '../components/editor/bubble-formfield.js';
 import { renderButtonEditor } from '../cards/button/editor.js';
 import { renderSubButtonsEditor } from '../cards/sub-buttons/editor.js';
 import { renderPopUpEditor } from '../cards/pop-up/editor.js';
@@ -18,6 +20,7 @@ import { renderCoverEditor } from '../cards/cover/editor.js';
 import { renderClimateEditor } from '../cards/climate/editor.js';
 import { CLIMATE_CARD_DOMAINS } from '../cards/climate/domains.js';
 import { renderSelectEditor } from '../cards/select/editor.js';
+import { SELECTABLE_ATTRIBUTES, hasSelectableAttribute } from '../components/dropdown/lists.js';
 import { renderCalendarEditor } from '../cards/calendar/editor.js';
 import { renderMediaPlayerEditor } from '../cards/media-player/editor.js';
 import { renderEmptyColumnEditor } from '../cards/empty-column/editor.js';
@@ -90,7 +93,12 @@ class BubbleCardEditor extends LitElement {
         const prevHost = this._previewCardHost || this._previewCardRoot?.host || null;
         const previewStillConnected = !!prevHost?.isConnected;
 
-        this._config = { ...config };
+        // Every part the new config shares with the one already held stays the
+        // object already held. Home Assistant keys the rows of its conditions
+        // editor on those objects, and plugins that wrap this method hand it a
+        // deep copy each time, which had every row built again at each change
+        // (#2657).
+        this._config = { ...keepEqualParts(this._config, config) };
         // The old state keys are rewritten as state_content the first time the
         // editor sees them, and the dashboard is told once, so the config on
         // screen is the one the docs describe. A config left alone keeps
@@ -350,18 +358,7 @@ class BubbleCardEditor extends LitElement {
     }
 
     get _selectable_attributes() {
-        return [
-            'source_list', 
-            'sound_mode_list',
-            'hvac_modes',
-            'fan_modes',
-            'swing_modes',
-            'swing_horizontal_modes',
-            'preset_modes',
-            'effect_list',
-            'available_modes',
-            'operation_list'
-        ];
+        return SELECTABLE_ATTRIBUTES;
     }
 
     updated(changedProperties) {
@@ -771,7 +768,7 @@ class BubbleCardEditor extends LitElement {
 
         return html`
 
-            <ha-formfield>
+            <bubble-formfield>
                 <ha-switch
                     aria-label="${t('editor.show.scrolling_effect')}"
                     .checked=${context?.scrolling_effect ?? true}
@@ -781,9 +778,9 @@ class BubbleCardEditor extends LitElement {
                 <div class="mdc-form-field">
                     <label class="mdc-label">${t('editor.show.scrolling_effect')}</label>
                 </div>
-            </ha-formfield>
+            </bubble-formfield>
             ${this._renderConditionalContent(isSubButton, html`
-                <ha-formfield>
+                <bubble-formfield>
                     <ha-switch
                         aria-label="${t('editor.show.background')}"
                         .checked=${context?.show_background ?? true}
@@ -792,10 +789,10 @@ class BubbleCardEditor extends LitElement {
                     <div class="mdc-form-field">
                         <label class="mdc-label">${t('editor.show.background')}</label>
                     </div>
-                </ha-formfield>
+                </bubble-formfield>
             `)}
             ${this._renderConditionalContent(isSubButton && (context?.show_background ?? true), html`
-                <ha-formfield>
+                <bubble-formfield>
                     <ha-switch
                         aria-label="${t('editor.show.state_background')}"
                         .checked=${context?.state_background ?? true}
@@ -804,10 +801,10 @@ class BubbleCardEditor extends LitElement {
                     <div class="mdc-form-field">
                         <label class="mdc-label">${t('editor.show.state_background')}</label>
                     </div>
-                </ha-formfield>
+                </bubble-formfield>
             `)}
             ${this._renderConditionalContent(isSubButton && (context?.state_background ?? true) && entity.startsWith("light"), html`
-                <ha-formfield>
+                <bubble-formfield>
                     <ha-switch
                         aria-label="${t('editor.show.light_background')}"
                         .checked=${context?.light_background ?? true}
@@ -816,10 +813,10 @@ class BubbleCardEditor extends LitElement {
                     <div class="mdc-form-field">
                         <label class="mdc-label">${t('editor.show.light_background')}</label>
                     </div>
-                </ha-formfield>
+                </bubble-formfield>
             `)}
             ${this._renderConditionalContent(!isSubButton && entity.startsWith("light"), html`
-                <ha-formfield>
+                <bubble-formfield>
                     <ha-switch
                         aria-label="${t('editor.show.accent_color')}"
                         .checked=${context?.use_accent_color ?? false}
@@ -830,9 +827,9 @@ class BubbleCardEditor extends LitElement {
                     <div class="mdc-form-field">
                         <label class="mdc-label">${t('editor.show.accent_color')}</label>
                     </div>
-                </ha-formfield>
+                </bubble-formfield>
             `)}
-            <ha-formfield>
+            <bubble-formfield>
                 <ha-switch
                     aria-label="${t('editor.show.icon')}"
                     .disabled=${homeAssistantHeader}
@@ -843,8 +840,8 @@ class BubbleCardEditor extends LitElement {
                 <div class="mdc-form-field">
                     <label class="mdc-label">${t('editor.show.icon')}</label>
                 </div>
-            </ha-formfield>
-            <ha-formfield>
+            </bubble-formfield>
+            <bubble-formfield>
                 <ha-switch
                     aria-label="${t('editor.show.force_icon')}"
                     .checked=${context?.force_icon ?? false}
@@ -855,8 +852,8 @@ class BubbleCardEditor extends LitElement {
                 <div class="mdc-form-field">
                     <label class="mdc-label">${t('editor.show.force_icon')}</label>
                 </div>
-            </ha-formfield>
-            <ha-formfield>
+            </bubble-formfield>
+            <bubble-formfield>
                 <ha-switch
                     aria-label="${t('editor.show.name')}"
                     .checked=${ context?.show_name ?? (!isSubButton ? true : false) }
@@ -866,7 +863,7 @@ class BubbleCardEditor extends LitElement {
                 <div class="mdc-form-field">
                     <label class="mdc-label">${t('editor.show.name')}</label>
                 </div>
-            </ha-formfield>
+            </bubble-formfield>
             ${this._renderConditionalContent(showsStateContent, html`
                 <ha-form
                     .hass=${this._hassRender}
@@ -884,7 +881,7 @@ class BubbleCardEditor extends LitElement {
                 ></ha-form>
             `)}
             ${this._renderConditionalContent(showSelectUi, html`
-                <ha-formfield>
+                <bubble-formfield>
                     <ha-switch
                         aria-label="${t('editor.show.arrow')}"
                         .checked=${context?.show_arrow ?? true}
@@ -894,7 +891,7 @@ class BubbleCardEditor extends LitElement {
                     <div class="mdc-form-field">
                         <label class="mdc-label">${t('editor.show.arrow')}</label>
                     </div>
-                </ha-formfield>
+                </bubble-formfield>
             `)}
         `;
     }
@@ -1116,7 +1113,7 @@ class BubbleCardEditor extends LitElement {
                             @value-changed=${(ev) => this._ActionChanged(ev,array,index)}
                         ></ha-form>
                         ${ value?.action  === 'call-service' || value?.action === 'perform-action' ? html`
-                            <ha-formfield>
+                            <bubble-formfield>
                                 <ha-switch
                                     aria-label="${t('editor.actions.use_default_entity')}"
                                     .configValue="${
@@ -1127,7 +1124,7 @@ class BubbleCardEditor extends LitElement {
                                 <div class="mdc-form-field">
                                     <label class="mdc-label">${t('editor.actions.use_default_entity')}</label>
                                 </div>
-                            </ha-formfield>
+                            </bubble-formfield>
                         ` : ''}
                     `)}
                 </div>
@@ -1925,8 +1922,16 @@ class BubbleCardEditor extends LitElement {
   _ActionChanged(ev, array, index) {
     // Update config with support for nested sub_button paths
     if (array === 'button_action' || array === 'event_action') {
-      // Simple action containers
-      this._config[array] = ev.detail.value;
+      // Simple action containers. An action set back to its default comes in
+      // undefined, and neither it nor a container it leaves empty is kept.
+      const actions = Object.fromEntries(
+        Object.entries(ev.detail.value ?? {}).filter(([, action]) => action !== undefined && action !== null)
+      );
+      if (Object.keys(actions).length) {
+        this._config[array] = actions;
+      } else {
+        delete this._config[array];
+      }
     } else if (typeof array === 'string' && array.startsWith('sub_button')) {
       const patchValue = ev.detail.value; // e.g., { tap_action: {...} } or full sub-button object (from _updateActionsEntity)
 
@@ -2054,7 +2059,10 @@ class BubbleCardEditor extends LitElement {
       };
       this._config[array] = arrayCopy;
     } else if (this._config.card_type === 'pop-up') {
-      const conditions = ev.detail.value;
+      const conditions = acceptConditions(this._config.trigger, ev.detail.value);
+      // Nothing to write and nothing to announce, as when Home Assistant adds
+      // again a user who is already ticked.
+      if (conditions === this._config.trigger) return;
       this._config = {
         ...this._config,
         trigger: conditions
@@ -2540,7 +2548,7 @@ class BubbleCardEditor extends LitElement {
             this._entityCache[domain].push(entityId);
 
             // Check for selectable attributes for selectEntities
-            if (this._selectable_attributes.some(attr => entity.attributes?.[attr])) {
+            if (hasSelectableAttribute(entityId, entity)) {
                 if (!selectEntities.includes(entityId)) {
                     selectEntities.push(entityId);
                 }
@@ -2556,7 +2564,7 @@ class BubbleCardEditor extends LitElement {
         // Still need to check for other entities with selectable attributes not in input_select/select domains
         Object.keys(this._hassRender.states).forEach(entityId => {
             const entity = this._hassRender.states[entityId];
-            if (this._selectable_attributes.some(attr => entity.attributes?.[attr])) {
+            if (hasSelectableAttribute(entityId, entity)) {
                 if (!selectEntities.includes(entityId)) { // Avoid duplicates
                     selectEntities.push(entityId);
                 }
@@ -2991,6 +2999,9 @@ class BubbleCardEditor extends LitElement {
         };
 
         const proxySection = document.createElement("hui-section");
+        // HA 2026.11 moved card dialog handlers to hui-view and uses paths
+        // into the full Lovelace config. Older releases handle them on sections.
+        const usesViewDialogHandlers = "path" in proxySection;
         proxySection.style.display = "none";
         proxySection.hass = this.hass;
         proxySection.index = 0;
@@ -3011,6 +3022,29 @@ class BubbleCardEditor extends LitElement {
                 await onSaveConfig(newConfig);
             },
         };
+
+        if (usesViewDialogHandlers) {
+            const proxyView = document.createElement("hui-view");
+            proxyView.style.display = "none";
+            proxyView.hass = this.hass;
+            proxyView.index = 0;
+            proxyView.lovelace = proxySection.lovelace;
+            const cardsPath = ["views", 0, "sections", 0, "cards"];
+            const path = eventName === "ll-edit-card"
+                ? [...cardsPath, eventDetail.path[eventDetail.path.length - 1]]
+                : cardsPath;
+            homeAssistant.appendChild(proxyView);
+            try {
+                proxyView.dispatchEvent(new CustomEvent(eventName, {
+                    bubbles: true,
+                    composed: true,
+                    detail: { ...eventDetail, path },
+                }));
+                return true;
+            } finally {
+                proxyView.remove();
+            }
+        }
 
         homeAssistant.appendChild(proxySection);
 

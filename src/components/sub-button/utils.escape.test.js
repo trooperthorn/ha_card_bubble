@@ -5,6 +5,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 
 jest.unstable_mockModule('../base-card/index.js', () => ({
     updateContentContainerFixedClass: jest.fn(),
+    syncMainButtonsBottomClass: jest.fn(),
 }));
 jest.unstable_mockModule('../../tools/style-processor.js', () => ({
     handleCustomStyles: jest.fn(),

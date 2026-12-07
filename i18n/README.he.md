@@ -7,9 +7,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[קריאה בשפה אחרת](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[קריאה בשפה אחרת](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card היא אוסף כרטיסים מינימליסטי וניתן להתאמה אישית עבור Home Assistant, הכולל חלונות קופצים מודרניים ו-Module Store משולב עם למעלה מ-100 מודולים שנוצרו על ידי הקהילה.
 
@@ -173,8 +173,8 @@ Bubble Card היא אוסף כרטיסים מינימליסטי וניתן לה�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **חובה** | כל hash ייחודי (למשל `'#kitchen'`) עם ' ' | כך תפתחו את החלון הקופץ שלכם |
 | `popup_style` | string | אופציונלי | `bubble` (ברירת מחדל), `classic` או `home-assistant` | הגדרת הסגנון החזותי של החלון הקופץ |
-| `popup_mode` | string | אופציונלי | `default` (ברירת מחדל), `fit-content`, `centered` או `adaptive-dialog` | הגדרת מצב הפריסה של החלון הקופץ |
-| `with_bottom_offset` | boolean | אופציונלי | `true` או `false` (ברירת מחדל) | בשימוש רק עם `popup_mode: fit-content` או `adaptive-dialog`. מחיל היסט תחתון בנייד, שימושי כאשר לוח המחוונים שלכם כולל כרטיס כותרת תחתונה. |
+| `popup_mode` | string | אופציונלי | `default` (ברירת מחדל), `fit-content`, `centered` או `adaptive-dialog` | הגדרת מצב הפריסה של החלון הקופץ. עם `popup_style: home-assistant`, רק `default` (גובה מלא בנייד, כמו פאנל "מידע נוסף") ו-`adaptive-dialog` (מותאם לתוכן בנייד) נמצאים בשימוש. |
+| `with_bottom_offset` | boolean | אופציונלי | `true` או `false` (ברירת מחדל) | בשימוש רק עם `popup_mode: fit-content` או `adaptive-dialog`, וגם עם `popup_style: home-assistant`. מחיל היסט תחתון בנייד, שימושי כאשר לוח המחוונים שלכם כולל כרטיס כותרת תחתונה. |
 | `full_width_on_mobile` | boolean | אופציונלי | `true` או `false` (ברירת מחדל) | בשימוש רק עם `popup_mode: centered`. מרחיב את החלון הקופץ לרוחב מסך מלא בנייד, שימושי במסכים קטנים יותר. |
 | `performance_mode` | string | אופציונלי | `default` (ברירת מחדל) או `performance` | ייעול אנימציית הפתיחה של החלון הקופץ. `performance` מעכב מעט את עיבוד התוכן וטשטוש הרקע, וגם מבטל טשטוש רקע אם הוגדר. |
 | `auto_close` | string | אופציונלי | פרק זמן במילישניות (למשל `10000` עבור 10 שניות) | סגירה אוטומטית של החלון הקופץ אחרי פרק זמן |
@@ -726,7 +726,7 @@ icon_close: mdi:roller-shade-closed
 
 הכרטיס הזה מאפשר לך להוסיף תפריט נפתח עבור ישויות `input_select` / `select` שלך. הכרטיס הזה תומך גם בכפתורי משנה ובכל התכונות הנפוצות של Bubble Card.
 
-הוא עובד גם עם כל ישות שחושפת את האפשרויות שלה כרשימת מאפיינים: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ו-`preset_modes` במיזוג אקלים, `available_modes` במכשיר אדים, `operation_list` במחמם מים, `effect_list` בתאורה, `source_list` ו-`sound_mode_list` בנגן מדיה.
+הוא עובד גם עם כל ישות שחושפת את האפשרויות שלה כרשימת מאפיינים. זה כולל את `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` ו-`preset_modes` במיזוג אקלים, `preset_modes` ו-`direction` במאוורר, `available_modes` במכשיר אדים, `operation_list` במחמם מים, `effect_list` בתאורה, `source_list` ו-`sound_mode_list` בנגן מדיה, `fan_speed_list` בשואב אבק ו-`activity_list` בשלט. לוח בקרה של אזעקה מציע את המצבים שלו עם `alarm_modes`, וכשמצב דורש קוד, מופיע בתפריט לוח מקשים להקלדתו.
 
 > [!TIP]
 > ניתן גם להוסיף כפתורי משנה מסוג בחירה אם תרצה, תכונה זו זמינה בכל הכרטיסים התומכים בכפתורי משנה.
@@ -2752,7 +2752,7 @@ Bubble Card מדברת בשפה שלכם. העורך שלה מתורגם ל-64 �
 
 בתחתית העורך, לצד מספר הגרסה, מתג **אוטומטי** עוקב אחר שפת ה-Home Assistant שלכם. כבו אותו וכל העורך חוזר לאנגלית, מה שנוח למעקב אחר מדריך או לדיווח על תקלה. הבחירה שלכם נשמרת בדפדפן.
 
-גם התיעוד הזה מתורגם, [ל-62 שפות](languages.md), כולן חוץ מאנגלית בריטית, שמציגה את המקור. הדפים האלה פתוחים לכולם, כך שניסוח שאינו תואם ל-Home Assistant שלכם ניתן לתיקון בכמה לחיצות. הגרסה האנגלית נשארת ההפניה לתוכן עצמו.
+גם התיעוד הזה מתורגם, [ל-62 שפות](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), כולן חוץ מאנגלית בריטית, שמציגה את המקור. הדפים האלה פתוחים לכולם, כך שניסוח שאינו תואם ל-Home Assistant שלכם ניתן לתיקון בכמה לחיצות. הגרסה האנגלית נשארת ההפניה לתוכן עצמו.
 
 <br>
 
@@ -2781,7 +2781,7 @@ Bubble Card מדברת בשפה שלכם. העורך שלה מתורגם ל-64 �
 
 תרומות מתקבלות בברכה! בין אם מדובר בתיקוני באגים, תכונות חדשות, תרגומים או שיפורים בתיעוד, אל תהססו לפתוח pull request.
 
-לפני שתתחילו, אנא קראו את [מדריך המפתחים](DEVELOPERS.md) שמכסה כיצד להגדיר את הסביבה המקומית שלכם, לבנות את הפרויקט ולבדוק את השינויים שלכם.
+לפני שתתחילו, אנא קראו את [מדריך המפתחים](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) שמכסה כיצד להגדיר את הסביבה המקומית שלכם, לבנות את הפרויקט ולבדוק את השינויים שלכם.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

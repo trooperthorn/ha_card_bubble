@@ -42,7 +42,7 @@ describe('ha-formfield build-time rename', () => {
             for (const name of readdirSync(dir)) {
                 const path = join(dir, name);
                 if (statSync(path).isDirectory()) walk(path);
-                else if (/\.(js|css)$/.test(name) && !name.endsWith('.test.js') && !path.endsWith(join('fork', 'bubble-formfield.js'))) {
+                else if (/\.(js|css)$/.test(name) && !name.endsWith('.test.js')) {
                     if (TAG.test(renameFormfield(readFileSync(path, 'utf8')))) remaining.push(path);
                 }
             }

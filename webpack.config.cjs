@@ -11,12 +11,11 @@ const rules = [
      // Fork patch (ha_card_bubble): see build/css-minify-loader.cjs.
      use: [require.resolve('./build/css-minify-loader.cjs')],
   },
-  // Fork patch (ha_card_bubble): rename the removed ha-formfield element to the
-  // fork's bubble-formfield in the bundle; see build/formfield-loader.cjs.
+  // Fork patch (ha_card_bubble): rename elements Home Assistant no longer
+  // provides; see build/formfield-loader.cjs.
   {
     test: /\.(js|css)$/,
     include: path.resolve(__dirname, 'src'),
-    exclude: path.resolve(__dirname, 'src/fork/bubble-formfield.js'),
     use: [require.resolve('./build/formfield-loader.cjs')],
   }
 ];
@@ -46,11 +45,11 @@ const performance = {
 // src/tools/localize.js when the editor opens; en.json is bundled so it is
 // not emitted, and _-prefixed files are tooling artifacts.
 //
-// Flat, and not a translations/ subfolder, because that is the only layout
-// HACS ships for a plugin: it only downloads files sitting directly in dist/
-// (base.py gathers `treefile.path in ["", "dist"]`), so anything nested is
-// silently left behind. The name is prefixed because the dev build writes
-// into HA_PATH, which is a folder shared with every other custom card.
+// Flat, and not a translations/ subfolder, because every file of dist/ is also
+// attached to each release (.github/workflows/draft-release.yml), and a release
+// file cannot sit in a folder. HACS saves them all next to bubble-card.js. The
+// name is prefixed because the dev build writes into HA_PATH, which is a folder
+// shared with every other custom card.
 class EmitTranslationsPlugin {
   apply(compiler) {
     compiler.hooks.thisCompilation.tap('EmitTranslations', (compilation) => {
@@ -95,7 +94,7 @@ module.exports = [
   {
     mode: 'production',
     entry: {
-      'bubble-card': './src/bubble-card.js'
+      'bubble-card': './src/index.js'
     },
     module: {
       rules,
@@ -120,7 +119,7 @@ module.exports = [
   {
     mode: 'development',
     entry: {
-      'bubble-card': './src/bubble-card.js'
+      'bubble-card': './src/index.js'
     },
     module: {
       rules,

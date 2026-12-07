@@ -1,10 +1,10 @@
 import { html } from 'lit';
 import { fireEvent } from '../../tools/utils.js';
 import setupTranslation, { ensureEditorTranslations } from '../../tools/localize.js';
-import { getPopupStyleDisplayDefault, isHomeAssistantStyle } from './style.js';
+import { getPopupStyleDisplayDefault, hasFullHeightSheet, isHomeAssistantStyle } from './style.js';
 import { tTemplate } from '../../editor/utils.js';
 import { renderButtonEditor } from '../button/editor.js';
-import { registerPopUpHash, isHashOnCurrentPage } from './navigation-picker-bridge.js';
+import { isHashOnCurrentPage } from './navigation-picker-bridge.js';
 import { renderLegacyMigrationNotice } from './migration.js';
 
 const POPUP_HASH_PREFIX = '#';
@@ -40,6 +40,22 @@ function getPopUpModeValue(config) {
     if (config?.popup_mode === 'centered') return 'centered';
     if (config?.popup_mode === 'adaptive-dialog') return 'adaptive-dialog';
     return 'default';
+}
+
+// What the mode dropdown offers and shows. The Home Assistant style is the more
+// info dialog, a sheet on a narrow screen and a dialog on a wide one, so the one
+// choice it leaves is the height of that sheet. Default is the height of the
+// dialog, and adaptive-dialog the sheet that follows its content, which a
+// fit-content left in the config means too.
+export function getPopUpModeOptions(t, config) {
+    const options = getPopUpModeList(t);
+    if (!isHomeAssistantStyle(config)) return options;
+    return options.filter(({ value }) => value === 'default' || value === 'adaptive-dialog');
+}
+
+export function getPopUpModeChoice(config) {
+    if (!isHomeAssistantStyle(config)) return getPopUpModeValue(config);
+    return hasFullHeightSheet(config) ? 'default' : 'adaptive-dialog';
 }
 
 export function getPopupPerformanceModeValue(config) {
@@ -140,20 +156,15 @@ function renderPopupStyleDropdown(editor) {
 
 function renderPopUpModeDropdown(editor) {
     const t = setupTranslation(editor.hass);
-    // The more info dialog adapts to the page, so the Home Assistant style
-    // carries that geometry and the choice is not the user's to make: the
-    // control shows what the style decided and refuses to be changed.
-    const forcedByStyle = isHomeAssistantStyle(editor._config);
     return html`
         <ha-form
             .hass=${editor.hass}
-            .disabled=${forcedByStyle}
-            .data=${{ popup_mode: forcedByStyle ? 'adaptive-dialog' : getPopUpModeValue(editor._config) }}
+            .data=${{ popup_mode: getPopUpModeChoice(editor._config) }}
             .schema=${[{
                 name: 'popup_mode',
                 selector: {
                     select: {
-                        options: getPopUpModeList(t),
+                        options: getPopUpModeOptions(t, editor._config),
                         mode: 'dropdown'
                     }
                 }
@@ -348,14 +359,14 @@ export function getPopUpHashInputState(value, originalHash) {
 }
 
 function renderDialogFullWidthOption(editor) {
-    const mode = getPopUpModeValue(editor._config);
+    const mode = getPopUpModeChoice(editor._config);
     if (mode !== 'centered') {
         return html``;
     }
 
     const t = setupTranslation(editor.hass);
     return html`
-        <ha-formfield>
+        <bubble-formfield>
             <ha-switch
                 aria-label="${t('editor.popup.full_width_mobile')}"
                 .checked=${editor._config?.full_width_on_mobile ?? false}
@@ -365,19 +376,26 @@ function renderDialogFullWidthOption(editor) {
             <div class="mdc-form-field">
                 <label class="mdc-label">${t('editor.popup.full_width_mobile')}</label>
             </div>
-        </ha-formfield>
+        </bubble-formfield>
     `;
 }
 
+// The Home Assistant style is a sheet on a narrow screen whatever its mode says,
+// so a footer card can cover the end of it either way and the offset applies.
+export function offersBottomOffset(config) {
+    if (isHomeAssistantStyle(config)) return true;
+    const mode = getPopUpModeValue(config);
+    return mode === 'fit-content' || mode === 'adaptive-dialog';
+}
+
 function renderBottomOffsetOption(editor) {
-    const mode = getPopUpModeValue(editor._config);
-    if (mode !== 'fit-content' && mode !== 'adaptive-dialog') {
+    if (!offersBottomOffset(editor._config)) {
         return html``;
     }
 
     const t = setupTranslation(editor.hass);
     return html`
-        <ha-formfield>
+        <bubble-formfield>
             <ha-switch
                 aria-label="${t('editor.popup.bottom_offset_toggle')}"
                 .checked=${editor._config?.with_bottom_offset ?? false}
@@ -387,7 +405,7 @@ function renderBottomOffsetOption(editor) {
             <div class="mdc-form-field">
                 <label class="mdc-label">${t('editor.popup.bottom_offset_toggle')}</label>
             </div>
-        </ha-formfield>
+        </bubble-formfield>
         <div class="bubble-info">
             <h4 class="bubble-section-title">
                 <ha-icon icon="mdi:information-outline"></ha-icon>
@@ -532,11 +550,6 @@ function createPopUpConfig(editor, originalConfig) {
             window.bubbleNewlyCreatedHashes.add(hashValue);
         }
 
-        registerPopUpHash(hashValue, {
-            name: editor._config.name,
-            icon: editor._config.icon
-        });
-
         commitEditorSessionHash(hashValue);
         
         fireEvent(editor, "config-changed", { config: editor._config });
@@ -545,10 +558,6 @@ function createPopUpConfig(editor, originalConfig) {
         // Restore original config if there's an error
         editor._config = originalConfig;
         editor._config.hash = normalizePopUpHashInputValue(window.__bubbleEditorSession?.lastChangedHash || '');
-        registerPopUpHash(editor._config.hash, {
-            name: editor._config.name,
-            icon: editor._config.icon
-        });
         fireEvent(editor, "config-changed", { config: editor._config });
     }
 }
@@ -592,7 +601,7 @@ export function renderPopUpEditor(editor) {
                 ${renderPopUpModeDropdown(editor)}
                 ${renderBottomOffsetOption(editor)}
                 ${renderDialogFullWidthOption(editor)}
-                <ha-formfield>
+                <bubble-formfield>
                     <ha-switch
                         aria-label="${t('editor.popup.include_example')}"
                         .checked=${false}
@@ -601,7 +610,7 @@ export function renderPopUpEditor(editor) {
                     <div class="mdc-form-field">
                         <label id="include-example-label" class="mdc-label">${t('editor.popup.include_example')}</label>
                     </div>
-                </ha-formfield>
+                </bubble-formfield>
 
                 <button
                     id="create-pop-up-button"
@@ -673,7 +682,7 @@ export function renderPopUpEditor(editor) {
                   ${t('editor.popup.header_settings')}
                 </h4>
                 <div class="content">
-                    <ha-formfield>
+                    <bubble-formfield>
                         <ha-switch
                             aria-label="${t('editor.popup.show_header')}"
                             .checked=${editor._config.show_header ?? true}
@@ -683,7 +692,7 @@ export function renderPopUpEditor(editor) {
                         <div class="mdc-form-field">
                             <label class="mdc-label">${t('editor.popup.show_header')}</label>
                         </div>
-                    </ha-formfield>
+                    </bubble-formfield>
                     <div class="bubble-info">
                         <h4 class="bubble-section-title">
                             <ha-icon icon="mdi:information-outline"></ha-icon>
@@ -701,7 +710,7 @@ export function renderPopUpEditor(editor) {
                               ${t('editor.popup.buttons_settings')}
                             </h4>
                             <div class="content">
-                                <ha-formfield>
+                                <bubble-formfield>
                                     <ha-switch
                                         aria-label="${t('editor.popup.show_previous')}"
                                         .checked=${editor._config.show_previous_button ?? false}
@@ -711,8 +720,8 @@ export function renderPopUpEditor(editor) {
                                     <div class="mdc-form-field">
                                         <label class="mdc-label">${t('editor.popup.show_previous')}</label>
                                     </div>
-                                </ha-formfield>
-                                <ha-formfield>
+                                </bubble-formfield>
+                                <bubble-formfield>
                                     <ha-switch
                                         aria-label="${t('editor.popup.show_close')}"
                                         .checked=${editor._config.show_close_button ?? true}
@@ -722,7 +731,7 @@ export function renderPopUpEditor(editor) {
                                     <div class="mdc-form-field">
                                         <label class="mdc-label">${t('editor.popup.show_close')}</label>
                                     </div>
-                                </ha-formfield>
+                                </bubble-formfield>
                                 <ha-form
                                     .hass=${editor.hass}
                                     .disabled=${isHomeAssistantStyle(editor._config)}
@@ -781,7 +790,7 @@ export function renderPopUpEditor(editor) {
                         }}
                     ></ha-form>
                     ${renderPopupSlideToCloseDropdown(editor)}
-                    <ha-formfield>
+                    <bubble-formfield>
                         <ha-switch
                             aria-label="${t('editor.popup.close_outside')}"
                             .checked=${editor._config?.close_by_clicking_outside ?? true}
@@ -791,8 +800,8 @@ export function renderPopUpEditor(editor) {
                         <div class="mdc-form-field">
                             <label class="mdc-label">${t('editor.popup.close_outside')}</label>
                         </div>
-                    </ha-formfield>
-                    <ha-formfield>
+                    </bubble-formfield>
+                    <bubble-formfield>
                         <ha-switch
                             aria-label="${t('editor.popup.close_on_click')}"
                             .checked=${editor._config?.close_on_click || false}
@@ -802,8 +811,8 @@ export function renderPopUpEditor(editor) {
                         <div class="mdc-form-field">
                             <label class="mdc-label">${t('editor.popup.close_on_click')}</label>
                         </div>
-                    </ha-formfield>
-                    <ha-formfield>
+                    </bubble-formfield>
+                    <bubble-formfield>
                         <ha-switch
                             aria-label="${t('editor.popup.background_update')}"
                             .checked=${editor._config?.background_update || false}
@@ -813,7 +822,7 @@ export function renderPopUpEditor(editor) {
                         <div class="mdc-form-field">
                             <label class="mdc-label">${t('editor.popup.background_update')}</label>
                         </div>
-                    </ha-formfield>
+                    </bubble-formfield>
                     <div class="bubble-info">
                         <h4 class="bubble-section-title">
                             <ha-icon icon="mdi:information-outline"></ha-icon>
@@ -831,7 +840,7 @@ export function renderPopUpEditor(editor) {
                   ${t('editor.popup.trigger')}
                 </h4>
                 <div class="content">
-                    <ha-formfield>
+                    <bubble-formfield>
                         <ha-switch
                             .checked=${editor._config.trigger_close ?? true}
                             .configValue="${"trigger_close"}"
@@ -840,7 +849,7 @@ export function renderPopUpEditor(editor) {
                         <div class="mdc-form-field">
                             <label class="mdc-label">${t('editor.popup.close_when_unmet')}</label>
                         </div>
-                    </ha-formfield>
+                    </bubble-formfield>
                     <ha-card-conditions-editor
                         .hass=${editor.hass}
                         .conditions=${conditions}
@@ -1009,7 +1018,7 @@ export function renderPopUpEditor(editor) {
                                     });
                                 }}
                             ></ha-form>
-                            <ha-formfield>
+                            <bubble-formfield>
                                 <ha-switch
                                     aria-label="${t('editor.popup.hide_backdrop')}"
                                     .checked=${editor._config.hide_backdrop ?? false}
@@ -1019,7 +1028,7 @@ export function renderPopUpEditor(editor) {
                                 <div class="mdc-form-field">
                                     <label class="mdc-label">${t('editor.popup.hide_backdrop_short')}</label>
                                 </div>
-                            </ha-formfield>
+                            </bubble-formfield>
                             <div class="bubble-info">
                                 <h4 class="bubble-section-title">
                                     <ha-icon icon="mdi:information-outline"></ha-icon>

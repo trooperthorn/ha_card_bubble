@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Կարդալ սա այլ լեզվով](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Կարդալ սա այլ լեզվով](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card մինիմալիստական և հարմարեցվող քարտերի հավաքածու է Home Assistant-ի համար, որն ունի ժամանակակից պոպ-ապներ և ինտեգրված Module Store 100-ից ավելի համայնքային մոդուլներով։
 
@@ -171,8 +171,8 @@ Bubble Card մինիմալիստական և հարմարեցվող քարտեր�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Պարտադիր** | Ցանկացած եզակի hash (օրինակ՝ `'#kitchen'`) '-ով | Սա այն է, թե ինչպես եք բացելու ձեր պոպ-ապը |
 | `popup_style` | string | Ընտրովի | `bubble` (լռելյայն), `classic` կամ `home-assistant` | Սահմանում է պոպ-ապի տեսողական ոճը |
-| `popup_mode` | string | Ընտրովի | `default` (լռելյայն), `fit-content`, `centered` կամ `adaptive-dialog` | Սահմանում է պոպ-ապի դասավորության ռեժիմը |
-| `with_bottom_offset` | boolean | Ընտրովի | `true` կամ `false` (լռելյայն) | Օգտագործվում է միայն `popup_mode: fit-content` կամ `adaptive-dialog`-ի հետ։ Կիրառում է ներքևի shift բջջայինի վրա, օգտակար է, երբ ձեր վահանակն ունի footer քարտ։ |
+| `popup_mode` | string | Ընտրովի | `default` (լռելյայն), `fit-content`, `centered` կամ `adaptive-dialog` | Սահմանում է պոպ-ապի դասավորության ռեժիմը։ `popup_style: home-assistant`-ի հետ օգտագործվում են միայն `default` (ամբողջ բարձրությամբ բջջայինի վրա, ինչպես "More info" վահանակը) և `adaptive-dialog` (հարմարեցված բովանդակությանը բջջայինի վրա)։ |
+| `with_bottom_offset` | boolean | Ընտրովի | `true` կամ `false` (լռելյայն) | Օգտագործվում է միայն `popup_mode: fit-content` կամ `adaptive-dialog`-ի, ինչպես նաև `popup_style: home-assistant`-ի հետ։ Կիրառում է ներքևի shift բջջայինի վրա, օգտակար է, երբ ձեր վահանակն ունի footer քարտ։ |
 | `full_width_on_mobile` | boolean | Ընտրովի | `true` կամ `false` (լռելյայն) | Օգտագործվում է միայն `popup_mode: centered`-ի հետ։ Ընդարձակում է պոպ-ապը լրիվ էկրանի լայնությամբ բջջայինի վրա, օգտակար է փոքր էկրանների վրա։ |
 | `performance_mode` | string | Ընտրովի | `default` (լռելյայն) կամ `performance` | Օպտիմալացնում է պոպ-ապի բացման անիմացիան։ `performance`-ը մի փոքր հետաձգում է բովանդակության ռենդերինգը և ֆոնի մշուշոտումը, նաև անջատում է backdrop blur-ը, եթե դրված է։ |
 | `auto_close` | string | Ընտրովի | Timeout միլիվայրկյաններով (օրինակ՝ `10000`՝ 10վ-ի համար) | Ինքնաշխատ փակում է պոպ-ապը timeout-ից հետո |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Այս քարտը թույլ է տալիս ավելացնել բացվող ցանկ ձեր `input_select` / `select` էնթիթիների համար: Այս քարտը նաև աջակցում է ենթակոճակները և Bubble Card-ի բոլոր ընդհանուր հատկանիշները:
 
-Այն նաև աշխատում է ցանկացած էնթիթիի հետ, որն իր ընտրանքները ցուցադրում է որպես ատրիբուտների ցանկ՝ `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` և `preset_modes` կլիմայի վրա, `available_modes` խոնավացուցիչի վրա, `operation_list` ջրատաքացուցիչի վրա, `effect_list` լույսի վրա, `source_list` և `sound_mode_list` մեդիա նվագարկիչի վրա:
+Այն նաև աշխատում է ցանկացած էնթիթիի հետ, որն իր ընտրանքները ցուցադրում է որպես ատրիբուտների ցանկ: Դա ներառում է `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` և `preset_modes` կլիմայի վրա, `preset_modes` և `direction` օդափոխիչի վրա, `available_modes` խոնավացուցիչի վրա, `operation_list` ջրատաքացուցիչի վրա, `effect_list` լույսի վրա, `source_list` և `sound_mode_list` մեդիա նվագարկիչի վրա, `fan_speed_list` փոշեկուլի վրա և `activity_list` հեռակառավարման վահանակի վրա: Տագնապի կառավարման վահանակն իր ռեժիմներն առաջարկում է `alarm_modes`-ի միջոցով, և երբ ռեժիմը կոդ է պահանջում, մենյուում ստեղնաշար է հայտնվում այն մուտքագրելու համար:
 
 > [!TIP]
 > Դուք կարող եք նաև ունենալ select ենթակոճակներ, եթե ցանկանում եք, այս հատկանիշը հասանելի է բոլոր այն քարտերում, որոնք աջակցում են ենթակոճակները:
@@ -2750,7 +2750,7 @@ Bubble Card-ը խոսում է ձեր լեզվով: Դրա խմբագրիչը թ
 
 Խմբագրիչի ներքևում՝ տարբերակի համարի կողքին, **Ավտոմատ** անջատիչը հետևում է ձեր Home Assistant-ի լեզվին: Անջատեք այն, և ամբողջ խմբագրիչը կվերադառնա անգլերենի, ինչը հարմար է ուսուցողական նյութին հետևելու կամ խնդիր հաղորդելու համար: Ձեր ընտրությունը հիշվում է ձեր դիտարկիչում:
 
-Այս փաստաթղթերը նույնպես թարգմանված են՝ [62 լեզվով](languages.md), բոլորով, բացի բրիտանական անգլերենից, որը ցույց է տալիս բնօրինակը: Այդ էջերը բաց են բոլորի համար, ուստի ձևակերպումը, որը չի համապատասխանում ձեր սեփական Home Assistant-ին, կարելի է ուղղել մի քանի սեղմումով: Անգլերեն տարբերակը մնում է հենց բովանդակության հղումը:
+Այս փաստաթղթերը նույնպես թարգմանված են՝ [62 լեզվով](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), բոլորով, բացի բրիտանական անգլերենից, որը ցույց է տալիս բնօրինակը: Այդ էջերը բաց են բոլորի համար, ուստի ձևակերպումը, որը չի համապատասխանում ձեր սեփական Home Assistant-ին, կարելի է ուղղել մի քանի սեղմումով: Անգլերեն տարբերակը մնում է հենց բովանդակության հղումը:
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Card-ը խոսում է ձեր լեզվով: Դրա խմբագրիչը թ
 
 Ներդրումները ողջունելի են! Անկախ նրանից՝ սխալների ուղղում, նոր հատկություններ, թարգմանություններ, թե փաստաթղթավորման բարելավումներ, ազատ զգացեք բացել pull request:
 
-Մինչև սկսելը, խնդրում ենք կարդալ [ծրագրավորողի ուղեցույցը](DEVELOPERS.md), որը ներկայացնում է, թե ինչպես կարգավորել ձեր տեղական միջավայրը, կառուցել նախագիծը և փորձարկել ձեր փոփոխությունները:
+Մինչև սկսելը, խնդրում ենք կարդալ [ծրագրավորողի ուղեցույցը](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), որը ներկայացնում է, թե ինչպես կարգավորել ձեր տեղական միջավայրը, կառուցել նախագիծը և փորձարկել ձեր փոփոխությունները:
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

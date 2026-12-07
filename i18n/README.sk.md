@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Čítať v inom jazyku](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Čítať v inom jazyku](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card je minimalistická a prispôsobiteľná kolekcia kariet pre Home Assistant, ktorá ponúka moderné pop-up okná a integrovaný Module Store s viac ako 100 modulmi vytvorenými komunitou.
 
@@ -171,8 +171,8 @@ Táto karta umožňuje vytvoriť pop-up s akýmkoľvek obsahom. Každý pop-up j
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Povinné** | Akýkoľvek jedinečný hash (napr. `'#kitchen'`) s ' ' | Takto svoj pop-up otvoríte |
 | `popup_style` | string | Voliteľné | `bubble` (predvolené), `classic` alebo `home-assistant` | Určuje vizuálny štýl pop-upu |
-| `popup_mode` | string | Voliteľné | `default` (predvolené), `fit-content`, `centered` alebo `adaptive-dialog` | Určuje režim rozloženia pop-upu |
-| `with_bottom_offset` | boolean | Voliteľné | `true` alebo `false` (predvolené) | Používa sa iba s `popup_mode: fit-content` alebo `adaptive-dialog`. Aplikuje spodný odsadenie na mobile, užitočné, keď váš dashboard obsahuje pätu karty. |
+| `popup_mode` | string | Voliteľné | `default` (predvolené), `fit-content`, `centered` alebo `adaptive-dialog` | Určuje režim rozloženia pop-upu. S `popup_style: home-assistant` sa používajú iba `default` (plná výška na mobile, ako panel „Viac informácií“) a `adaptive-dialog` (prispôsobený obsahu na mobile). |
+| `with_bottom_offset` | boolean | Voliteľné | `true` alebo `false` (predvolené) | Používa sa iba s `popup_mode: fit-content` alebo `adaptive-dialog` a tiež s `popup_style: home-assistant`. Aplikuje spodný odsadenie na mobile, užitočné, keď váš dashboard obsahuje pätu karty. |
 | `full_width_on_mobile` | boolean | Voliteľné | `true` alebo `false` (predvolené) | Používa sa iba s `popup_mode: centered`. Rozšíri pop-up na celú šírku obrazovky na mobile, užitočné na menších displejoch. |
 | `performance_mode` | string | Voliteľné | `default` (predvolené) alebo `performance` | Optimalizuje otváraciu animáciu pop-upu. `performance` mierne oneskorí vykreslenie obsahu a rozostrenie pozadia, tiež vypne rozostrenie podkladu, ak je nastavené. |
 | `auto_close` | string | Voliteľné | Časový limit v milisekundách (napr. `10000` pre 10 s) | Automaticky zatvorí pop-up po uplynutí časového limitu |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Táto karta vám umožňuje pridať rozbaľovaciu ponuku pre vaše entity `input_select` / `select`. Táto karta tiež podporuje podtlačidlá a všetky bežné funkcie Bubble Card.
 
-Funguje aj s akoukoľvek entitou, ktorá poskytuje svoje možnosti ako zoznam atribútov: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` a `preset_modes` pri entite klimatizácie, `available_modes` pri zvlhčovači, `operation_list` pri ohrievači vody, `effect_list` pri svetle, `source_list` a `sound_mode_list` pri prehrávači médií.
+Funguje aj s akoukoľvek entitou, ktorá poskytuje svoje možnosti ako zoznam atribútov. Patria sem `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` a `preset_modes` pri entite klimatizácie, `preset_modes` a `direction` pri ventilátore, `available_modes` pri zvlhčovači, `operation_list` pri ohrievači vody, `effect_list` pri svetle, `source_list` a `sound_mode_list` pri prehrávači médií, `fan_speed_list` pri vysávači a `activity_list` pri diaľkovom ovládaní. Ovládací panel alarmu ponúka svoje režimy cez `alarm_modes`, a keď režim vyžaduje kód, v ponuke sa zobrazí klávesnica na jeho zadanie.
 
 > [!TIP]
 > Ak chcete, môžete mať aj podtlačidlá select, táto funkcia je dostupná vo všetkých kartách, ktoré podporujú podtlačidlá.
@@ -2750,7 +2750,7 @@ Bubble Card hovorí vaším jazykom. Jeho editor je preložený do 64 jazykov, k
 
 V spodnej časti editora, vedľa čísla verzie, sleduje prepínač **Automaticky** jazyk vášho Home Assistant. Vypnite ho a celý editor sa vráti do angličtiny, čo sa hodí pri sledovaní návodu alebo pri hlásení problému. Vaša voľba sa zapamätá vo vašom prehliadači.
 
-Aj táto dokumentácia je preložená, [do 62 jazykov](languages.md), do všetkých okrem britskej angličtiny, ktorá používa originál. Tieto stránky sú otvorené pre každého, takže formuláciu, ktorá nezodpovedá vášmu vlastnému Home Assistant, možno opraviť niekoľkými kliknutiami. Anglická verzia zostáva referenciou pre samotný obsah.
+Aj táto dokumentácia je preložená, [do 62 jazykov](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), do všetkých okrem britskej angličtiny, ktorá používa originál. Tieto stránky sú otvorené pre každého, takže formuláciu, ktorá nezodpovedá vášmu vlastnému Home Assistant, možno opraviť niekoľkými kliknutiami. Anglická verzia zostáva referenciou pre samotný obsah.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Máte otázky alebo nápady ohľadom Bubble Card? Chcete sa podeliť o svoje das
 
 Príspevky sú vítané! Či už ide o opravy chýb, nové funkcie, preklady alebo vylepšenia dokumentácie, neváhajte otvoriť pull request.
 
-Skôr než začnete, prečítajte si prosím [sprievodcu pre vývojárov](DEVELOPERS.md), ktorý popisuje, ako nastaviť lokálne prostredie, zostaviť projekt a otestovať vaše zmeny.
+Skôr než začnete, prečítajte si prosím [sprievodcu pre vývojárov](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), ktorý popisuje, ako nastaviť lokálne prostredie, zostaviť projekt a otestovať vaše zmeny.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

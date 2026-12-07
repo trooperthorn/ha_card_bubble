@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Olvassa el más nyelven](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Olvassa el más nyelven](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 A Bubble Card egy minimalista és testreszabható kártyagyűjtemény a Home Assistanthez, amely modern pop-upokat és egy beépített Module Store-t kínál, benne több mint 100 közösség által készített modullal.
 
@@ -171,8 +171,8 @@ Ez a kártya lehetővé teszi, hogy bármilyen tartalommal pop-upot hozz létre.
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Kötelező** | Bármilyen egyedi hash (pl. `'#kitchen'`) ' ' jelekkel | Így fogod megnyitni a pop-upodat |
 | `popup_style` | string | Nem kötelező | `bubble` (alapértelmezett), `classic` vagy `home-assistant` | Meghatározza a pop-up vizuális stílusát |
-| `popup_mode` | string | Nem kötelező | `default` (alapértelmezett), `fit-content`, `centered` vagy `adaptive-dialog` | Meghatározza a pop-up elrendezési módját |
-| `with_bottom_offset` | boolean | Nem kötelező | `true` vagy `false` (alapértelmezett) | Csak `popup_mode: fit-content` vagy `adaptive-dialog` esetén használatos. Alsó térközt alkalmaz mobilon, hasznos, ha az irányítópultod tartalmaz egy lábléc kártyát. |
+| `popup_mode` | string | Nem kötelező | `default` (alapértelmezett), `fit-content`, `centered` vagy `adaptive-dialog` | Meghatározza a pop-up elrendezési módját. `popup_style: home-assistant` esetén csak a `default` (teljes magasság mobilon, mint a "Bővebb infó" panel) és az `adaptive-dialog` (a tartalomhoz igazodik mobilon) használatos. |
+| `with_bottom_offset` | boolean | Nem kötelező | `true` vagy `false` (alapértelmezett) | Csak `popup_mode: fit-content` vagy `adaptive-dialog`, valamint `popup_style: home-assistant` esetén használatos. Alsó térközt alkalmaz mobilon, hasznos, ha az irányítópultod tartalmaz egy lábléc kártyát. |
 | `full_width_on_mobile` | boolean | Nem kötelező | `true` vagy `false` (alapértelmezett) | Csak `popup_mode: centered` esetén használatos. A pop-upot mobilon a képernyő teljes szélességére nyújtja, hasznos kisebb kijelzőkön. |
 | `performance_mode` | string | Nem kötelező | `default` (alapértelmezett) vagy `performance` | Optimalizálja a pop-up nyitási animációját. A `performance` kissé késlelteti a tartalom megjelenítését és a háttér elmosását, valamint kikapcsolja a backdrop blurt, ha be van állítva. |
 | `auto_close` | string | Nem kötelező | Egy időtúllépés ezredmásodpercben (pl. `10000` 10 másodpercért) | A pop-up automatikus bezárása egy időtúllépés után |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Ez a kártya lehetővé teszi egy legördülő menü hozzáadását az `input_select` / `select` entitásaidhoz. Ez a kártya támogatja az algombokat és a Bubble Card összes közös funkcióját is.
 
-Bármely olyan entitással is működik, amely a lehetőségeit attribútumlistaként teszi közzé: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` és `preset_modes` egy klímán, `available_modes` egy párásítón, `operation_list` egy vízmelegítőn, `effect_list` egy lámpán, `source_list` és `sound_mode_list` egy médialejátszón.
+Bármely olyan entitással is működik, amely a lehetőségeit attribútumlistaként teszi közzé. Ide tartozik a `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` és `preset_modes` egy klímán, a `preset_modes` és `direction` egy ventilátoron, az `available_modes` egy párásítón, az `operation_list` egy vízmelegítőn, az `effect_list` egy lámpán, a `source_list` és `sound_mode_list` egy médialejátszón, a `fan_speed_list` egy porszívón és az `activity_list` egy távirányítón. A riasztóközpont az `alarm_modes` segítségével kínálja fel a módjait, és ha egy módhoz kód kell, a menüben megjelenik egy billentyűzet a beírásához.
 
 > [!TIP]
 > Ha szeretnéd, választó algombokat is használhatsz, ez a funkció minden algombokat támogató kártyán elérhető.
@@ -2750,7 +2750,7 @@ A Bubble Card a te nyelveden beszél. A szerkesztője le van fordítva arra a 64
 
 A szerkesztő alján, a verziószám mellett egy **Automatikus** kapcsoló követi a Home Assistantod nyelvét. Kapcsold ki, és az egész szerkesztő visszatér angolra, ami hasznos egy útmutató követéséhez vagy egy hiba bejelentéséhez. A választásod megjegyzésre kerül a böngésződben.
 
-Ez a dokumentáció is le van fordítva, [62 nyelvre](languages.md), a brit angol kivételével mindegyikre, az ugyanis az eredetit mutatja. Ezek az oldalak mindenki előtt nyitva állnak, így egy olyan megfogalmazás, amely nem egyezik a saját Home Assistantoddal, néhány kattintással javítható. A tartalom tekintetében az angol változat marad a referencia.
+Ez a dokumentáció is le van fordítva, [62 nyelvre](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), a brit angol kivételével mindegyikre, az ugyanis az eredetit mutatja. Ezek az oldalak mindenki előtt nyitva állnak, így egy olyan megfogalmazás, amely nem egyezik a saját Home Assistantoddal, néhány kattintással javítható. A tartalom tekintetében az angol változat marad a referencia.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Kérdésed vagy gondolatod van a Bubble Card-dal kapcsolatban? Szeretnéd megosz
 
 A közreműködést szívesen fogadjuk! Legyen szó hibajavításokról, új funkciókról, fordításokról vagy dokumentációs javításokról, nyugodtan nyiss egy pull requestet.
 
-Mielőtt elkezdenéd, olvasd el a [fejlesztői útmutatót](DEVELOPERS.md), amely bemutatja, hogyan állítsd be a helyi környezetedet, hogyan építsd meg a projektet, és hogyan teszteld a módosításaidat.
+Mielőtt elkezdenéd, olvasd el a [fejlesztői útmutatót](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md), amely bemutatja, hogyan állítsd be a helyi környezetedet, hogyan építsd meg a projektet, és hogyan teszteld a módosításaidat.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

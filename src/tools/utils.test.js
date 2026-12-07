@@ -6,6 +6,7 @@ jest.unstable_mockModule('./style.js', () => ({
 
 jest.unstable_mockModule('../components/base-card/index.js', () => ({
     updateContentContainerFixedClass: jest.fn(),
+    syncMainButtonsBottomClass: jest.fn(),
 }));
 
 jest.unstable_mockModule('./icon.js', () => ({
@@ -33,12 +34,17 @@ function createMockClassList(initialClasses = []) {
 
 function createMockStyle() {
     const style = {};
-    style.setProperty = jest.fn((propertyName, value) => {
+    const priorities = {};
+    style.setProperty = jest.fn((propertyName, value, priority = '') => {
         style[propertyName] = value;
+        priorities[propertyName] = priority;
     });
     style.removeProperty = jest.fn((propertyName) => {
         delete style[propertyName];
+        delete priorities[propertyName];
     });
+    style.getPropertyValue = jest.fn((propertyName) => style[propertyName] ?? '');
+    style.getPropertyPriority = jest.fn((propertyName) => priorities[propertyName] ?? '');
     return style;
 }
 
@@ -195,9 +201,120 @@ describe('toggleBodyScroll', () => {
         utilsModule.toggleBodyScroll(true);
 
         // Nothing reads it there, and writing an inherited property restyled
-        // the whole page on every open and every close.
+        // the whole page on every open and every close. The gutter itself is
+        // the one thing written on <html>, and it is not inherited.
         expect(document.documentElement.classList.contains('bubble-scroll-lock-gutter')).toBe(true);
         expect(document.body.style.setProperty).not.toHaveBeenCalled();
+        expect(document.documentElement.style.setProperty.mock.calls).toEqual([['scrollbar-gutter', 'stable', 'important']]);
+    });
+
+    describe('next to the locks of Home Assistant', () => {
+        beforeEach(async () => {
+            jest.resetModules();
+            global.CSS = { supports: jest.fn((property, value) => property === 'scrollbar-gutter' && value === 'stable') };
+            utilsModule = await import('./utils.js');
+        });
+
+        function rootGutter() {
+            const style = document.documentElement.style;
+            return [style.getPropertyValue('scrollbar-gutter'), style.getPropertyPriority('scrollbar-gutter')];
+        }
+
+        // Web Awesome locks the page behind a more-info with an !important rule
+        // in a cascade layer, and opened over a pop-up it measures no scrollbar
+        // and clears the gutter. Only a declaration on <html> itself outranks it.
+        test('holds the gutter on <html> itself, where a Home Assistant dialog cannot clear it', () => {
+            window.innerWidth = 1280;
+            document.documentElement.clientWidth = 1265;
+
+            utilsModule.toggleBodyScroll(true);
+
+            expect(rootGutter()).toEqual(['stable', 'important']);
+        });
+
+        test('gives <html> back its gutter as it was', () => {
+            window.innerWidth = 1280;
+            document.documentElement.clientWidth = 1265;
+
+            utilsModule.toggleBodyScroll(true);
+            utilsModule.toggleBodyScroll(false);
+
+            expect(rootGutter()).toEqual(['', '']);
+        });
+
+        test('keeps the scrollbar a Home Assistant dialog had already hidden when the pop-up opened', () => {
+            // The more-info hid it, so clientWidth no longer counts it. Web
+            // Awesome kept the width it measured before.
+            window.innerWidth = 1280;
+            document.documentElement.clientWidth = 1280;
+            document.documentElement.style.setProperty('--wa-scroll-lock-size', '15px');
+
+            utilsModule.toggleBodyScroll(true);
+
+            expect(document.documentElement.classList.contains('bubble-scroll-lock-gutter')).toBe(true);
+            expect(rootGutter()).toEqual(['stable', 'important']);
+        });
+
+        test('still reserves nothing where that dialog found no scrollbar either (#2629)', () => {
+            window.innerWidth = 1280;
+            document.documentElement.clientWidth = 1280;
+            document.documentElement.style.setProperty('--wa-scroll-lock-size', '0px');
+
+            utilsModule.toggleBodyScroll(true);
+
+            expect(document.documentElement.classList.contains('bubble-scroll-lock-gutter')).toBe(false);
+            expect(rootGutter()).toEqual(['', '']);
+        });
+
+        test('keeps the gutter Home Assistant\'s popover lock reserved, and hands it back', () => {
+            window.innerWidth = 1280;
+            document.documentElement.clientWidth = 1280;
+            document.documentElement.style.setProperty('scrollbar-gutter', 'stable');
+
+            utilsModule.toggleBodyScroll(true);
+            expect(document.documentElement.classList.contains('bubble-scroll-lock-gutter')).toBe(true);
+            expect(rootGutter()).toEqual(['stable', 'important']);
+
+            utilsModule.toggleBodyScroll(false);
+            expect(rootGutter()).toEqual(['stable', '']);
+        });
+
+        test('leaves the gutter to the popover lock that removed it in the meantime', () => {
+            window.innerWidth = 1280;
+            document.documentElement.clientWidth = 1280;
+            document.documentElement.style.setProperty('scrollbar-gutter', 'stable');
+            utilsModule.toggleBodyScroll(true);
+
+            // The popover closes first and clears what it thinks is its own.
+            document.documentElement.style.removeProperty('scrollbar-gutter');
+            utilsModule.toggleBodyScroll(false);
+
+            expect(rootGutter()).toEqual(['', '']);
+        });
+
+        test('clears the copy a popover lock wrote back over its own gutter', () => {
+            window.innerWidth = 1280;
+            document.documentElement.clientWidth = 1265;
+            utilsModule.toggleBodyScroll(true);
+
+            // A popover inside the pop-up saved this lock's gutter as the one it
+            // found, and put it back without the priority when it closed.
+            document.documentElement.style.setProperty('scrollbar-gutter', 'stable');
+            utilsModule.toggleBodyScroll(false);
+
+            expect(rootGutter()).toEqual(['', '']);
+        });
+    });
+
+    test('pads the body by the width a Home Assistant dialog measured, where the engine has no gutter', () => {
+        window.innerWidth = 1280;
+        document.documentElement.clientWidth = 1280;
+        document.documentElement.style.setProperty('--wa-scroll-lock-size', '15px');
+        document.documentElement.style.setProperty.mockClear();
+
+        utilsModule.toggleBodyScroll(true);
+
+        expect(document.body.style['--bubble-scroll-lock-size']).toBe('15px');
         expect(document.documentElement.style.setProperty).not.toHaveBeenCalled();
     });
 
@@ -272,6 +389,65 @@ describe('toggleBodyScroll', () => {
         expect(document.body.classList.contains('bubble-body-scroll-locked')).toBe(false);
         expect(scrollLockLayer.classList.contains('is-active')).toBe(false);
         expect(window.scrollTo).not.toHaveBeenCalled();
+    });
+
+    // home-assistant > home-assistant-main, isolated or not like Home Assistant
+    // 2026.11 and the versions before.
+    function mountHomeAssistant(isolation) {
+        const main = createMockElement('home-assistant-main');
+        main.shadowRoot = { querySelector: () => null };
+        const homeAssistant = createMockElement('home-assistant');
+        homeAssistant.shadowRoot = { querySelector: (selector) => (selector === 'home-assistant-main' ? main : null) };
+        document.querySelector = (selector) => (selector === 'home-assistant' ? homeAssistant : null);
+        global.getComputedStyle = (element) => ({ isolation: element === main ? isolation : 'auto' });
+    }
+
+    function popUpInParent() {
+        const popUp = createMockElement('div');
+        const parent = createMockElement('div');
+        parent.insertBefore = jest.fn((child, reference) => {
+            const index = parent.children.indexOf(reference);
+            parent.children.splice(index, 0, child);
+            child.parentNode = parent;
+            return child;
+        });
+        parent.appendChild(popUp);
+        return { popUp, parent };
+    }
+
+    test('keeps the lock layer on the body while Home Assistant does not isolate its panel', () => {
+        mountHomeAssistant('auto');
+        const { popUp, parent } = popUpInParent();
+
+        utilsModule.toggleBodyScroll(true, popUp);
+
+        const scrollLockLayer = document.getElementById('bubble-card-scroll-lock-layer');
+        expect(document.body.children).toContain(scrollLockLayer);
+        expect(parent.children).toEqual([popUp]);
+        delete global.getComputedStyle;
+    });
+
+    test('mounts the lock layer right before the pop-up, in its stacking context (#2689)', () => {
+        mountHomeAssistant('isolate');
+        const { popUp, parent } = popUpInParent();
+
+        utilsModule.toggleBodyScroll(true, popUp);
+
+        const scrollLockLayer = parent.children[0];
+        expect(scrollLockLayer.id).toBe('bubble-card-scroll-lock-layer');
+        expect(parent.children[1]).toBe(popUp);
+        expect(document.body.children).not.toContain(scrollLockLayer);
+        // The rules in the head do not reach into a shadow root.
+        expect(scrollLockLayer.style.position).toBe('fixed');
+        expect(scrollLockLayer.style.zIndex).toBe('4');
+        expect(scrollLockLayer.style.display).toBe('block');
+        expect(scrollLockLayer.style.pointerEvents).toBe('auto');
+
+        utilsModule.toggleBodyScroll(false);
+
+        expect(scrollLockLayer.style.display).toBe('none');
+        expect(scrollLockLayer.style.pointerEvents).toBe('none');
+        delete global.getComputedStyle;
     });
 
     test('reuses the same lock layer across repeated locks', () => {
@@ -1111,5 +1287,51 @@ describe('getName with a Home Assistant template', () => {
         expect(utilsModule.getName({ _hass: hass, config: { entity: 'light.a', name: 'Kitchen' } })).toBe('Kitchen');
         expect(utilsModule.getName({ _hass: hass, config: { entity: 'light.a' } })).toBe('Lamp');
         expect(hass.connection.subscribeMessage).not.toHaveBeenCalled();
+    });
+});
+
+// Home Assistant's Vibrate setting only silences haptics in a browser, its
+// companion apps vibrate on every haptic event they get (#712, #2643).
+describe('haptic feedback and the Vibrate setting', () => {
+    let utilsModule;
+
+    beforeEach(async () => {
+        jest.resetModules();
+        global.window = createMockWindow();
+        global.document = createMockDocument();
+        utilsModule = await import('./utils.js');
+    });
+
+    afterEach(() => {
+        delete global.window;
+        delete global.document;
+    });
+
+    const setVibrate = (vibrate) => {
+        global.document.querySelector = jest.fn((selector) => (
+            selector === 'home-assistant' ? { hass: { vibrate } } : null
+        ));
+    };
+
+    test('vibrates while the setting is on', () => {
+        setVibrate(true);
+        utilsModule.forwardHaptic('selection');
+        const event = global.window.dispatchEvent.mock.calls[0]?.[0];
+        expect(event?.type).toBe('haptic');
+        expect(event?.detail).toBe('selection');
+    });
+
+    test('stays still once the setting is off', () => {
+        setVibrate(false);
+        utilsModule.forwardHaptic('selection');
+        expect(global.window.dispatchEvent).not.toHaveBeenCalled();
+    });
+
+    test('vibrates when Home Assistant has not set it or cannot be found', () => {
+        setVibrate(undefined);
+        utilsModule.forwardHaptic('light');
+        global.document.querySelector = jest.fn(() => null);
+        utilsModule.forwardHaptic('light');
+        expect(global.window.dispatchEvent).toHaveBeenCalledTimes(2);
     });
 });

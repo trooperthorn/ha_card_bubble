@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Citiți această pagină în altă limbă](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Citiți această pagină în altă limbă](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card este o colecție minimalistă și personalizabilă de carduri pentru Home Assistant, cu pop-up-uri moderne și un Module Store integrat, cu peste 100 de module create de comunitate.
 
@@ -171,8 +171,8 @@ Acest card îți permite să creezi un pop-up cu orice conținut. Fiecare pop-up
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Obligatoriu** | Orice hash unic (de ex. `'#kitchen'`) cu ' ' | Așa vei deschide pop-up-ul tău |
 | `popup_style` | string | Opțional | `bubble` (implicit), `classic` sau `home-assistant` | Definește stilul vizual al pop-up-ului |
-| `popup_mode` | string | Opțional | `default` (implicit), `fit-content`, `centered` sau `adaptive-dialog` | Definește modul de aspect al pop-up-ului |
-| `with_bottom_offset` | boolean | Opțional | `true` sau `false` (implicit) | Folosit doar cu `popup_mode: fit-content` sau `adaptive-dialog`. Aplică un decalaj (offset) în partea de jos pe mobil, util când dashboard-ul tău include un card de subsol. |
+| `popup_mode` | string | Opțional | `default` (implicit), `fit-content`, `centered` sau `adaptive-dialog` | Definește modul de aspect al pop-up-ului. Cu `popup_style: home-assistant`, se folosesc doar `default` (înălțime completă pe mobil, ca panoul "Mai multe informații") și `adaptive-dialog` (ajustat la conținut pe mobil). |
+| `with_bottom_offset` | boolean | Opțional | `true` sau `false` (implicit) | Folosit doar cu `popup_mode: fit-content` sau `adaptive-dialog`, și cu `popup_style: home-assistant`. Aplică un decalaj (offset) în partea de jos pe mobil, util când dashboard-ul tău include un card de subsol. |
 | `full_width_on_mobile` | boolean | Opțional | `true` sau `false` (implicit) | Folosit doar cu `popup_mode: centered`. Extinde pop-up-ul la lățimea completă a ecranului pe mobil, util pe ecrane mai mici. |
 | `performance_mode` | string | Opțional | `default` (implicit) sau `performance` | Optimizează animația de deschidere a pop-up-ului. `performance` întârzie ușor randarea conținutului și blur-ul de fundal, de asemenea dezactivează blur-ul de backdrop dacă este setat. |
 | `auto_close` | string | Opțional | Un timeout în milisecunde (de ex. `10000` pentru 10s) | Închide automat pop-up-ul după un timeout |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Acest card îți permite să adaugi un meniu derulant pentru entitățile tale `input_select` / `select`. Acest card acceptă și sub-butoanele și toate funcțiile comune Bubble Card.
 
-Funcționează și cu orice entitate care își expune opțiunile sub forma unei liste de atribute: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` și `preset_modes` pe o entitate de climatizare, `available_modes` pe un umidificator, `operation_list` pe un boiler, `effect_list` pe o lumină, `source_list` și `sound_mode_list` pe un player media.
+Funcționează și cu orice entitate care își expune opțiunile sub forma unei liste de atribute. Aceasta include `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` și `preset_modes` pe o entitate de climatizare, `preset_modes` și `direction` pe un ventilator, `available_modes` pe un umidificator, `operation_list` pe un boiler, `effect_list` pe o lumină, `source_list` și `sound_mode_list` pe un player media, `fan_speed_list` pe un aspirator și `activity_list` pe o telecomandă. Un panou de control al alarmei își oferă modurile prin `alarm_modes`, iar când un mod are nevoie de un cod, în meniu apare o tastatură pentru a-l introduce.
 
 > [!TIP]
 > Poți avea și sub-butoane de selecție dacă dorești, această funcție este disponibilă în toate cardurile care acceptă sub-butoanele.
@@ -2750,7 +2750,7 @@ Bubble Card vorbește limba ta. Editorul lui este tradus în cele 64 de limbi pe
 
 În partea de jos a editorului, lângă numărul versiunii, un comutator **Automat** urmează limba Home Assistant. Oprește-l și tot editorul revine la engleză, ceea ce este util când urmezi un tutorial sau raportezi o problemă. Alegerea ta este reținută în browser.
 
-Și această documentație este tradusă, [în 62 de limbi](languages.md), toate în afară de engleza britanică, care folosește originalul. Acele pagini sunt deschise tuturor, așa că o formulare care nu se potrivește cu propriul tău Home Assistant poate fi corectată din câteva clicuri. Versiunea engleză rămâne referința pentru conținutul în sine.
+Și această documentație este tradusă, [în 62 de limbi](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), toate în afară de engleza britanică, care folosește originalul. Acele pagini sunt deschise tuturor, așa că o formulare care nu se potrivește cu propriul tău Home Assistant poate fi corectată din câteva clicuri. Versiunea engleză rămâne referința pentru conținutul în sine.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Ai întrebări sau păreri despre Bubble Card? Vrei să îți distribui dashboar
 
 Contribuțiile sunt binevenite! Fie că este vorba de corectarea unor erori, funcții noi, traduceri sau îmbunătățiri ale documentației, simte-te liber să deschizi un pull request.
 
-Înainte de a începe, te rugăm să citești [ghidul pentru dezvoltatori](DEVELOPERS.md) care acoperă cum să îți configurezi mediul local, să construiești proiectul și să îți testezi modificările.
+Înainte de a începe, te rugăm să citești [ghidul pentru dezvoltatori](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) care acoperă cum să îți configurezi mediul local, să construiești proiectul și să îți testezi modificările.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

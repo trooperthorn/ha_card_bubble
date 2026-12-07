@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[用其他语言阅读本页](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[用其他语言阅读本页](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card 是一个为 Home Assistant 打造的极简、可自定义的卡片集合，拥有现代化的弹窗，以及一个内置的 Module Store，收录了 100 多个由社区制作的模块。
 
@@ -171,8 +171,8 @@ Bubble Card 是一个为 Home Assistant 打造的极简、可自定义的卡片�
 | --- | --- | --- | --- | --- |
 | `hash` | string | **必填** | 任意带 ' ' 的唯一哈希 (例如 `'#kitchen'`) | 这是你打开弹窗的方式 |
 | `popup_style` | string | 可选 | `bubble` (默认)、`classic` 或 `home-assistant` | 定义弹窗的视觉样式 |
-| `popup_mode` | string | 可选 | `default` (默认)、`fit-content`、`centered` 或 `adaptive-dialog` | 定义弹窗的布局模式 |
-| `with_bottom_offset` | boolean | 可选 | `true` 或 `false` (默认) | 仅在 `popup_mode: fit-content` 或 `adaptive-dialog` 下使用。在移动端应用底部偏移，当你的仪表盘包含页脚卡片时很有用。 |
+| `popup_mode` | string | 可选 | `default` (默认)、`fit-content`、`centered` 或 `adaptive-dialog` | 定义弹窗的布局模式。使用 `popup_style: home-assistant` 时，仅使用 `default` (移动端全高显示，与"更多信息"面板相同) 和 `adaptive-dialog` (移动端适应内容)。 |
+| `with_bottom_offset` | boolean | 可选 | `true` 或 `false` (默认) | 仅在 `popup_mode: fit-content` 或 `adaptive-dialog` 下，以及 `popup_style: home-assistant` 下使用。在移动端应用底部偏移，当你的仪表盘包含页脚卡片时很有用。 |
 | `full_width_on_mobile` | boolean | 可选 | `true` 或 `false` (默认) | 仅在 `popup_mode: centered` 下使用。在移动端将弹窗扩展为全屏宽度，在较小的屏幕上很有用。 |
 | `performance_mode` | string | 可选 | `default` (默认) 或 `performance` | 优化弹窗打开动画。`performance` 会略微延迟内容渲染和背景模糊，并在设置时禁用遮罩模糊。 |
 | `auto_close` | string | 可选 | 以毫秒为单位的超时时间 (例如 `10000` 代表 10 秒) | 超时后自动关闭弹窗 |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 此卡片可让你为 `input_select` / `select` 实体添加下拉菜单。此卡片同样支持子按钮以及所有 Bubble Card 的通用功能。
 
-此卡片也适用于任何以属性列表形式提供选项的实体：空调的 `hvac_modes`、`fan_modes`、`swing_modes`、`swing_horizontal_modes` 和 `preset_modes`，加湿器的 `available_modes`，热水器的 `operation_list`，灯光的 `effect_list`，以及媒体播放器的 `source_list` 和 `sound_mode_list`。
+此卡片也适用于任何以属性列表形式提供选项的实体。这包括空调的 `hvac_modes`、`fan_modes`、`swing_modes`、`swing_horizontal_modes` 和 `preset_modes`，风扇的 `preset_modes` 和 `direction`，加湿器的 `available_modes`，热水器的 `operation_list`，灯光的 `effect_list`，媒体播放器的 `source_list` 和 `sound_mode_list`，扫地机的 `fan_speed_list`，以及遥控器的 `activity_list`。警报控制面板通过 `alarm_modes` 提供其模式，当某个模式需要密码时，菜单中会出现一个数字键盘供输入。
 
 > [!TIP]
 > 如果需要，你也可以使用选择类的子按钮，此功能在所有支持子按钮的卡片中都可用。
@@ -2750,7 +2750,7 @@ Bubble Card 说你的语言。它的编辑器已被翻译成 Home Assistant 支�
 
 在编辑器底部、版本号旁边，有一个 **自动** 开关会跟随你的 Home Assistant 语言。把它关掉，整个编辑器就会回到英文，这在照着教程操作或反馈问题时很方便。你的选择会记在浏览器里。
 
-这份文档同样被翻译了，[共 62 种语言](languages.md)，除英式英语外的每一种语言，英式英语读的是原文。这些页面对所有人开放，因此与你自己的 Home Assistant 不一致的措辞只需点几下就能修正。英文版仍然是内容本身的参考。
+这份文档同样被翻译了，[共 62 种语言](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)，除英式英语外的每一种语言，英式英语读的是原文。这些页面对所有人开放，因此与你自己的 Home Assistant 不一致的措辞只需点几下就能修正。英文版仍然是内容本身的参考。
 
 <br>
 
@@ -2779,7 +2779,7 @@ Bubble Card 说你的语言。它的编辑器已被翻译成 Home Assistant 支�
 
 欢迎任何形式的贡献！无论是修复 bug、新增功能、翻译，还是改进文档，都欢迎提交 pull request。
 
-在开始之前，请阅读[开发者指南](DEVELOPERS.md)，其中介绍了如何搭建本地环境、构建项目以及测试你的改动。
+在开始之前，请阅读[开发者指南](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md)，其中介绍了如何搭建本地环境、构建项目以及测试你的改动。
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

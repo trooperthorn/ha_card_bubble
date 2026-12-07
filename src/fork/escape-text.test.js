@@ -6,6 +6,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 // Cut the CSS import chains so tools/utils.js loads under node.
 jest.unstable_mockModule('../components/base-card/index.js', () => ({
     updateContentContainerFixedClass: jest.fn(),
+    syncMainButtonsBottomClass: jest.fn(),
 }));
 jest.unstable_mockModule('../tools/style-processor.js', () => ({
     handleCustomStyles: jest.fn(),

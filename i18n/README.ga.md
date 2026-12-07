@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Léigh é seo i dteanga eile](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Léigh é seo i dteanga eile](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Is bailiúchán cárta íogair agus insaincheaptha é Bubble Card do Home Assistant, ina bhfuil preabfhuinneoga nua-aimseartha agus Module Store comhtháite le breis agus 100 modúl a chruthaigh an pobal.
 
@@ -171,8 +171,8 @@ Ligeann an cárta seo duit preabfhuinneog a chruthú le hábhar ar bith. Bíonn 
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Riachtanach** | Aon hais uathúil (m.sh. `'#kitchen'`) le ' ' | Seo mar a osclóidh tú do phreabfhuinneog |
 | `popup_style` | string | Roghnach | `bubble` (réamhshocraithe), `classic` nó `home-assistant` | Sainigh stíl amhairc na preabfhuinneoige |
-| `popup_mode` | string | Roghnach | `default` (réamhshocraithe), `fit-content`, `centered` nó `adaptive-dialog` | Sainigh mód leagan amach na preabfhuinneoige |
-| `with_bottom_offset` | boolean | Roghnach | `true` nó `false` (réamhshocraithe) | Ní úsáidtear é ach le `popup_mode: fit-content` nó `adaptive-dialog`. Cuireann sé fritháireamh bun i bhfeidhm ar an bhfón póca, úsáideach nuair a bhíonn cárta buntásc i do dhaisbord. |
+| `popup_mode` | string | Roghnach | `default` (réamhshocraithe), `fit-content`, `centered` nó `adaptive-dialog` | Sainigh mód leagan amach na preabfhuinneoige. Le `popup_style: home-assistant`, ní úsáidtear ach `default` (airde iomlán ar an bhfón póca, cosúil leis an bpainéal "More info") agus `adaptive-dialog` (oiriúnaithe don ábhar ar an bhfón póca). |
+| `with_bottom_offset` | boolean | Roghnach | `true` nó `false` (réamhshocraithe) | Ní úsáidtear é ach le `popup_mode: fit-content` nó `adaptive-dialog`, agus le `popup_style: home-assistant`. Cuireann sé fritháireamh bun i bhfeidhm ar an bhfón póca, úsáideach nuair a bhíonn cárta buntásc i do dhaisbord. |
 | `full_width_on_mobile` | boolean | Roghnach | `true` nó `false` (réamhshocraithe) | Ní úsáidtear é ach le `popup_mode: centered`. Leathnaíonn sé an phreabfhuinneog go leithead iomlán an scáileáin ar an bhfón póca, úsáideach ar scáileáin níos lú. |
 | `performance_mode` | string | Roghnach | `default` (réamhshocraithe) nó `performance` | Optamaigh beochan oscailte na preabfhuinneoige. Cuireann `performance` beagán moille ar rindreáil an ábhair agus doiléiriú an chúlra, agus díchumasaíonn sé doiléiriú an chúlbhrait má tá sé socraithe. |
 | `auto_close` | string | Roghnach | Am istigh i milleasoicindí (m.sh. `10000` do 10s) | Dún an phreabfhuinneog go huathoibríoch tar éis am istigh |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Ligeann an cárta seo duit roghchlár anuas a chur le d'eintitis `input_select` / `select`. Tacaíonn an cárta seo freisin leis na fochnaipí agus le gnéithe coitianta Bubble Card ar fad.
 
-Oibríonn sé freisin le haon eintiteas a nochtann a chuid roghanna mar liosta airíonna: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` agus `preset_modes` ar aeráid, `available_modes` ar thaisritheoir, `operation_list` ar théitheoir uisce, `effect_list` ar sholas, `source_list` agus `sound_mode_list` ar sheinnteoir meán.
+Oibríonn sé freisin le haon eintiteas a nochtann a chuid roghanna mar liosta airíonna. Clúdaíonn sé sin `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` agus `preset_modes` ar aeráid, `preset_modes` agus `direction` ar fhean, `available_modes` ar thaisritheoir, `operation_list` ar théitheoir uisce, `effect_list` ar sholas, `source_list` agus `sound_mode_list` ar sheinnteoir meán, `fan_speed_list` ar fholúsghlantóir agus `activity_list` ar chianrialtán. Tairgeann painéal rialaithe aláraim a chuid modhanna le `alarm_modes`, agus nuair a bhíonn cód ag teastáil ó mhodh, feictear eochaircheap sa roghchlár chun é a chlóscríobh.
 
 > [!TIP]
 > Is féidir leat fochnaipí roghnaithe a bheith agat freisin más mian leat, tá an ghné seo ar fáil i ngach cárta a dtacaítear leis na fochnaipí ann.
@@ -2750,7 +2750,7 @@ Labhraíonn Bubble Card do theanga. Tá a eagarthóir aistrithe go dtí an 64 te
 
 Ag bun an eagarthóra, in aice le huimhir an leagain, leanann lasc **Uathoibríoch** teanga do Home Assistant. Múch í agus fillfidh an t-eagarthóir ar fad ar an mBéarla, rud atá áisiúil chun teagaisc a leanúint nó chun fadhb a thuairisciú. Cuimhnítear ar do rogha i do bhrabhsálaí.
 
-Tá an doiciméadú seo aistrithe freisin, [go 62 teanga](languages.md), gach ceann acu seachas Béarla na Breataine, a thaispeánann an bunleagan. Tá na leathanaigh sin oscailte do chách, mar sin is féidir foclaíocht nach bhfuil ag teacht le do Home Assistant féin a cheartú i gcúpla cniog. Fanann an leagan Béarla mar thagairt don ábhar féin.
+Tá an doiciméadú seo aistrithe freisin, [go 62 teanga](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), gach ceann acu seachas Béarla na Breataine, a thaispeánann an bunleagan. Tá na leathanaigh sin oscailte do chách, mar sin is féidir foclaíocht nach bhfuil ag teacht le do Home Assistant féin a cheartú i gcúpla cniog. Fanann an leagan Béarla mar thagairt don ábhar féin.
 
 <br>
 
@@ -2779,7 +2779,7 @@ An bhfuil ceisteanna nó smaointe agat faoi Bubble Card? Ar mhaith leat do dhais
 
 Fáiltítear roimh rannchuidithe! Cibé acu is ceartúcháin fabhtanna, gnéithe nua, aistriúcháin nó feabhsuithe doiciméadaithe iad, ná bíodh drogall ort iarratas tarraingthe a oscailt.
 
-Sula dtosaíonn tú, léigh an [treoir forbróra](DEVELOPERS.md) le do thoil ina bpléitear conas do thimpeallacht áitiúil a shocrú, an tionscadal a thógáil, agus do chuid athruithe a thástáil.
+Sula dtosaíonn tú, léigh an [treoir forbróra](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) le do thoil ina bpléitear conas do thimpeallacht áitiúil a shocrú, an tionscadal a thógáil, agus do chuid athruithe a thástáil.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 

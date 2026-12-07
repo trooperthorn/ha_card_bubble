@@ -5,9 +5,9 @@
 
 # Bubble Card
 
-[<img src="../img/translate.svg" width="17" height="17" align="absmiddle" alt="">](languages.md) **[Lestu þetta á öðru tungumáli](languages.md)**
+[<img src="https://raw.githubusercontent.com/Clooos/Bubble-Card/main/img/translate.svg" width="17" height="17" align="absmiddle" alt="">](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md) **[Lestu þetta á öðru tungumáli](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md)**
 
-![readme-images-bubble-card](https://github.com/Clooos/Bubble-Card/assets/36499953/c763bdad-ce71-46b0-aa9e-4ff0017072fe)
+![readme-images-bubble-card](https://raw.githubusercontent.com/Clooos/Bubble-Card/main/.github/bubble-card.gif)
 
 Bubble Card er einfalt og sérsniðanlegt kortasafn fyrir Home Assistant, með nútímalegum sprettigluggum og innbyggðri Module Store með yfir 100 einingum frá notendasamfélaginu.
 
@@ -171,8 +171,8 @@ Hægt er að stilla alla valkosti í Home Assistant ritlinum. En þú finnur ná
 | --- | --- | --- | --- | --- |
 | `hash` | string | **Skylda** | Hvaða einkvæmt hash sem er (t.d. `'#kitchen'`) með ' ' | Þannig opnar þú sprettiglugga þinn |
 | `popup_style` | string | Valfrjálst | `bubble` (sjálfgefið), `classic` eða `home-assistant` | Skilgreinir sjónrænan stíl sprettigluggans |
-| `popup_mode` | string | Valfrjálst | `default` (sjálfgefið), `fit-content`, `centered` eða `adaptive-dialog` | Skilgreinir útlitsham sprettigluggans |
-| `with_bottom_offset` | boolean | Valfrjálst | `true` eða `false` (sjálfgefið) | Aðeins notað með `popup_mode: fit-content` eða `adaptive-dialog`. Bætir við neðri spássíu á farsíma, gagnlegt þegar mælaborðið þitt inniheldur fótarkort. |
+| `popup_mode` | string | Valfrjálst | `default` (sjálfgefið), `fit-content`, `centered` eða `adaptive-dialog` | Skilgreinir útlitsham sprettigluggans. Með `popup_style: home-assistant` eru aðeins `default` (full hæð á farsíma, eins og "Meiri upplýsingar" spjaldið) og `adaptive-dialog` (aðlagast efni á farsíma) notuð. |
+| `with_bottom_offset` | boolean | Valfrjálst | `true` eða `false` (sjálfgefið) | Aðeins notað með `popup_mode: fit-content` eða `adaptive-dialog`, og með `popup_style: home-assistant`. Bætir við neðri spássíu á farsíma, gagnlegt þegar mælaborðið þitt inniheldur fótarkort. |
 | `full_width_on_mobile` | boolean | Valfrjálst | `true` eða `false` (sjálfgefið) | Aðeins notað með `popup_mode: centered`. Stækkar sprettigluggann í fulla skjábreidd á farsíma, gagnlegt á minni skjám. |
 | `performance_mode` | string | Valfrjálst | `default` (sjálfgefið) eða `performance` | Fínstillir opnunarhreyfingu sprettigluggans. `performance` seinkar örlítið birtingu efnis og bakgrunnsþoku, og slekkur einnig á bakgrunnsþoku (backdrop blur) ef hún er stillt. |
 | `auto_close` | string | Valfrjálst | Tímamörk í millisekúndum (t.d. `10000` fyrir 10 sek) | Lokar sprettiglugganum sjálfkrafa eftir ákveðinn tíma |
@@ -724,7 +724,7 @@ icon_close: mdi:roller-shade-closed
 
 Þetta kort gerir þér kleift að bæta við fellivalmynd fyrir `input_select` / `select` eindirnar þínar. Þetta kort styður einnig undirhnappa og alla algenga eiginleika Bubble Card.
 
-Það virkar líka með öllum eindum sem birta valkosti sína sem eiginleikalista: `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` og `preset_modes` á loftslagseind, `available_modes` á rakatæki, `operation_list` á vatnshitara, `effect_list` á ljósi, `source_list` og `sound_mode_list` á spilara.
+Það virkar líka með öllum eindum sem birta valkosti sína sem eiginleikalista. Það nær yfir `hvac_modes`, `fan_modes`, `swing_modes`, `swing_horizontal_modes` og `preset_modes` á loftslagseind, `preset_modes` og `direction` á viftu, `available_modes` á rakatæki, `operation_list` á vatnshitara, `effect_list` á ljósi, `source_list` og `sound_mode_list` á spilara, `fan_speed_list` á ryksugu og `activity_list` á fjarstýringu. Stjórnborð öryggiskerfis býður upp á stillingar sínar með `alarm_modes`, og þegar stilling krefst kóða birtist talnaborð í valmyndinni til að slá hann inn.
 
 > [!TIP]
 > Þú getur líka haft valundirhnappa ef þú vilt, þessi eiginleiki er í boði í öllum kortum sem styðja undirhnappa.
@@ -2750,7 +2750,7 @@ Bubble Card talar tungumálið þitt. Ritillinn er þýddur á þau 64 tungumál
 
 Neðst í ritlinum, við hliðina á útgáfunúmerinu, fylgir rofinn **Sjálfvirkt** tungumáli Home Assistant hjá þér. Slökktu á honum og allur ritillinn fer aftur á ensku, sem er þægilegt til að fylgja leiðbeiningum eða til að tilkynna vandamál. Valið þitt er munað í vafranum þínum.
 
-Þessi skjölun er líka þýdd, [á 62 tungumál](languages.md), öll nema breska ensku, sem birtir frumtextann. Þessar síður eru opnar öllum, svo orðalag sem passar ekki við þitt eigið Home Assistant má laga með nokkrum smellum. Enska útgáfan er áfram viðmiðið fyrir innihaldið sjálft.
+Þessi skjölun er líka þýdd, [á 62 tungumál](https://github.com/Clooos/Bubble-Card/blob/main/i18n/languages.md), öll nema breska ensku, sem birtir frumtextann. Þessar síður eru opnar öllum, svo orðalag sem passar ekki við þitt eigið Home Assistant má laga með nokkrum smellum. Enska útgáfan er áfram viðmiðið fyrir innihaldið sjálft.
 
 <br>
 
@@ -2779,7 +2779,7 @@ Ertu með spurningar eða hugmyndir um Bubble Card? Viltu deila mælaborðunum �
 
 Framlög eru vel þegin! Hvort sem það eru villuleiðréttingar, nýir eiginleikar, þýðingar eða endurbætur á skjölum, endilega opnaðu pull request.
 
-Áður en þú byrjar, vinsamlegast lestu [þróunarleiðbeiningarnar](DEVELOPERS.md) sem fjalla um hvernig á að setja upp staðbundið umhverfi þitt, byggja verkefnið og prófa breytingarnar þínar.
+Áður en þú byrjar, vinsamlegast lestu [þróunarleiðbeiningarnar](https://github.com/Clooos/Bubble-Card/blob/main/DEVELOPERS.md) sem fjalla um hvernig á að setja upp staðbundið umhverfi þitt, byggja verkefnið og prófa breytingarnar þínar.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Contribute-blue?logo=github&style=for-the-badge)](https://github.com/Clooos/Bubble-Card/pulls)
 
